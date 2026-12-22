@@ -493,7 +493,7 @@ const SUBJ=[
  ['Tom','is','Tom 是一個人，用 is！','Tom is ten years old.'],
  ['my dog','is','一隻狗，用 is！','My dog is cute.'],
  ['we','are','我們很多人，用 are！','We are classmates.'],
- ['they','are','他們很多人，用 are！','They are at the night market.'],
+ ['they','are','他們很多人，用 are！','They are at the park.'],
  ['Tom and Amy','are','兩個人，用 are！','Tom and Amy are friends.'],
  ['my parents','are','parents 有 s，用 are！','My parents are teachers.']
 ];
@@ -507,10 +507,10 @@ const STAGES=[
 ];
 const FIN=n=>({t:`第 ${n} 課學完了！`,m:'happy',s:'',b:()=>`<div class="fin">${bb('happy')}<div><span class="stamp">很棒！<i>GOOD JOB</i></span></div><h2 style="margin-top:12px">接下來去玩練習吧！</h2><div class="row"><a class="btn" href="#practice-${n}">去玩練習</a><button class="btn alt" id="again">從頭複習</button></div></div>`});
 const BANK1={
- s:[['I','am','I 只配 am！'],['she','is','she 是一個人，用 is。'],['you','are','you 一律用 are。'],['my brother','is','哥哥是一個人，用 is。'],['we','are','we 很多人，用 are。'],['it','is','it 是一個東西，用 is。'],['Amy and I','are','Amy 和我是兩個人，用 are。不是看到 I 就選 am 喔！'],['the lunch box','is','一個便當盒，用 is。'],['they','are','they 很多人，用 are。'],['Ms. Smith','is','Smith 老師是一個人，用 is。'],['your shoes','are','shoes 有 s，很多個，用 are。'],['the students','are','students 有 s，很多個，用 are。']].map((x,i)=>({id:'s'+(i+1),t:'sort',s:x[0],a:x[1],why:x[2]})),
- p:[['I ___ a student.','am','I 只配 am！','我是學生。'],['My mom ___ a nurse.','is','媽媽是一個人，用 is。','我媽媽是護理師。'],['You ___ very kind.','are','you 一律用 are。','你人很好。'],['Tom and Amy ___ at the night market.','are','兩個人，用 are。','Tom 和 Amy 在夜市。'],['My bubble tea ___ cold.','is','一杯珍奶，用 is。','我的珍奶冰冰的。'],['We ___ hungry.','are','we 很多人，用 are。','我們好餓，想吃雞排。'],['Amy ___ eleven years old.','is','Amy 是一個人，用 is。','Amy 十一歲。'],['My friends and I ___ in Class 5.','are','很多人，用 are。','我和朋友們在五班。']].map((x,i)=>({id:'p'+(i+1),t:'pick',q:x[0],a:x[1],why:x[2],zh:x[3]})),
+ s:[['I','am','I 只配 am！'],['she','is','she 是一個人，用 is。'],['you','are','you 一律用 are。'],['my brother','is','哥哥是一個人，用 is。'],['we','are','we 很多人，用 are。'],['it','is','it 是一個東西，用 is。'],['Amy and I','are','Amy 和我是兩個人，用 are。不是看到 I 就選 am 喔！'],['the lunch box','is','一個午餐盒，用 is。'],['they','are','they 很多人，用 are。'],['Ms. Smith','is','Smith 老師是一個人，用 is。'],['your shoes','are','shoes 有 s，很多個，用 are。'],['the students','are','students 有 s，很多個，用 are。']].map((x,i)=>({id:'s'+(i+1),t:'sort',s:x[0],a:x[1],why:x[2]})),
+ p:[['I ___ a student.','am','I 只配 am！','我是學生。'],['My mom ___ a nurse.','is','媽媽是一個人，用 is。','我媽媽是護理師。'],['You ___ very kind.','are','you 一律用 are。','你人很好。'],['Tom and Amy ___ at the park.','are','兩個人，用 are。','Tom 和 Amy 在公園。'],['My milk ___ cold.','is','一杯牛奶，用 is。','我的牛奶冰冰的。'],['We ___ hungry.','are','we 很多人，用 are。','我們好餓。'],['Amy ___ eleven years old.','is','Amy 是一個人，用 is。','Amy 十一歲。'],['My friends and I ___ in Class 5.','are','很多人，用 are。','我和朋友們在五班。']].map((x,i)=>({id:'p'+(i+1),t:'pick',q:x[0],a:x[1],why:x[2],zh:x[3]})),
  b:[['我是一個學生。','I am a student.',['is'],'I 配 am。'],['她很開心。','She is happy.',['are'],'she 配 is，be 動詞不能少！'],['我們在學校。','We are at school.',['am'],'we 配 are。'],['Tom 是我的好朋友。','Tom is my good friend.',['are'],'Tom 是一個人，用 is。'],['我的同學們很吵。','My classmates are noisy.',['is'],'classmates 有 s，很多人，用 are。']].map((x,i)=>({id:'b'+(i+1),t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
- f:[['I is a boy.',1,'am','I 只配 am！'],['My parents is teachers.',2,'are','parents 很多個，用 are。'],['You is my best friend.',1,'are','you 一律用 are。'],['The bubble tea are sweet.',3,'is','一杯珍奶，用 is。'],['Amy and I am in the library.',3,'are','兩個人，用 are！']].map((x,i)=>({id:'f'+(i+1),t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],why:x[3]}))
+ f:[['I is a boy.',1,'am','I 只配 am！'],['My parents is teachers.',2,'are','parents 很多個，用 are。'],['You is my best friend.',1,'are','you 一律用 are。'],['The cake are sweet.',2,'is','一個蛋糕，用 is。'],['Amy and I am in the library.',3,'are','兩個人，用 are！']].map((x,i)=>({id:'f'+(i+1),t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],why:x[3]}))
 };
 Object.values(BANK1).flat().forEach(q=>q.L=1);
 const ROUNDS1=[{k:'s',name:'丟丟看',d:'把主詞丟進對的信封',c:'var(--sky)'},{k:'p',name:'選選看',d:'挑出正確的 be 動詞',c:'var(--is)'},{k:'b',name:'拼拼看',d:'用紙條拼出句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出句子裡的錯字',c:'var(--are)'}];
@@ -569,9 +569,9 @@ $('#deck').addEventListener('click',e=>{
 });
 /* ---------- lesson 2 data ---------- */
 const BANK2={
- s:[['I',"'m not",'I 的否定是 I\'m not（沒有 amn\'t）。'],['she',"isn't",'she 用 is，加 not 變 isn\'t。'],['you',"aren't",'you 用 are，加 not 變 aren\'t。'],['we',"aren't",'we 用 are，變 aren\'t。'],['it',"isn't",'it 用 is，變 isn\'t。'],['Tom',"isn't",'Tom 是一個人，用 isn\'t。'],['Amy and I',"aren't",'兩個人用 are，變 aren\'t。'],['the bubble tea',"isn't",'一杯珍奶用 is，變 isn\'t。'],['they',"aren't",'they 用 are，變 aren\'t。'],['my parents',"aren't",'parents 很多個，用 aren\'t。']].map((x,i)=>({id:'2s'+(i+1),L:2,t:'sort',s:x[0],a:x[1],why:x[2],bins:["'m not","isn't","aren't"],ask:'加上 not，要放進哪個信封？'})),
- p:[['___ you hungry?','Are',['Am','Is','Are'],'you 配 are，問句把 Are 放最前面。','你餓了嗎？'],['___ Amy in Class 5?','Is',['Am','Is','Are'],'Amy 是一個人，用 Is。','Amy 在五班嗎？'],['___ I late?','Am',['Am','Is','Are'],'I 配 am，問句用 Am。','我遲到了嗎？'],['Is the bubble tea sweet? Yes, ___ is.','it',['he','she','it'],'珍奶是東西，用 it 回答。','珍奶甜嗎？是的。'],['Are you Tom? Yes, ___ am.','I',['I','you','he'],'別人問 you，你要用 I 回答。','你是 Tom 嗎？是的。'],['Are they your friends? No, they ___.',"aren't",["isn't","aren't","'m not"],'they 用 are，否定是 aren\'t。','他們是你的朋友嗎？不是。'],['Is Tom tall? No, he ___.',"isn't",["isn't","aren't","not"],'he 用 is，否定是 isn\'t。','Tom 高嗎？不高。'],['Are you hungry? No, ___.',"I'm not",["I'm not","I amn't","I not"],'沒有 amn\'t，要說 I\'m not。','你餓了嗎？不餓。']].map((x,i)=>({id:'2p'+(i+1),L:2,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
- b:[['我不餓。','I am not hungry.',['is'],'not 排在 am 後面。'],['她不在家。','She is not at home.',['are'],'not 排在 is 後面。'],['你是 Amy 嗎？','Are you Amy?',['Is'],'問句把 Are 搬到最前面。'],['珍奶好喝嗎？','Is the bubble tea good?',['Are'],'一杯珍奶用 Is，放最前面。'],['他們不是學生。','They are not students.',['is'],'they 配 are，not 在後面。']].map((x,i)=>({id:'2b'+(i+1),L:2,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ s:[['I',"'m not",'I 的否定是 I\'m not（沒有 amn\'t）。'],['she',"isn't",'she 用 is，加 not 變 isn\'t。'],['you',"aren't",'you 用 are，加 not 變 aren\'t。'],['we',"aren't",'we 用 are，變 aren\'t。'],['it',"isn't",'it 用 is，變 isn\'t。'],['Tom',"isn't",'Tom 是一個人，用 isn\'t。'],['Amy and I',"aren't",'兩個人用 are，變 aren\'t。'],['the cake',"isn't",'一個蛋糕用 is，變 isn\'t。'],['they',"aren't",'they 用 are，變 aren\'t。'],['my parents',"aren't",'parents 很多個，用 aren\'t。']].map((x,i)=>({id:'2s'+(i+1),L:2,t:'sort',s:x[0],a:x[1],why:x[2],bins:["'m not","isn't","aren't"],ask:'加上 not，要放進哪個信封？'})),
+ p:[['___ you hungry?','Are',['Am','Is','Are'],'you 配 are，問句把 Are 放最前面。','你餓了嗎？'],['___ Amy in Class 5?','Is',['Am','Is','Are'],'Amy 是一個人，用 Is。','Amy 在五班嗎？'],['___ I late?','Am',['Am','Is','Are'],'I 配 am，問句用 Am。','我遲到了嗎？'],['Is the cake sweet? Yes, ___ is.','it',['he','she','it'],'蛋糕是東西，用 it 回答。','蛋糕甜嗎？是的。'],['Are you Tom? Yes, ___ am.','I',['I','you','he'],'別人問 you，你要用 I 回答。','你是 Tom 嗎？是的。'],['Are they your friends? No, they ___.',"aren't",["isn't","aren't","'m not"],'they 用 are，否定是 aren\'t。','他們是你的朋友嗎？不是。'],['Is Tom tall? No, he ___.',"isn't",["isn't","aren't","not"],'he 用 is，否定是 isn\'t。','Tom 高嗎？不高。'],['Are you hungry? No, ___.',"I'm not",["I'm not","I amn't","I not"],'沒有 amn\'t，要說 I\'m not。','你餓了嗎？不餓。']].map((x,i)=>({id:'2p'+(i+1),L:2,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['我不餓。','I am not hungry.',['is'],'not 排在 am 後面。'],['她不在家。','She is not at home.',['are'],'not 排在 is 後面。'],['你是 Amy 嗎？','Are you Amy?',['Is'],'問句把 Are 搬到最前面。'],['蛋糕好吃嗎？','Is the cake good?',['Are'],'一個蛋糕用 Is，放最前面。'],['他們不是學生。','They are not students.',['is'],'they 配 are，not 在後面。']].map((x,i)=>({id:'2b'+(i+1),L:2,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
  f:[['Is you a student?',0,'Are',['Am','Is','Are'],'you 配 are，問句用 Are。'],["She aren't tall.",1,"isn't",["isn't","aren't","'m not"],'she 用 is，否定是 isn\'t。'],['Is Amy your sister? Yes, he is.',5,'she',['he','she','it'],'Amy 是女生，用 she 回答。'],['Are the cat cute?',0,'Is',['Am','Is','Are'],'一隻貓用 Is。'],['Is they in the park?',0,'Are',['Am','Is','Are'],'they 配 are，用 Are。'],["We isn't hungry.",1,"aren't",["isn't","aren't","'m not"],'we 用 are，否定是 aren\'t。']].map((x,i)=>({id:'2f'+(i+1),L:2,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
 };
 const NOTS=[];
@@ -619,7 +619,7 @@ const READ1={title:'Hi, I am Amy!',lines:[
  ['She is tall, too.','她也很高。'],
  ['Tom and I are good friends.','Tom 和我是好朋友。'],
  ['We are hungry now.','我們現在好餓。'],
- ['The chicken cutlet is hot!','雞排好燙！'],
+ ['The pizza is hot!','披薩好燙！'],
  ['My dog Lucky is at home.','我的狗 Lucky 在家。'],
  ['He is cute!','牠好可愛！']
 ],qs:[
@@ -770,7 +770,7 @@ function drawWords(){
  Q=null;RS=null;const V=LESSONS[CL].vocab;
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">第 ${CL} 課 單字卡</span></div>
  ${say('happy','點卡片翻面看中文，按喇叭聽發音！')}
- <div class="kinds"><span style="background:var(--sky)">n. 名詞＝人、東西：be 動詞後面接「誰／什麼」</span><span style="background:var(--sun)">adj. 形容詞＝樣子：be 動詞後面接「怎麼樣」</span></div>
+ <div class="kinds"><span style="background:var(--sky)">n. 名詞＝人或東西</span><span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>
  <div class="wgrid">${V.map((v,i)=>`<div class="wc torn ${v[2]==='p'?'pp':'aa'}" data-wc="${i}" role="button" tabindex="0" aria-label="${v[0]}，點我翻面">${spk(v[0])}<span class="tag">${KIND[v[2]]}</span><div class="f"><b>${v[0]}</b><small>點我翻面</small></div><div class="bk"><b>${v[1]}</b><div class="ex">${beWrap(v[3])}</div><small>${v[4]}</small></div></div>`).join('')}</div>
  <div class="rowc" style="margin:20px 0"><button class="btn" data-vg="0">去玩聽聽選選</button><button class="btn alt" id="home">回練習列表</button></div>`;
 }
