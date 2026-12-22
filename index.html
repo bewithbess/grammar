@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261222121541">
+<meta name="bwb-version" content="20261222122647">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -464,7 +464,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 4</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 5</p>
 
 <script>
 {
@@ -621,14 +621,14 @@ const READ1={title:'Hi, I am Amy!',lines:[
  ['Ms. Smith is my teacher.','Smith 老師是我的老師。'],
  ['She is tall, too.','她也很高。'],
  ['Tom and I are good friends.','Tom 和我是好朋友。'],
- ['We are hungry now.','我們現在好餓。'],
- ['The pizza is hot!','披薩好燙！'],
  ['My dog Lucky is at home.','我的狗 Lucky 在家。'],
- ['He is cute!','牠好可愛！']
+ ['He is cute!','牠好可愛！'],
+ ['It is lunchtime now.','現在是午餐時間。'],
+ ['Tom and I are hungry.','Tom 和我好餓。']
 ],qs:[
  {q:'Amy is ___ years old.',o:['ten','eleven','twelve'],a:1,why:'文章說 I am eleven years old.（我十一歲）'},
  {q:'Tom and Amy are ___.',o:['teachers','brothers','classmates'],a:2,why:'文章說 Tom is my classmate.（Tom 是我的同學）'},
- {q:'Tom and Amy are ___ now.',o:['hungry','tired','happy'],a:0,why:'文章說 We are hungry now.（我們現在好餓）'},
+ {q:'Tom and Amy are ___ now.',o:['hungry','tired','happy'],a:0,why:'文章說 It is lunchtime now. Tom and I are hungry.（現在是午餐時間，Tom 和我好餓）'},
  {q:'Ms. Smith is ___.',o:['a student','a teacher','my dog'],a:1,why:'文章說 Ms. Smith is my teacher.（Smith 老師是我的老師）'},
  {q:'___ is at home.',o:['Ms. Smith','Lucky','Tom'],a:1,why:'文章說 My dog Lucky is at home.（Lucky 在家）'}
 ]};
@@ -649,16 +649,17 @@ const READ2={title:'Where Is Tom?',lines:[
  ['Tom is not at school.','Tom 沒有在學校。'],
  ["Is he late? No, he isn't.",'他遲到了嗎？沒有。'],
  ["Is he in the library? No, he isn't.",'他在圖書館嗎？沒有。'],
- ['Is he sick? Yes, he is.','他生病了嗎？是的。'],
- ['He is at home.','他在家。'],
+ ['He is at home. He is sick.','他在家，他生病了。'],
  ['Amy is sad.','Amy 很難過。'],
- ['She is not hungry.','她不餓。'],
+ ['After school, Amy is with Tom.','放學後，Amy 去陪 Tom。'],
  ['"Are you OK, Tom?"','「Tom，你還好嗎？」'],
- ['"No, I am not. I am sick."','「不好，我生病了。」']
+ ['"No, I am not. I am sick."','「不好，我生病了。」'],
+ ['"This cake is for you. It is sweet!"','「這個蛋糕給你，很甜喔！」'],
+ ['"Thank you, Amy!"','「謝謝你，Amy！」']
 ],qs:[
  {q:'Is Tom at school?',o:['Yes, he is.',"No, he isn't.",'Yes, I am.'],a:1,why:'文章說 Tom is not at school.（Tom 沒有在學校）'},
  {q:'Is Tom late?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"文章說 Is he late? No, he isn't.（他沒有遲到）"},
- {q:'Tom is ___.',o:['sick','busy','hungry'],a:0,why:'文章說 Is he sick? Yes, he is.（他生病了）'},
+ {q:'Tom is ___.',o:['sick','busy','hungry'],a:0,why:'文章說 He is sick.（他生病了）'},
  {q:'Tom is at ___.',o:['school','home','the library'],a:1,why:'文章說 He is at home.（他在家）'},
  {q:'Is Amy happy?',o:['Yes, she is.',"No, she isn't.","No, he isn't."],a:1,why:'文章說 Amy is sad.（Amy 很難過）'}
 ]};
