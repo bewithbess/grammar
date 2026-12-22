@@ -828,15 +828,24 @@ function drawBuild(){
  $('#line').innerHTML=Q.tap.map((ti,k)=>`<button class="tile" data-back="${k}">${Q.tiles[ti]}</button>`).join('');
  $('#pool').innerHTML=Q.tiles.map((w,i)=>`<button class="tile${Q.tap.includes(i)?' used':''}" data-tile="${i}">${w}</button>`).join('');
 }
-function answer(ok){
- const q=Q.list[Q.i];Q.done=true;
- if(ok){Q.ok++;Q.streak++;delete S.wrong[q.id]}else{Q.streak=0;(Q.miss=Q.miss||[]).push(label(q)+'｜正解：'+full(q));const o=S.wrong[q.id];S.wrong[q.id]={n:(o?o.n:0)+1,last:Date.now()}}
+function buildWhy(q,given){
+ const tgt=q.a.replace(/[.?!]$/,'').split(' '),ex=(q.extra||[]).filter(w=>given.includes(w));
+ if(ex.length)return `你用了 ${ex.join('、')}，這裡要用 ${tgt.filter(w=>!given.includes(w)).join('、')||'別的字'}。${q.why}`;
+ if(given.length<tgt.length)return '還有單字方塊沒放進去喔！除了多出來的那一個，其他方塊都要用到。';
+ const isQ=/^(Am|Is|Are)$/.test(tgt[0]),ni=tgt.indexOf('not');
+ if(ni>0&&given.indexOf('not')!==ni)return 'not 要排在 be 動詞的後面：主角 → be 動詞 → not → 後面的內容。';
+ if(isQ)return '單字都對，只是順序不對。問句要把 be 動詞搬到最前面：be 動詞 → 主角 → 後面的內容。';
+ return '單字都對，只是順序不對。英文句子的順序是：主角 → be 動詞 → 後面的內容。';
+}
+function answer(ok,info){
+ const q=Q.list[Q.i];Q.done=true;info=info||{};const why=(!ok&&info.why)||q.why;
+ if(ok){Q.ok++;Q.streak++;delete S.wrong[q.id]}else{Q.streak=0;(Q.miss=Q.miss||[]).push(label(q)+(info.your?'｜學生答：'+info.your:'')+'｜正解：'+full(q));const o=S.wrong[q.id];S.wrong[q.id]={n:(o?o.n:0)+1,last:Date.now()};if(info.your){S.wrong[q.id].your=info.your;S.wrong[q.id].why=why}}
  save();
  document.querySelectorAll('#qcard button:not(.spk)').forEach(b=>b.disabled=true);
  if(!ok){const c=$('#qcard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
  const praise=[['很棒！','GOOD'],['答對了','YES!'],['厲害！','GREAT'],['正確！','NICE']][Q.ok%4];
  const last=Q.i+1>=Q.list.length;
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${bb(ok?'happy':'oops')}<div style="flex:1"><h3>${ok?'答對了！':'差一點點！'}</h3><div class="ans">${full(q)}${spk(full(q))}</div><div class="m">${q.why}</div></div>${ok?`<span class="stamp">${praise[0]}<i>${praise[1]}</i></span>`:'<span class="stamp b">再想想<i>TRY AGAIN</i></span>'}</div><div class="rowc" style="margin-top:16px"><button class="btn" id="nextQ">${last?'看結果':'下一題'}</button></div>`;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${bb(ok?'happy':'oops')}<div style="flex:1"><h3>${ok?'答對了！':'差一點點！'}</h3><div class="ans">${full(q)}${spk(full(q))}</div>${!ok&&info.your?`<div class="m">你的答案：<s>${info.your}</s></div>`:''}<div class="m">${why}</div></div>${ok?`<span class="stamp">${praise[0]}<i>${praise[1]}</i></span>`:'<span class="stamp b">再想想<i>TRY AGAIN</i></span>'}</div><div class="rowc" style="margin-top:16px"><button class="btn" id="nextQ">${last?'看結果':'下一題'}</button></div>`;
  $('#nextQ').focus();
 }
 function finish(){
@@ -887,14 +896,14 @@ stage().addEventListener('click',e=>{
  if(w&&!Q.fixHit){const i=+w.dataset.w;if(i===q.bad){Q.fixHit=true;w.classList.add('hit');$('#fixAsk').textContent='找到了！要改成哪個？';$('#fixOpts').hidden=false}else{w.classList.add('bad');document.querySelector(`.word[data-w="${q.bad}"]`).classList.add('hit');answer(false)}return}
  const tl=t.closest('[data-tile]');if(tl){const i=+tl.dataset.tile;if(!Q.tap.includes(i)){Q.tap.push(i);drawBuild()}return}
  const bk=t.closest('[data-back]');if(bk){Q.tap.splice(+bk.dataset.back,1);drawBuild();return}
- if(t.closest('#check')){if(!Q.tap.length)return;const s=Q.tap.map(i=>Q.tiles[i]);answer(q.t==='spell'?s.join('')===q.w:s.join(' ')===q.a.replace(/[.?!]$/,''))}
+ if(t.closest('#check')){if(!Q.tap.length)return;const s=Q.tap.map(i=>Q.tiles[i]);if(q.t==='spell'){const ok=s.join('')===q.w;answer(ok,ok?{}:{your:s.join('')})}else{const ok=s.join(' ')===q.a.replace(/[.?!]$/,'');answer(ok,ok?{}:{your:s.join(' '),why:buildWhy(q,s)})}}
 });
 
 /* ---------- notebook ---------- */
 function renderNote(){
  const ids=Object.keys(S.wrong).filter(id=>ALL[id]).sort((a,b)=>S.wrong[b].last-S.wrong[a].last);
  $('#nbHead').innerHTML=`<h1>錯題本</h1>${ids.length?say('happy','答錯的題目都貼在這裡，複習答對就會撕掉！'):''}`;
- $('#nbBody').innerHTML=ids.length?`<button class="btn" id="nbRev">複習全部（${ids.length} 題）</button><div class="nlist">${ids.map((id,k)=>{const q=ALL[id];return `<div class="ni torn">${tape(k,'left:20px;top:4px;width:64px;transform:rotate(-6deg)')}<div class="p">${label(q)}</div><div class="a">${full(q)}${spk(full(q))}</div><div class="w">${q.why}</div><div class="c"><div><b>${S.wrong[id].n}</b>次</div></div></div>`}).join('')}</div>`:`<div class="empty torn">${tape(2,'left:50%;top:4px;margin-left:-48px')}${bb('happy')}<h2>錯題本是空的！</h2><p style="color:var(--mute)">去玩練習挑戰看看吧！</p><a class="btn" href="#practice-${CL}">去玩練習</a></div>`;
+ $('#nbBody').innerHTML=ids.length?`<button class="btn" id="nbRev">複習全部（${ids.length} 題）</button><div class="nlist">${ids.map((id,k)=>{const q=ALL[id];return `<div class="ni torn">${tape(k,'left:20px;top:4px;width:64px;transform:rotate(-6deg)')}<div class="p">${label(q)}</div><div class="a">${full(q)}${spk(full(q))}</div>${S.wrong[id].your?`<div class="w">上次的答案：<s>${S.wrong[id].your}</s></div>`:''}<div class="w">${S.wrong[id].why||q.why}</div><div class="c"><div><b>${S.wrong[id].n}</b>次</div></div></div>`}).join('')}</div>`:`<div class="empty torn">${tape(2,'left:50%;top:4px;margin-left:-48px')}${bb('happy')}<h2>錯題本是空的！</h2><p style="color:var(--mute)">去玩練習挑戰看看吧！</p><a class="btn" href="#practice-${CL}">去玩練習</a></div>`;
 }
 document.addEventListener('click',e=>{if(e.target.closest('#nbRev')){wantReview=true;if(location.hash==='#practice-'+CL)route();else location.hash='#practice-'+CL}});
 
