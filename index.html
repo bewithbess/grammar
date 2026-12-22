@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261222103907">
+<meta name="bwb-version" content="20261222121541">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -30,7 +30,8 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offs
 .btn.alt{background:var(--paper);color:var(--ink);border:2px solid var(--ink);transform:rotate(1deg)}
 .btn:disabled{opacity:.3;cursor:default}
 .t-am{color:var(--amT)}.t-is{color:var(--isT)}.t-are{color:var(--areT)}
-.c-am{--c:var(--am);--cT:var(--amT)}.c-is{--c:var(--is);--cT:var(--isT)}.c-are{--c:var(--are);--cT:var(--areT)}
+.c-am{--c:var(--am);--cT:var(--amT)}
+.c-not{--c:#ffe36e;--cT:#c9a21a}.c-is{--c:var(--is);--cT:var(--isT)}.c-are{--c:var(--are);--cT:var(--areT)}
 .torn{background:var(--paper);clip-path:polygon(0 1.2%,5% 0,11% 1%,18% 0,26% .9%,33% 0,41% 1.1%,49% .2%,57% 1%,64% 0,72% 1.2%,80% .1%,87% 1%,94% 0,100% .8%,100% 99%,95% 100%,88% 99.1%,81% 100%,73% 99%,66% 100%,58% 99.2%,50% 100%,42% 99%,35% 100%,27% 99.1%,19% 100%,12% 99%,6% 100%,0 99.2%)}
 .tape{position:absolute;width:96px;height:24px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(255,163,179,.72);z-index:2}
 .tape.m{background-color:rgba(143,220,192,.75)}.tape.y{background-color:rgba(255,227,110,.8)}.tape.p{background-color:rgba(211,178,243,.78)}
@@ -463,7 +464,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 3</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 4</p>
 
 <script>
 {
@@ -547,7 +548,7 @@ $('#deck').addEventListener('click',e=>{
  const t=e.target;
  const wc=t.closest('[data-wc]');if(wc){if(!t.closest('.spk'))wc.classList.toggle('flip');return}
  const dl=t.closest('[data-dl]');if(dl&&!t.closest('.spk')){dl.classList.toggle('open');return}
- const dw=t.closest('[data-dw]');if(dw){const b=dw.dataset.be,k=+dw.dataset.dw;if(b){if(!DT.has(k))DT.add(k);$('#dbox').innerHTML=ruleHTML()+dramaHTML(true)}else{dw.classList.remove('miss');void dw.offsetWidth;dw.classList.add('miss');setTimeout(()=>dw.classList.remove('miss'),700);const tp=$('#dtip');if(tp&&DT.size<DTOTAL)tp.textContent=`「${dw.textContent.replace(/[^A-Za-z]/g,'')}」不是 be 動詞喔！已找到 ${DT.size} / ${DTOTAL} 個`}return}
+ const dw=t.closest('[data-dw]');if(dw){const b=dw.dataset.be,k=+dw.dataset.dw;if(b){const DT=curDT();if(!DT.has(k))DT.add(k);$('#dbox').innerHTML=ruleHTML()+dramaHTML(true)}else{dw.classList.remove('miss');void dw.offsetWidth;dw.classList.add('miss');setTimeout(()=>dw.classList.remove('miss'),700);const tp=$('#dtip'),DT=curDT(),tot=dTotal();if(tp&&DT.size<tot)tp.textContent=`「${dw.textContent.replace(/[^A-Za-z']/g,'')}」不是${curD().what}喔！已找到 ${DT.size} / ${tot} 個`}return}
  const c=t.closest('[data-s]');if(c){cur=c.dataset.s;drawMachine();return}
  if(t.closest('#s2n')){s2=(s2+1)%S2.length;$('#s2zh').textContent=S2[s2][0];$('#s2en').innerHTML='<mark>It</mark> '+S2[s2][1];return}
  const a=t.closest('[data-ft]');if(a){const i=+a.dataset.ft;if(!F.tap.includes(i)){F.tap.push(i);fmDraw()}return}
@@ -631,6 +632,36 @@ const READ1={title:'Hi, I am Amy!',lines:[
  {q:'Ms. Smith is ___.',o:['a student','a teacher','my dog'],a:1,why:'文章說 Ms. Smith is my teacher.（Smith 老師是我的老師）'},
  {q:'___ is at home.',o:['Ms. Smith','Lucky','Tom'],a:1,why:'文章說 My dog Lucky is at home.（Lucky 在家）'}
 ]};
+const VOC2=[
+ ['sister','姊妹','p',"She isn't my sister.",'她不是我的姊妹。'],
+ ['brother','兄弟','p',"Is Tom your brother?",'Tom 是你的兄弟嗎？'],
+ ['home','家','p',"She is not at home.",'她不在家。'],
+ ['library','圖書館','p',"Are you in the library?",'你在圖書館嗎？'],
+ ['cake','蛋糕','p',"Is the cake sweet?",'蛋糕甜嗎？'],
+ ['busy','忙碌的','a',"I am not busy.",'我不忙。'],
+ ['late','遲到的','a',"Am I late?",'我遲到了嗎？'],
+ ['sick','生病的','a',"Is he sick? Yes, he is.",'他生病了嗎？是的。'],
+ ['ready','準備好的','a',"Are you ready?",'你準備好了嗎？'],
+ ['sweet','甜的','a',"The cake isn't sweet.",'蛋糕不甜。']
+];
+const READ2={title:'Where Is Tom?',lines:[
+ ['It is Monday.','今天是星期一。'],
+ ['Tom is not at school.','Tom 沒有在學校。'],
+ ["Is he late? No, he isn't.",'他遲到了嗎？沒有。'],
+ ["Is he in the library? No, he isn't.",'他在圖書館嗎？沒有。'],
+ ['Is he sick? Yes, he is.','他生病了嗎？是的。'],
+ ['He is at home.','他在家。'],
+ ['Amy is sad.','Amy 很難過。'],
+ ['She is not hungry.','她不餓。'],
+ ['"Are you OK, Tom?"','「Tom，你還好嗎？」'],
+ ['"No, I am not. I am sick."','「不好，我生病了。」']
+],qs:[
+ {q:'Is Tom at school?',o:['Yes, he is.',"No, he isn't.",'Yes, I am.'],a:1,why:'文章說 Tom is not at school.（Tom 沒有在學校）'},
+ {q:'Is Tom late?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"文章說 Is he late? No, he isn't.（他沒有遲到）"},
+ {q:'Tom is ___.',o:['sick','busy','hungry'],a:0,why:'文章說 Is he sick? Yes, he is.（他生病了）'},
+ {q:'Tom is at ___.',o:['school','home','the library'],a:1,why:'文章說 He is at home.（他在家）'},
+ {q:'Is Amy happy?',o:['Yes, she is.',"No, she isn't.","No, he isn't."],a:1,why:'文章說 Amy is sad.（Amy 很難過）'}
+]};
 const VG=[{name:'聽聽選選',d:'聽發音，選出你聽到的單字',c:'var(--am)'},{name:'拼拼字',d:'用字母方塊拼出單字',c:'var(--sky)'}];
 const KIND={p:'n. 名詞',a:'adj. 形容詞'};
 const beWrap=s=>s.replace(/\b(am|is|are|Am|Is|Are)\b/g,m=>`<b class="t-${m.toLowerCase()}">${m}</b>`);
@@ -638,12 +669,20 @@ function vocabQs(n,V){return {
  h:V.map((v,i)=>({id:`w${n}h${i}`,t:'hear',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})),
  sp:V.map((v,i)=>({id:`w${n}s${i}`,t:'spell',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`}))}}
 const DRAMA1=[];
-let DT=new Set();
-const dramaHTML=(hunt)=>{let wi=0;return `<div class="drama">${DRAMA1.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase(),k=wi++;const be=['am','is','are'].includes(b);return `<span class="wd${DT.has(k)?' hit '+BE[b]:''}" data-dw="${k}" data-be="${be?b:''}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':spk(d[1])}</div>`).join('')}</div>`};
-const DTOTAL=DRAMA1.reduce((n,d)=>n+(d[1].match(/\b(am|is|are)\b/gi)||[]).length,0);
-const ruleHTML=()=>DT.size<DTOTAL?`<div class="rtip" id="dtip">對話裡藏了 ${DTOTAL} 個 be 動詞，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules"><div><b>I</b> 後面都是 <span class="be c-am">am</span></div><div><b>You</b>、<b>We</b> 後面都是 <span class="be c-are">are</span></div><div><b>Ms. Smith</b>、<b>She</b> 一個人，用 <span class="be c-is">is</span></div></div>`;
+const DRAMA2=[];
+const DRAMAS={
+ 1:{title:'Amy 第一天上學',lines:DRAMA1,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
+ 2:{title:'Amy 好忙',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
+};
+const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[CL]=new Set());
+const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
+const dramaHTML=(hunt)=>{let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':spk(d[1])}</div>`).join('')}</div>`};
+const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
+const KINDS={1:'n. 名詞＝人或東西',2:'n. 名詞＝人、東西或地方'};
+const kindsHTML=n=>`<div class="kinds"><span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span><span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>`;
+const introSteps=n=>[];
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2}};
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -765,14 +804,14 @@ function practiceHome(){
  <h2 class="sec"><span class="cut">${++k}</span>文法小遊戲 ${CL>1?'<small>會混前面課的題目</small>':''}</h2>${games}
  ${V?`<h2 class="sec"><span class="cut">${++k}</span>單字背熟 <small>${V.length} 個單字・<button class="lnk" data-words>再看一次單字卡</button></small></h2><div class="rounds">
   ${VG.map((g,i)=>rdCard(i+1,'B'+(i+1),g.c,g.name,g.d,vb[i],`data-vg="${i}"`)).join('')}</div>`:''}
- ${RD?`<h2 class="sec"><span class="cut">${++k}</span>讀讀看</h2><div class="rounds">${rdCard(2,'R','var(--is)',RD.title,'讀一篇小短文，找出 be 動詞，再回答問題',st.rb,'data-read')}</div>`:''}`;
+ ${RD?`<h2 class="sec"><span class="cut">${++k}</span>讀讀看</h2><div class="rounds">${rdCard(2,'R','var(--is)',RD.title,(CL===1?'讀一篇小短文，找出 be 動詞，再回答問題':'讀一篇小短文，再用英文回答問題'),st.rb,'data-read')}</div>`:''}`;
 }
 /* --- word cards --- */
 function drawWords(){
  Q=null;RS=null;const V=LESSONS[CL].vocab;
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">第 ${CL} 課 單字卡</span></div>
  ${say('happy','點卡片翻面看中文，按喇叭聽發音！')}
- <div class="kinds"><span style="background:var(--sky)">n. 名詞＝人或東西</span><span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>
+ ${kindsHTML(CL)}
  <div class="wgrid">${V.map((v,i)=>`<div class="wc torn ${v[2]==='p'?'pp':'aa'}" data-wc="${i}" role="button" tabindex="0" aria-label="${v[0]}，點我翻面">${spk(v[0])}<span class="tag">${KIND[v[2]]}</span><div class="f"><b>${v[0]}</b><small>點我翻面</small></div><div class="bk"><b>${v[1]}</b><div class="ex">${beWrap(v[3])}</div><small>${v[4]}</small></div></div>`).join('')}</div>
  <div class="rowc" style="margin:20px 0"><button class="btn" data-vg="0">去玩聽聽選選</button><button class="btn alt" id="home">回練習列表</button></div>`;
 }
