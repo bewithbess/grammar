@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223064949">
+<meta name="bwb-version" content="20261223070744">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -96,7 +96,8 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .mechip{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:6px;font-size:15px;white-space:nowrap}
 .mechip[hidden]{display:none}
 .mechip b{background:var(--sun);padding:0 8px;font-family:var(--hand);font-size:20px;font-weight:400}
-.mechip button{color:var(--mute);text-decoration:underline;font-size:13px;min-height:0;padding:0}
+.mechip button.nm{background:var(--sun);color:var(--ink);padding:0 10px;font-family:var(--hand);font-size:20px;min-height:0;border:0;border-bottom:2px dashed var(--ink);cursor:pointer}
+.who button.nm{background:var(--sun);color:var(--ink);padding:0 8px;font:inherit;border:0;border-bottom:2px dashed var(--ink);cursor:pointer}
 .who button{text-decoration:underline;color:var(--mute);font-size:15px;min-height:0;padding:0}
 </style>
 <header><div class="wrap">
@@ -471,7 +472,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 11</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 12</p>
 
 <script>
 {
@@ -1048,7 +1049,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  const box=$('#login'),inp=$('#codeIn'),err=$('#codeErr'),go=$('#codeGo');
  $('#loginBB').innerHTML=bb('happy');
  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;$('#meChip').hidden=false;$('#meChip').innerHTML=`<b>${esc(nm)}</b><button class="swap">換人</button>`;$('#sync').innerHTML=`<span class="who">已登入：<b>${esc(nm)}</b>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}<button class="swap">換人</button></span>`};
+ const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;$('#meChip').hidden=false;$('#meChip').innerHTML=`<button class="swap nm" type="button" title="點名字可以換人" aria-label="${esc(nm)}，點一下可以換人">${esc(nm)}</button>`;$('#sync').innerHTML=`<span class="who">已登入：<button class="swap nm" type="button" title="點名字可以換人">${esc(nm)}</button>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}</span>`};
  const ask=()=>{box.hidden=false;setTimeout(()=>inp.focus(),50)};
  async function login(){const c=inp.value.trim().toUpperCase().replace(/\s+/g,'');if(!c){err.textContent='請先輸入代號';return}
   err.textContent='';go.disabled=true;go.textContent='確認中…';
@@ -1059,7 +1060,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
    location.reload();
   }catch(e){err.textContent='連不上網路，請稍後再試';go.disabled=false;go.textContent='開始'}}
  go.addEventListener('click',login);inp.addEventListener('keydown',e=>{if(e.key==='Enter')login()});
- document.addEventListener('click',e=>{if(e.target.closest('.swap')&&confirm('要換成別的學生嗎？')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
+ document.addEventListener('click',e=>{if(e.target.closest('.swap')&&confirm('要換成別的學生嗎？\n（換人後要重新輸入學生代號）')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
  if(!CODE){ask();return}
  showWho();
  if(!API)return;
