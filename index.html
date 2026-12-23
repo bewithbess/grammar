@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223043426">
+<meta name="bwb-version" content="20261223060025">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -467,7 +467,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 7</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 9</p>
 
 <script>
 {
@@ -575,10 +575,10 @@ $('#deck').addEventListener('click',e=>{
 });
 /* ---------- lesson 2 data ---------- */
 const BANK2={
- s:[['I',"'m not",'I 的否定是 I\'m not（沒有 amn\'t）。'],['she',"isn't",'she 用 is，加 not 變 isn\'t。'],['you',"aren't",'you 用 are，加 not 變 aren\'t。'],['we',"aren't",'we 用 are，變 aren\'t。'],['it',"isn't",'it 用 is，變 isn\'t。'],['Tom',"isn't",'Tom 是一個人，用 isn\'t。'],['Amy and I',"aren't",'兩個人用 are，變 aren\'t。'],['the cake',"isn't",'一個蛋糕用 is，變 isn\'t。'],['they',"aren't",'they 用 are，變 aren\'t。'],['my parents',"aren't",'parents 很多個，用 aren\'t。']].map((x,i)=>({id:'2s'+(i+1),L:2,t:'sort',s:x[0],a:x[1],why:x[2],bins:["'m not","isn't","aren't"],ask:'加上 not，要放進哪個信封？'})),
- p:[['___ you hungry?','Are',['Am','Is','Are'],'you 配 are，問句把 Are 放最前面。','你餓了嗎？'],['___ Amy in Class 5?','Is',['Am','Is','Are'],'Amy 是一個人，用 Is。','Amy 在五班嗎？'],['___ I late?','Am',['Am','Is','Are'],'I 配 am，問句用 Am。','我遲到了嗎？'],['Is the cake sweet? Yes, ___ is.','it',['he','she','it'],'蛋糕是東西，用 it 回答。','蛋糕甜嗎？是的。'],['Are you Tom? Yes, ___ am.','I',['I','you','he'],'別人問 you，你要用 I 回答。','你是 Tom 嗎？是的。'],['Are they your friends? No, they ___.',"aren't",["isn't","aren't","'m not"],'they 用 are，否定是 aren\'t。','他們是你的朋友嗎？不是。'],['Is Tom tall? No, he ___.',"isn't",["isn't","aren't","not"],'he 用 is，否定是 isn\'t。','Tom 高嗎？不高。'],['Are you hungry? No, ___.',"I'm not",["I'm not","I amn't","I not"],'沒有 amn\'t，要說 I\'m not。','你餓了嗎？不餓。']].map((x,i)=>({id:'2p'+(i+1),L:2,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
- b:[['我不餓。','I am not hungry.',['is'],'not 排在 am 後面。'],['她不在家。','She is not at home.',['are'],'not 排在 is 後面。'],['你是 Amy 嗎？','Are you Amy?',['Is'],'問句把 Are 搬到最前面。'],['蛋糕好吃嗎？','Is the cake good?',['Are'],'一個蛋糕用 Is，放最前面。'],['他們不是學生。','They are not students.',['is'],'they 配 are，not 在後面。']].map((x,i)=>({id:'2b'+(i+1),L:2,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
- f:[['Is you a student?',0,'Are',['Am','Is','Are'],'you 配 are，問句用 Are。'],["She aren't tall.",1,"isn't",["isn't","aren't","'m not"],'she 用 is，否定是 isn\'t。'],['Is Amy your sister? Yes, he is.',5,'she',['he','she','it'],'Amy 是女生，用 she 回答。'],['Are the cat cute?',0,'Is',['Am','Is','Are'],'一隻貓用 Is。'],['Is they in the park?',0,'Are',['Am','Is','Are'],'they 配 are，用 Are。'],["We isn't hungry.",1,"aren't",["isn't","aren't","'m not"],'we 用 are，否定是 aren\'t。']].map((x,i)=>({id:'2f'+(i+1),L:2,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+ s:[['I',"'m not",'I 的否定是 I\'m not（沒有 amn\'t）。'],['she',"isn't",'she 用 is，加 not 變 isn\'t。'],['you',"aren't",'you 用 are，加 not 變 aren\'t。'],['we',"aren't",'we 用 are，變 aren\'t。'],['it',"isn't",'it 用 is，變 isn\'t。'],['Tom',"isn't",'Tom 是一個人，用 isn\'t。'],['Amy and I',"aren't",'兩個人用 are，變 aren\'t。'],['the baby',"isn't",'一個寶寶用 is，變 isn\'t。'],['they',"aren't",'they 用 are，變 aren\'t。'],['my parents',"aren't",'parents 很多個，用 aren\'t。']].map((x,i)=>({id:'2s'+(i+1),L:2,t:'sort',s:x[0],a:x[1],why:x[2],bins:["'m not","isn't","aren't"],ask:'加上 not，要放進哪個信封？'})),
+ p:[['___ you thirsty?','Are',['Am','Is','Are'],'you 配 are，問句把 Are 放最前面。','你口渴嗎？'],['___ Amy sick today?','Is',['Am','Is','Are'],'Amy 是一個人，用 Is。','Amy 今天生病了嗎？'],['___ I late?','Am',['Am','Is','Are'],'I 配 am，問句用 Am。','我遲到了嗎？'],['Is the music loud? Yes, ___ is.','it',['he','she','it'],'音樂是東西，用 it 回答。','音樂很大聲嗎？是的。'],['Are you sleepy? Yes, ___ am.','I',['I','you','he'],'別人問 you，你要用 I 回答。','你想睡覺嗎？是的。'],['Are they angry? No, they ___.',"aren't",["isn't","aren't","'m not"],'they 用 are，否定是 aren\'t。','他們在生氣嗎？沒有。'],['Is Tom sad? No, he ___.',"isn't",["isn't","aren't","not"],'he 用 is，否定是 isn\'t。','Tom 難過嗎？沒有。'],['Are you hot? No, ___.',"I'm not",["I'm not","I amn't","I not"],'沒有 amn\'t，要說 I\'m not。','你很熱嗎？不會。']].map((x,i)=>({id:'2p'+(i+1),L:2,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['我不口渴。','I am not thirsty.',['is'],'not 排在 am 後面。'],['她沒有生病。','She is not sick.',['are'],'not 排在 is 後面。'],['你想睡覺嗎？','Are you sleepy?',['Is'],'問句把 Are 搬到最前面。'],['水壺是空的嗎？','Is the water bottle empty?',['Are'],'一個水壺用 Is，放最前面。'],['他們沒有生氣。','They are not angry.',['is'],'they 配 are，not 在後面。']].map((x,i)=>({id:'2b'+(i+1),L:2,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['Is you thirsty?',0,'Are',['Am','Is','Are'],'you 配 are，問句用 Are。'],["She aren't sick.",1,"isn't",["isn't","aren't","'m not"],'she 用 is，否定是 isn\'t。'],['Is Amy sad? Yes, he is.',4,'she',['he','she','it'],'Amy 是女生，用 she 回答。'],['Are the baby sleepy?',0,'Is',['Am','Is','Are'],'一個寶寶用 Is。'],['Is they hot?',0,'Are',['Am','Is','Are'],'they 配 are，用 Are。'],["We isn't thirsty.",1,"aren't",["isn't","aren't","'m not"],'we 用 are，否定是 aren\'t。']].map((x,i)=>({id:'2f'+(i+1),L:2,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
 };
 const NOTS=[];
 const CT2=[];
@@ -635,51 +635,53 @@ const READ1={title:'Hi, I am Amy!',lines:[
  {q:'Tom is ___.',o:['tall','small','cute'],a:0,why:'文章說 He is tall.（他很高）；small 和 cute 是在說 Lucky'}
 ]};
 const VOC2=[
- ['sister','姊妹','p',"She isn't my sister.",'她不是我的姊妹。'],
- ['brother','兄弟','p',"Is Tom your brother?",'Tom 是你的兄弟嗎？'],
- ['home','家','p',"She is not at home.",'她不在家。'],
- ['library','圖書館','p',"Are you in the library?",'你在圖書館嗎？'],
- ['cake','蛋糕','p',"Is the cake sweet?",'蛋糕甜嗎？'],
- ['busy','忙碌的','a',"I am not busy.",'我不忙。'],
- ['late','遲到的','a',"Am I late?",'我遲到了嗎？'],
- ['sick','生病的','a',"Is he sick? Yes, he is.",'他生病了嗎？是的。'],
- ['ready','準備好的','a',"Are you ready?",'你準備好了嗎？'],
- ['sweet','甜的','a',"The cake isn't sweet.",'蛋糕不甜。']
+ ['thirsty','口渴的','a','Are you thirsty? Yes, I am.','你口渴嗎？是的。'],
+ ['sleepy','想睡的','a','The baby is sleepy.','寶寶想睡了。'],
+ ['sick','生病的','a','Is Tom sick today? Yes, he is.','Tom 今天生病了嗎？是的。'],
+ ['sad','難過的','a','Amy is not sad. She is happy.','Amy 不難過，她很開心。'],
+ ['angry','生氣的','a',"Is your teacher angry? No, she isn't.",'你的老師在生氣嗎？沒有。'],
+ ['hot','熱的','a',"It is hot today. I'm not cold.",'今天很熱，我不冷。'],
+ ['loud','大聲的、吵的','a','The music is very loud.','音樂很大聲。','r'],
+ ['empty','空的','a','My water bottle is empty.','我的水壺是空的。','r']
 ];
 const NAMEC={'Ms. Smith':'#c25e00','Mr. Brown':'#7a4fb0','Ben':'#4f7d10','Amy':'#c2412f','Tom':'#1f62b0'};
-const READ2={title:'Tom Is Not Here Today',dialog:true,lines:[
- ['It is Monday morning. The students are in the classroom.','星期一早上，學生們都在教室裡。'],
- ['Good morning, class! Tom is not here today.','各位同學早安！Tom 今天沒有來。','Ms. Smith'],
- ['Is he late?','他遲到了嗎？','Ben'],
- ["No, he isn't. He is sick.",'沒有，他生病了。','Ms. Smith'],
- ['Oh no! Is he very sick?','噢，不會吧！他病得很嚴重嗎？','Amy'],
- ["No, he isn't. He is at home in bed.",'沒有，他在家躺著休息。','Ms. Smith'],
- ['Oh, good!','噢，那就好！','Amy']
+const READ2={title:'A Hot Afternoon',lines:[
+ ['It is a hot Saturday afternoon.','這是一個很熱的星期六下午。'],
+ ['Tom and his little sister, Lily, are at the park.','Tom 和他的妹妹 Lily 在公園。'],
+ ['Their dad is at the store.','他們的爸爸在商店。'],
+ ['Tom is thirsty, but his water bottle is empty.','Tom 口渴了，可是他的水壺是空的。'],
+ ['Lily is not happy.','Lily 不開心。'],
+ ['She is angry.','她很生氣。'],
+ ['Her ice cream is on the ground!','她的冰淇淋掉在地上了！'],
+ ['Now Dad is back with two cold drinks and a new ice cream.','現在爸爸回來了，帶著兩杯冰涼的飲料和一支新的冰淇淋。'],
+ ['Tom is not thirsty now, and Lily is not angry.','現在 Tom 不渴了，Lily 也不生氣了。'],
+ ['Is it a bad day?','今天很糟嗎？'],
+ ["No, it isn't. It is a great day!",'才不會！今天很棒！']
 ],qs:[
- {q:'Is Tom at school today?',o:['Yes, he is.',"No, he isn't.",'Yes, I am.'],a:1,why:'Smith 老師說 Tom is not here today.（Tom 今天沒有來）'},
- {q:'Is Tom late?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"Ben 問 Is he late? Smith 老師說 No, he isn't.（他沒有遲到）"},
- {q:'Tom is ___.',o:['sick','busy','happy'],a:0,why:'Smith 老師說 He is sick.（他生病了）'},
- {q:'Tom is ___.',o:['at school','at home','in the library'],a:1,why:'Smith 老師說 He is at home in bed.（他在家躺著休息）'},
- {q:'Is Tom very sick?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"Amy 問 Is he very sick? Smith 老師說 No, he isn't.（沒有很嚴重）"}
+ {q:'Is it cold today?',o:['Yes, it is.',"No, it isn't.","No, I'm not."],a:1,why:'文章說 It is a hot Saturday afternoon.（很熱的下午），所以不冷'},
+ {q:'Tom is ___.',o:['thirsty','sleepy','sick'],a:0,why:'文章說 Tom is thirsty.（Tom 口渴了）'},
+ {q:'Lily is angry. Her ___ is on the ground.',o:['water bottle','ice cream','drink'],a:1,why:'文章說 Her ice cream is on the ground!（她的冰淇淋掉在地上）'},
+ {q:'At first, Dad is at the ___.',o:['park','store','school'],a:1,why:'文章一開始說 Their dad is at the store.（爸爸在商店）'},
+ {q:'At the end, Tom and Lily are ___.',o:['happy','angry','thirsty'],a:0,why:'最後 Tom 不渴了、Lily 不生氣了，今天是 a great day，所以他們很開心'}
 ]};
 const VG=[{name:'聽聽選選',d:'聽發音，選出你聽到的單字',c:'var(--am)'},{name:'拼拼字',d:'用字母方塊拼出單字',c:'var(--sky)'}];
 const KIND={p:'n. 名詞',a:'adj. 形容詞'};
 const beWrap=s=>s.replace(/\b(am|is|are|Am|Is|Are)\b/g,m=>`<b class="t-${m.toLowerCase()}">${m}</b>`);
 function vocabQs(n,V){return {
  h:V.map((v,i)=>({id:`w${n}h${i}`,t:'hear',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})),
- sp:V.map((v,i)=>({id:`w${n}s${i}`,t:'spell',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`}))}}
+ sp:V.map((v,i)=>v[5]==='r'?null:({id:`w${n}s${i}`,t:'spell',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})).filter(Boolean)}}
 const DRAMA1=[];
 const DRAMA2=[];
 const DRAMAS={
  1:{title:'Amy 第一天上學',lines:DRAMA1,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
- 2:{title:'上學前',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
+ 2:{title:'Amy 怎麼了？',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
 };
 const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[CL]=new Set());
 const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
 const dramaHTML=(hunt)=>{let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':spk(d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
-const KINDS={1:'n. 名詞＝人或東西',2:'n. 名詞＝人、東西或地方'};
-const kindsHTML=n=>`<div class="kinds"><span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span><span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>`;
+const KINDS={1:'n. 名詞＝人或東西',2:null};
+const kindsHTML=n=>`<div class="kinds">${KINDS[n]===null?'':`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`}<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>`;
 const introSteps=n=>[];
 
 const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2}};
@@ -709,7 +711,8 @@ const LSt=n=>S.L[n]||(S.L[n]={read:false,best:{}});
 let ref=null,saving=false,again=false;
 function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push();meta()}
 async function push_claude(){if(!ref)return;if(saving){again=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(again){again=false;push()}}
-let CL=1;try{CL=+localStorage.getItem(KEY+'-cl')||1}catch(e){}if(!LESSONS[CL])CL=1;
+const OPENG=()=>{let o=1;try{o=+localStorage.getItem('bwb-open-'+CODE)||1}catch(e){}return o};const isOpen=n=>!!LESSONS[n]&&n<=OPENG();
+let CL=1;try{CL=+localStorage.getItem(KEY+'-cl')||1}catch(e){}if(!isOpen(CL))CL=1;
 const stepKey=n=>n===1?KEY+'-step':KEY+'-step-'+n;
 
 /* ---------- helpers ---------- */
@@ -727,7 +730,7 @@ const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 /* ---------- map ---------- */
 function renderMap(){
  const s1=STAGES[0];let goSet=false;
- const path=s1[2].map((u,i)=>{const n=i+1;if(!LESSONS[n])return `<div class="node"><span class="dot">${LOCK}</span><span class="nm">${n}. ${u}</span></div>`;
+ const path=s1[2].map((u,i)=>{const n=i+1;if(!isOpen(n))return `<div class="node"><span class="dot">${LOCK}</span><span class="nm">${n}. ${u}</span>${LESSONS[n]?'<span class="prog">上完課就會開放</span>':''}</div>`;
   const p=Math.round(progress(n)*100);let tag='';if(p<100&&!goSet){goSet=true;tag=`<span class="go1">${n===1&&p===0?'從這裡開始':'繼續這裡'}</span>`}else if(p>=100)tag='<span class="go1" style="background:var(--is)">完成！</span>';
   return `<a class="node open" href="#practice-${n}">${tag}<span class="dot" style="${n%2?'':'background:var(--is)'}">${n}</span><span class="nm">${u}</span><span class="prog">${p}% done</span></a>`}).join('');
  let k=s1[2].length;
@@ -896,7 +899,7 @@ function finish(){
  if(Q.mode==='vg'){const i=Q.vi,st0=LSt(CL);st0.vb=st0.vb||{};if(st0.vb[i]==null||sc>st0.vb[i]){st0.vb[i]=sc;save()}
   extra=i===0?`<button class="btn" data-vg="1">下一關：拼拼字</button>`:LESSONS[CL].read?`<button class="btn" data-read>下一關：讀讀看</button>`:`<button class="btn alt" id="home">回練習列表</button>`}
  if(Q.mode==='round'){const i=Q.ri,b=LSt(CL).best;if(b[i]==null||sc>b[i]){b[i]=sc;save()}
-  extra=i<3?`<button class="btn" data-round="${i+1}">下一關</button>`:LESSONS[CL].vocab?`<button class="btn" data-vg="0">下一關：單字背熟</button>`:(LESSONS[CL+1]?`<a class="btn" href="#practice-${CL+1}">前往第 ${CL+1} 課</a>`:`<a class="btn" href="#map">回路線圖</a>`)}
+  extra=i<3?`<button class="btn" data-round="${i+1}">下一關</button>`:LESSONS[CL].vocab?`<button class="btn" data-vg="0">下一關：單字背熟</button>`:(isOpen(CL+1)?`<a class="btn" href="#practice-${CL+1}">前往第 ${CL+1} 課</a>`:`<a class="btn" href="#map">回路線圖</a>`)}
  const wn=Object.keys(S.wrong).filter(id=>ALL[id]).length;
  stage().innerHTML=`<div class="done torn">${tape(1,'left:50%;top:4px;margin-left:-48px')}${st===3?'<span class="stamp">滿分<i>PERFECT</i></span>':''}${bb(st>=2?'happy':'wow')}<h1>${Q.mode==='review'?'複習完成！':(Q.mode==='vg'?VG[Q.vi].name:LESSONS[CL].rounds[Q.ri].name)+' 完成！'}</h1>${stk(st)}<div class="score">${Q.ok} / ${L}</div>
  <p>${st===3?'全部答對，超強！':st===2?'很不錯！再玩一次集滿三張貼紙！':'沒關係，回去看看觀念再試一次！'}</p>
@@ -954,6 +957,7 @@ let view='';
 function meta(){const n=Object.keys(S.wrong).filter(id=>ALL[id]).length;const el=$('#wrongN');el.hidden=!n;el.textContent=n}
 function route(){
  const h=location.hash.slice(1).replace(/^lesson-/,'practice-');const m=h.match(/^(lesson|practice)-(\d+)$/);
+ if(m&&!isOpen(+m[2])){location.hash='#map';return}
  if(m&&LESSONS[+m[2]]){view=m[1];if(CL!==+m[2]){CL=+m[2];tri=0;NI=0;FI=0;flipped=false;ct2=false}try{localStorage.setItem(KEY+'-cl',CL)}catch(e){}}
  else view=h==='notebook'?'notebook':'map';
  document.querySelectorAll('main>.view').forEach(s=>s.hidden=s.id!=='v-'+view);
@@ -995,8 +999,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  async function login(){const c=inp.value.trim().toUpperCase().replace(/\s+/g,'');if(!c){err.textContent='請先輸入代號';return}
   err.textContent='';go.disabled=true;go.textContent='確認中…';
   try{let name=c,prog=null;
-   if(API){const r=await apiGet(c);if(!r||!r.ok){err.textContent='找不到這個代號，請再確認一次';go.disabled=false;go.textContent='開始';return}name=r.name||c;prog=r.progress}
-   localStorage.setItem('bwb-code',c);localStorage.setItem('bwb-name',name);
+   let r0=null;if(API){const r=await apiGet(c);if(!r||!r.ok){err.textContent='找不到這個代號，請再確認一次';go.disabled=false;go.textContent='開始';return}r0=r;name=r.name||c;prog=r.progress}
+   localStorage.setItem('bwb-code',c);localStorage.setItem('bwb-name',name);if(API&&r0)localStorage.setItem('bwb-open-'+c,+r0.grammarOpen||1);
    if(prog&&prog.v===1){const k='bwb-p-'+c;let loc=null;try{loc=JSON.parse(localStorage.getItem(k))}catch(e){}if(!loc||(prog.at||0)>(loc.at||0))localStorage.setItem(k,JSON.stringify(prog))}
    location.reload();
   }catch(e){err.textContent='連不上網路，請稍後再試';go.disabled=false;go.textContent='開始'}}
@@ -1007,6 +1011,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  if(!API)return;
  apiGet(CODE).then(r=>{if(!r||!r.ok){localStorage.removeItem('bwb-code');ask();err.textContent='這個代號已經不能用了，請問 Bess 老師';return}
   if(r.name){localStorage.setItem('bwb-name',r.name);showWho()}
+  const og=+r.grammarOpen||1;if(og!==OPENG()){try{localStorage.setItem('bwb-open-'+CODE,og)}catch(e){}if(view==='map')renderMap();else if(!isOpen(CL))location.hash='#map'}
   const x=r.progress;
   if(x&&x.v===1&&(x.at||0)>(S.at||0)){S=norm(x);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}meta();if(view==='map')renderMap();if(view==='notebook')renderNote();if(view==='practice'&&!Q)practiceHome()}
   else if((S.at||0)>((x&&x.at)||0))push();
