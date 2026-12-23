@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223060025">
+<meta name="bwb-version" content="20261223064949">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -426,6 +426,10 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .rtip{text-align:center;min-height:2.6em;background:var(--sun);padding:8px 12px;font-weight:700;font-size:17px;max-width:560px;margin:0 auto 16px;transform:rotate(-.5deg)}
 .ptext{font-family:var(--hand);font-size:clamp(24px,4.6vw,30px);line-height:1.75;max-width:640px;margin:0 auto;background:repeating-linear-gradient(transparent 0 calc(1.75em - 2px),#e4d8c2 calc(1.75em - 2px) 1.75em)}
 .ln{cursor:pointer;border-radius:3px;padding:0 1px}
+.tstu{margin-left:auto;margin-right:10px;font:700 15px/1.2 var(--wk);background:var(--sun);border:2px solid var(--ink);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.tstu{}@media(max-width:520px){.tstu{font-size:13px;padding:4px 7px;margin-right:6px}}
+.tpick{position:fixed;inset:0;z-index:120;background:rgba(43,42,56,.45);display:grid;place-items:center;padding:20px}.tpick[hidden]{display:none}.tpick .box{background:var(--paper);max-width:420px;width:100%;padding:28px 24px 22px;text-align:center}.tpick h2{font-size:22px;margin:0 0 14px}.tlist{display:grid;gap:10px;margin-bottom:14px}.tlist button{font:700 20px/1.2 var(--wk);padding:12px;border:2.5px solid var(--ink);background:#fff;cursor:pointer}.tlist button.on{background:var(--sun)}.tlist small{display:block;font:500 13px/1.3 var(--wk);color:var(--mute);margin-top:2px}.trow{display:flex;gap:8px;margin-bottom:6px}.trow input{flex:1;min-width:0;font:700 22px/1.2 'Archivo Black',sans-serif;text-align:center;letter-spacing:.1em;padding:8px;border:2.5px solid var(--ink)}.terr{color:var(--red);min-height:1.4em;font-weight:700;margin-bottom:6px}
+.plg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 14px}.plc{display:flex;align-items:center;justify-content:center;gap:8px;min-height:76px;background:#fff;border:2.5px solid var(--ink);font:28px/1.2 var(--hand);color:var(--ink);cursor:pointer}.plc.on{background:#fff8d9}.plc .w.sq{opacity:0;transition:opacity .2s}.plc .w{transition:opacity .2s}
 .rdl{padding-left:5.3em;text-indent:-5.3em}.rdl .ln,.rdl0 .ln{text-indent:0}
 .rwho{display:inline-block;width:4.8em;margin-right:.5em;text-align:right;text-indent:0;font-weight:700;white-space:nowrap}
 @media(max-width:520px){.rdl{padding-left:4.6em;text-indent:-4.6em}.rwho{width:4.94em;margin-right:.47em;font-size:.85em}}
@@ -467,7 +471,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 9</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 11</p>
 
 <script>
 {
@@ -641,8 +645,8 @@ const VOC2=[
  ['sad','難過的','a','Amy is not sad. She is happy.','Amy 不難過，她很開心。'],
  ['angry','生氣的','a',"Is your teacher angry? No, she isn't.",'你的老師在生氣嗎？沒有。'],
  ['hot','熱的','a',"It is hot today. I'm not cold.",'今天很熱，我不冷。'],
- ['loud','大聲的、吵的','a','The music is very loud.','音樂很大聲。','r'],
- ['empty','空的','a','My water bottle is empty.','我的水壺是空的。','r']
+ ['loud','大聲的、吵的','a','The music is very loud.','音樂很大聲。'],
+ ['empty','空的','a','My water bottle is empty.','我的水壺是空的。']
 ];
 const NAMEC={'Ms. Smith':'#c25e00','Mr. Brown':'#7a4fb0','Ben':'#4f7d10','Amy':'#c2412f','Tom':'#1f62b0'};
 const READ2={title:'A Hot Afternoon',lines:[
@@ -681,10 +685,57 @@ const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().k
 const dramaHTML=(hunt)=>{let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':spk(d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
 const KINDS={1:'n. 名詞＝人或東西',2:null};
-const kindsHTML=n=>`<div class="kinds">${KINDS[n]===null?'':`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`}<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span></div>`;
+const kindsHTML=n=>{const V=(LESSONS[n]&&LESSONS[n].vocab)||[],hp=V.some(v=>v[2]==='p'),ha=V.some(v=>v[2]==='a');return `<div class="kinds">${hp&&KINDS[n]!==null?`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`:''}${ha?'<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span>':''}</div>`};
 const introSteps=n=>[];
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2}};
+/* ---------- lesson 3 data ---------- */
+const BANK3={
+ s:[['bag','s','一般的字直接加 s：bags。','bags'],['box','es','x 結尾加 es：boxes。','boxes'],['watch','es','ch 結尾加 es：watches。','watches'],['notebook','s','一般的字直接加 s：notebooks。','notebooks'],['bus','es','s 結尾加 es：buses。','buses'],['dictionary','ies','子音＋y 結尾，y 變 i 再加 es：dictionaries。','dictionaries'],['eraser','s','一般的字直接加 s：erasers。','erasers'],['baby','ies','子音＋y 結尾，y 變 ies：babies。','babies'],['dish','es','sh 結尾加 es：dishes。','dishes'],['boy','s','o 是母音，母音＋y 直接加 s：boys。','boys'],['city','ies','子音＋y 結尾，y 變 ies：cities。','cities'],['ruler','s','一般的字直接加 s：rulers。','rulers']].map((x,i)=>({id:'3s'+(i+1),L:3,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['s','es','ies'],ask:'變成很多個，後面要加什麼？'})),
+ p:[['I have ___ eraser.','an',['a','an','two'],'eraser 開頭是母音的音，用 an。','我有一個橡皮擦。'],['It is ___ umbrella.','an',['a','an','the'],'umbrella 開頭是母音的音，用 an。','它是一把雨傘。'],['It is ___ notebook.','a',['a','an','two'],'notebook 開頭是子音，用 a。','它是一本筆記本。'],['Two ___ are on the desk.','watches',['watch','watchs','watches'],'ch 結尾加 es：watches。','兩支手錶在桌上。'],['The boxes ___ empty.','are',['am','is','are'],'boxes 很多個，用 are。','盒子都是空的。'],['Three ___ are in my bag.','dictionaries',['dictionary','dictionarys','dictionaries'],'子音＋y，y 變 ies。','我的書包裡有三本字典。'],['I have a ruler. ___ ruler is long.','The',['A','An','The'],'第二次說到同一把尺，用 the。','我有一把尺，那把尺很長。'],['___ sun is hot today.','The',['A','An','The'],'太陽只有一個，用 the。','今天太陽很大。'],['（桌上只有一把傘，大家都看得到）___ umbrella is yellow.','The',['A','An','The'],'大家都知道是哪一把＝指定，用 The。','那把傘是黃色的。'],['Two ___ are at the park.','children',['childs','child','children'],'child 是特別生，很多個是 children。','兩個小孩在公園。']].map((x,i)=>({id:'3p'+(i+1),L:3,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['我有一個橡皮擦。','I have an eraser.',['a'],'eraser 開頭是母音的音，用 an。'],['兩支手錶在書包裡。','Two watches are in the bag.',['is'],'watches 很多個，用 are。'],['盒子都是空的。','The boxes are empty.',['is'],'boxes 很多個，用 are。'],['太陽好大。','The sun is big.',['A'],'太陽只有一個，用 The。'],['孩子們在公園。','The children are at the park.',['childs'],'child 的很多個是 children。']].map((x,i)=>({id:'3b'+(i+1),L:3,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['I have a eraser.',2,'an',['a','an','the'],'eraser 開頭是母音的音，用 an。'],['Two box are on the desk.',1,'boxes',['box','boxs','boxes'],'x 結尾加 es：boxes。'],['The watchs are black.',1,'watches',['watchs','watches','watch'],'ch 結尾加 es：watches。'],['My books is in the bag.',2,'are',['am','is','are'],'books 很多個，用 are。'],['A sun is hot today.',0,'The',['A','An','The'],'太陽只有一個，用 The。'],['Three childs are at the park.',1,'children',['childs','childrens','children'],'child 是特別生，很多個是 children。']].map((x,i)=>({id:'3f'+(i+1),L:3,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS3=[{k:'s',name:'丟丟看',d:'變複數，要加 s、es 還是 ies？',c:'var(--sky)'},{k:'p',name:'選選看',d:'a、an、the 和複數，選出對的',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出有名詞的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出名詞的錯誤',c:'var(--are)'}];
+const FIX3=[];
+FIXES[3]=FIX3;
+const plHTML=ps=>`<div class="plg">${ps.map(p=>`<div class="plc" role="button" tabindex="0" data-pl="${p[0]}|${p[1]}|${p[2]||''}"><span class="w">${p[0]}</span>${spk(p[0])}</div>`).join('')}</div><div class="rowc"><button class="btn" data-act="plAll">全部變複數！</button></div>`;
+function plFlip(b){const [one,many,end]=b.dataset.pl.split('|'),on=!b.classList.contains('on');b.classList.toggle('on',on);const w=b.querySelector('.w');w.classList.add('sq');setTimeout(()=>{w.innerHTML=on?(end&&many.endsWith(end)?many.slice(0,-end.length)+`<b class="nt">${end}</b>`:`<b class="nt">${many}</b>`):one;w.classList.remove('sq');const sp=b.querySelector('.spk');if(sp)sp.outerHTML=spk(on?many:one)},200)}
+const STEPS3=[];
+const YN3=[];
+const VOC3=[
+ ['bag','書包、袋子','p','I have two bags.','我有兩個袋子。'],
+ ['notebook','筆記本','p','My notebooks are new.','我的筆記本是新的。'],
+ ['ruler','尺','p','The rulers are long.','這些尺很長。'],
+ ['eraser','橡皮擦','p','I have an eraser.','我有一個橡皮擦。'],
+ ['box','盒子、箱子','p','The boxes are empty.','盒子都是空的。'],
+ ['watch','手錶','p','Two watches are on the desk.','兩支手錶在桌上。'],
+ ['umbrella','雨傘','p','An umbrella is in my bag.','我的書包裡有一把雨傘。'],
+ ['dictionary','字典','p','The dictionaries are big.','這些字典很大。']
+];
+const READ3={title:'The Lost-and-Found Box',lines:[
+ ['The lost-and-found box is in our classroom.','失物招領箱在我們的教室裡。'],
+ ['It is very full!','它好滿！'],
+ ['Two watches are in the box.','箱子裡有兩支手錶。'],
+ ['They are black.','它們是黑色的。'],
+ ['Three erasers and a ruler are in the box, too.','箱子裡還有三個橡皮擦和一把尺。'],
+ ['An umbrella is on the box.','箱子上面有一把雨傘。'],
+ ['The umbrella is yellow.','那把雨傘是黃色的。'],
+ ['Ms. Smith is not happy.','Smith 老師不太開心。'],
+ ['The box is too full!','箱子太滿了！'],
+ ['Is your eraser in the box?','你的橡皮擦在箱子裡嗎？'],
+ ['Maybe it is!','說不定就在裡面喔！']
+],qs:[
+ {q:'The box is ___.',o:['empty','full','hot'],a:1,why:'文章說 It is very full!（它好滿）'},
+ {q:'The watches are ___.',o:['black','yellow','blue'],a:0,why:'文章說 Two watches… They are black.（手錶是黑色的）'},
+ {q:'Three ___ are in the box.',o:['erasers','watches','umbrellas'],a:0,why:'文章說 Three erasers…（三個橡皮擦）；手錶只有兩支'},
+ {q:'The umbrella is ___.',o:['black','yellow','in the bag'],a:1,why:'文章說 The umbrella is yellow.（雨傘是黃色的）'},
+ {q:'Is Ms. Smith happy?',o:['Yes, she is.',"No, she isn't.","No, he isn't."],a:1,why:'文章說 Ms. Smith is not happy.（老師不開心）'}
+]};
+const DRAMA3=[];
+DRAMAS[3]={title:'',lines:DRAMA3,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[3]='n. 名詞＝人或東西';
+
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -721,7 +772,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const stk=n=>`<span class="stk">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 const starsOf=sc=>sc==null?0:sc>=.9?3:sc>=.7?2:sc>0?1:0;
 const joinS=(s,a)=>a[0]==="'"?`${cap(s)}${a}`:`${cap(s)} ${a}`;
-function full(q){if(q.t==='hear'||q.t==='spell')return q.w;if(q.t==='sort')return joinS(q.s,q.a);if(q.t==='pick')return q.q.replace('___',q.a);if(q.t==='build')return q.a;const w=[...q.w];w[q.bad]=q.fix;return w.join(' ')}
+function full(q){if(q.full)return q.full;if(q.t==='hear'||q.t==='spell')return q.w;if(q.t==='sort')return joinS(q.s,q.a);if(q.t==='pick')return q.q.replace('___',q.a);if(q.t==='build')return q.a;const w=[...q.w];w[q.bad]=q.fix;return w.join(' ')}
 function label(q){const p=`第 ${q.L} 課・`;if(q.t==='hear'||q.t==='spell')return p+'單字：'+q.zh;if(q.t==='sort')return p+'丟丟看：'+q.s;if(q.t==='pick')return p+'選選看：'+q.q;if(q.t==='build')return p+'拼拼看：'+q.zh;return p+'抓抓看：'+q.w.join(' ')}
 function progress(n){const st=LSt(n),l=LESSONS[n];let c=0,t=l.rounds.length;l.rounds.forEach((r,i)=>{if(st.best[i]!=null)c++});
  if(l.vocab){t+=2;[0,1].forEach(i=>{if(st.vb&&st.vb[i]!=null)c++})}if(l.read){t++;if(st.rb!=null)c++}return c/t}
@@ -786,6 +837,8 @@ $('#deck').addEventListener('click',e=>{
   else{gp.classList.add('bad');tip.className='ntip no';tip.textContent='不對喔，not 要緊跟在 am / is / are 後面。'}return}
  if(t.closest('[data-act="notNext"]')){NI=(NI+1)%NOTS.length;$('#notBox').innerHTML=notHTML();return}
  if(t.closest('[data-act="ct2"]')){ct2=!ct2;t.closest('button').textContent=ct2?'變回來':'變身！';document.querySelectorAll('#ctr2 div').forEach((d,i)=>{d.classList.add('sq');setTimeout(()=>{d.textContent=CT2[i][ct2?1:0];d.classList.remove('sq')},220)});return}
+ const pl=t.closest('[data-pl]');if(pl&&!t.closest('.spk')){plFlip(pl);return}
+ if(t.closest('[data-act="plAll"]')){document.querySelectorAll('[data-pl]').forEach(b=>{if(!b.classList.contains('on'))plFlip(b)});return}
  if(t.closest('[data-act="flip"]')){flipped=!flipped;$('#flipBox').innerHTML=flipHTML();return}
  if(t.closest('[data-act="flipNext"]')){FI=(FI+1)%FLIPS.length;flipped=false;$('#flipBox').innerHTML=flipHTML();return}
  const mv=t.closest('[data-mv]');if(mv){const row=mv.closest('[data-mq]');if(row.dataset.done)return;row.dataset.done=1;const x=MQ[row.dataset.mq][+row.dataset.i],j=+mv.dataset.mv,ok=j===x.a;
@@ -988,6 +1041,7 @@ let tts=null;
  document.body.classList.add('has-tts')})();
 function speak(t){if(!tts)return;tts.speak(t,{language:'en',rate:.85}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;document.body.classList.remove('has-tts')}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
 
 /* ---------- student code login + Google Sheets sync ---------- */
 (()=>{
