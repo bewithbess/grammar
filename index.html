@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223070744">
+<meta name="bwb-version" content="20261223072733">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -472,7 +472,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 12</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 15</p>
 
 <script>
 {
@@ -736,7 +736,57 @@ const DRAMA3=[];
 DRAMAS[3]={title:'',lines:DRAMA3,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[3]='n. 名詞＝人或東西';
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3}};
+/* ---------- lesson 4 data ---------- */
+const BANK4={
+ s:[['I','主格','I 放在句首當主角，是主格。','I 是主格'],['me','受格','me 放在動詞或 with 後面，是受格。','me 是受格'],['he','主格','he 當主角，是主格。','he 是主格'],['him','受格','him 放在動詞後面，是受格。','him 是受格'],['she','主格','she 當主角，是主格。','she 是主格'],['her','受格','her 放在動詞後面（I love her.），是受格。','her 是受格'],['we','主格','we 當主角，是主格。','we 是主格'],['us','受格','us 放在動詞或 with 後面，是受格。','us 是受格'],['they','主格','they 當主角，是主格。','they 是主格'],['them','受格','them 放在動詞後面，是受格。','them 是受格']].map((x,i)=>({id:'4s'+(i+1),L:4,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['主格','受格'],ask:'它是主格（當主角）還是受格（放在後面）？'})),
+ p:[['I like ___.','her',['she','her','hers'],'放在 like 後面，用受格 her。','我喜歡她。'],['___ is my brother.','He',['He','Him','His'],'句首當主角，用主格 He。','他是我的哥哥。'],['Come with ___!','me',['I','me','my'],'with 後面用受格 me。','跟我一起來！'],['We love ___.','them',['they','them','their'],'放在 love 後面，用受格 them。','我們愛他們。'],['___ are in the garden.','We',['We','Us','Our'],'句首當主角，用主格 We。','我們在花園。'],['Look at ___!','him',['he','him','his'],'look at 後面用受格 him。','看他！'],['The kitten is cute. I like ___.','it',['it','him','them'],'一隻小貓用 it。','小貓很可愛，我喜歡牠。'],['My grandparents are kind. I love ___.','them',['they','them','it'],'grandparents 很多人，放在 love 後面用 them。','我的爺爺奶奶人很好，我愛他們。'],['Amy and I are friends. ___ are in Class 5.','We',['We','Us','They'],'Amy 和我＝我們，當主角用 We。','Amy 和我是朋友，我們在五班。']].map((x,i)=>({id:'4p'+(i+1),L:4,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['我愛她。','I love her.',['she'],'放在 love 後面，用 her。'],['他是我的哥哥。','He is my brother.',['Him'],'句首當主角，用 He。'],['跟我一起來。','Come with me.',['I'],'with 後面用 me。'],['我們喜歡牠。','We like it.',['Us'],'句首當主角，用 We。'],['看看他們。','Look at them.',['they'],'look at 後面用 them。']].map((x,i)=>({id:'4b'+(i+1),L:4,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['Me am happy.',0,'I',['I','Me','My'],'句首當主角，用主格 I。'],['Him is my brother.',0,'He',['He','Him','His'],'句首當主角，用主格 He。'],['I like she.',2,'her',['she','her','hers'],'like 後面用受格 her。'],['Come with I.',2,'me',['I','me','my'],'with 後面用受格 me。'],['We love they.',2,'them',['they','them','their'],'love 後面用受格 them。'],['Us are in the kitchen.',0,'We',['We','Us','Our'],'句首當主角，用主格 We。']].map((x,i)=>({id:'4f'+(i+1),L:4,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS4=[{k:'s',name:'丟丟看',d:'主格還是受格？丟進對的信封',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的主格或受格',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出有代名詞的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的代名詞',c:'var(--are)'}];
+const FIX4=[];
+FIXES[4]=FIX4;
+const STEPS4=[];
+const VOC4=[
+ ['family','家人、家庭','p','I love my family.','我愛我的家人。'],
+ ['father','爸爸（口語 dad）','p','My father is tall. I love him.','我爸爸很高，我愛他。'],
+ ['mother','媽媽（口語 mom）','p','My mother is kind. I love her.','我媽媽人很好，我愛她。'],
+ ['parents','父母','p','My parents are at home. Look at them!','我爸媽在家，你看他們！'],
+ ['brother','哥哥、弟弟','p','My brother is six. I play with him.','我弟弟六歲，我跟他一起玩。'],
+ ['sister','姊姊、妹妹','p','My sister is in Class 3. I like her.','我妹妹在三班，我喜歡她。'],
+ ['grandfather','爺爺、外公（口語 grandpa）','p','My grandfather is in the garden. I help him.','我爺爺在花園，我去幫他。'],
+ ['grandmother','奶奶、外婆（口語 grandma）','p','My grandmother is old, but she is fun.','我奶奶年紀大了，可是很好玩。'],
+ ['uncle','叔叔、舅舅、伯伯','p','My uncle is funny. He is tall.','我舅舅很好笑，他很高。'],
+ ['aunt','阿姨、姑姑、嬸嬸','p','My aunt is a teacher. She is kind.','我阿姨是老師，她人很好。']
+];
+const READ4={title:'A Sunday with My Family',lines:[
+ ['It is Sunday.','今天是星期天。'],
+ ['I am with my grandma and grandpa today.','今天我跟爺爺奶奶在一起。'],
+ ['They are old, but they are very fun.','他們年紀大了，可是很好玩。'],
+ ['Grandpa is in the garden.','爺爺在花園。'],
+ ['I help him with the flowers.','我幫他照顧花。'],
+ ['Grandma is in the kitchen.','奶奶在廚房。'],
+ ['Her cookies are sweet.','她做的餅乾很甜。'],
+ ['I love them!','我好愛那些餅乾！'],
+ ['My little brother Ben is here, too.','我的弟弟 Ben 也在這裡。'],
+ ['He is six.','他六歲。'],
+ ['I play with him.','我跟他一起玩。'],
+ ['A little kitten is with us.','一隻小貓跟我們在一起。'],
+ ['It is white.','牠是白色的。'],
+ ['We like it a lot.','我們很喜歡牠。'],
+ ['I am happy with my family!','跟家人在一起，我好開心！']
+],qs:[
+ {q:'Is it Monday today?',o:['Yes, it is.',"No, it isn't.","No, I'm not."],a:1,why:'文章說 It is Sunday.（今天是星期天），所以不是星期一'},
+ {q:'Grandpa is in the ___.',o:['kitchen','garden','classroom'],a:1,why:'文章說 Grandpa is in the garden.（爺爺在花園）'},
+ {q:'The cookies are ___.',o:['sweet','hot','empty'],a:0,why:'文章說 Her cookies are sweet.（餅乾很甜）'},
+ {q:'Ben is ___.',o:['five','six','seven'],a:1,why:'文章說 He is six.（他六歲）'},
+ {q:'The kitten is ___.',o:['white','black','yellow'],a:0,why:'文章說 It is white.（牠是白色的）'}
+]};
+const DRAMA4=[];
+DRAMAS[4]={title:'',lines:DRAMA4,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[4]='n. 名詞＝人、東西或地方';
+
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -1049,7 +1099,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  const box=$('#login'),inp=$('#codeIn'),err=$('#codeErr'),go=$('#codeGo');
  $('#loginBB').innerHTML=bb('happy');
  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;$('#meChip').hidden=false;$('#meChip').innerHTML=`<button class="swap nm" type="button" title="點名字可以換人" aria-label="${esc(nm)}，點一下可以換人">${esc(nm)}</button>`;$('#sync').innerHTML=`<span class="who">已登入：<button class="swap nm" type="button" title="點名字可以換人">${esc(nm)}</button>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}</span>`};
+ const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;$('#meChip').hidden=false;$('#meChip').innerHTML=`<button class="swapme nm" type="button" title="點名字可以換人" aria-label="${esc(nm)}，點一下可以換人">${esc(nm)}</button>`;$('#sync').innerHTML=`<span class="who">已登入：<button class="swapme nm" type="button" title="點名字可以換人">${esc(nm)}</button>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}</span>`};
  const ask=()=>{box.hidden=false;setTimeout(()=>inp.focus(),50)};
  async function login(){const c=inp.value.trim().toUpperCase().replace(/\s+/g,'');if(!c){err.textContent='請先輸入代號';return}
   err.textContent='';go.disabled=true;go.textContent='確認中…';
@@ -1060,7 +1110,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
    location.reload();
   }catch(e){err.textContent='連不上網路，請稍後再試';go.disabled=false;go.textContent='開始'}}
  go.addEventListener('click',login);inp.addEventListener('keydown',e=>{if(e.key==='Enter')login()});
- document.addEventListener('click',e=>{if(e.target.closest('.swap')&&confirm('要換成別的學生嗎？\n（換人後要重新輸入學生代號）')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
+ document.addEventListener('click',e=>{if(e.target.closest('.swapme')&&confirm('要換成別的學生嗎？\n（換人後要重新輸入學生代號）')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
  if(!CODE){ask();return}
  showWho();
  if(!API)return;
