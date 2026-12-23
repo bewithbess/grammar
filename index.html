@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223072733">
+<meta name="bwb-version" content="20261223102541">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -472,7 +472,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 15</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 16</p>
 
 <script>
 {
@@ -786,7 +786,53 @@ const DRAMA4=[];
 DRAMAS[4]={title:'',lines:DRAMA4,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[4]='n. 名詞＝人、東西或地方';
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4}};
+/* ---------- lesson 5 data ---------- */
+const BANK5={
+ s:[['my','接名詞','my 後面一定要接名詞：my hat。','my 後面接名詞'],['mine','不接名詞','mine＝my＋東西，後面不接名詞：It is mine.','mine 後面不接名詞'],['your','接名詞','your 後面要接名詞：your jacket。','your 後面接名詞'],['yours','不接名詞','yours＝your＋東西：Is it yours?','yours 後面不接名詞'],['her','接名詞','her 後面要接名詞：her skirt。','her 後面接名詞'],['hers','不接名詞','hers＝her＋東西：The skirt is hers.','hers 後面不接名詞'],['our','接名詞','our 後面要接名詞：our shoes。','our 後面接名詞'],['ours','不接名詞','ours＝our＋東西：The shoes are ours.','ours 後面不接名詞'],['their','接名詞','their 後面要接名詞：their socks。','their 後面接名詞'],['theirs','不接名詞','theirs＝their＋東西：The socks are theirs.','theirs 後面不接名詞']].map((x,i)=>({id:'5s'+(i+1),L:5,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['接名詞','不接名詞'],ask:'這個字後面要不要接名詞？'})),
+ p:[['___ jacket is black.','My',['I','My','Mine'],'後面接 jacket，用所有格 My。','我的外套是黑色的。'],['The red cap is ___.','his',['him','his','he'],'後面沒接名詞，his＝他的。','那頂紅帽子是他的。'],['Is the T-shirt ___?','yours',['your','yours','you'],'後面沒接名詞，用 yours。','T 恤是你的嗎？'],["___ dress is long.","Mom's",['Mom',"Mom's",'Moms'],"名字加 's：Mom's dress。",'媽媽的洋裝很長。'],['The pink skirt is ___.','hers',['her','hers','she'],'後面沒接名詞，用 hers。','粉紅色裙子是她的。'],['___ shoes are new.','Our',['We','Our','Ours'],'後面接 shoes，用所有格 Our。','我們的鞋子是新的。'],['The socks are ___.','mine',['my','mine','me'],'後面沒接名詞，用 mine。','那雙襪子是我的。'],['The cat is cute. ___ eyes are big.','Its',["It's",'Its','It'],"its＝牠的；it's＝it is。",'這隻貓很可愛，牠的眼睛很大。'],["Is it ___ hat?","Ben's",['Ben',"Ben's",'Bens'],"名字加 's：Ben's hat。",'它是 Ben 的帽子嗎？']].map((x,i)=>({id:'5p'+(i+1),L:5,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['我的襯衫是白色的。','My shirt is white.',['Mine'],'後面接 shirt，用 My。'],['那件外套是他的。','The jacket is his.',['him'],'his＝他的，後面不接名詞。'],["Amy 的裙子是粉紅色的。","Amy's skirt is pink.",['Amy'],"名字加 's：Amy's。"],['我們的鞋子是新的。','Our shoes are new.',['Ours'],'後面接 shoes，用 Our。'],['帽子是你的嗎？','Is the hat yours?',['your'],'後面沒接名詞，用 yours。']].map((x,i)=>({id:'5b'+(i+1),L:5,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['It is mine hat.',2,'my',['my','mine','me'],'後面接 hat，用 my。'],['The hat is my.',3,'mine',['my','mine','me'],'後面沒接名詞，用 mine。'],['It is Amy hat.',2,"Amy's",['Amy',"Amy's",'Amys'],"名字加 's：Amy's hat。"],['The dress is her.',3,'hers',['her','hers','she'],'後面沒接名詞，用 hers。'],['Me shoes are new.',0,'My',['Me','My','Mine'],'後面接 shoes，用 My。'],["It's tail is long.",0,'Its',["It's",'Its','It'],"its＝牠的；it's＝it is。"]].map((x,i)=>({id:'5f'+(i+1),L:5,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS5=[{k:'s',name:'丟丟看',d:'後面要不要接名詞？',c:'var(--sky)'},{k:'p',name:'選選看',d:'my、mine 還是 ’s？選出對的',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出說「誰的」的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的所有格',c:'var(--are)'}];
+const FIX5=[];
+FIXES[5]=FIX5;
+const STEPS5=[];
+const VOC5=[
+ ['shirt','襯衫','p','My shirt is white.','我的襯衫是白色的。'],
+ ['T-shirt','T 恤','p',"Is the T-shirt yours? Yes, it's mine.",'T 恤是你的嗎？對，是我的。'],
+ ['skirt','裙子','p','Her skirt is pink.','她的裙子是粉紅色的。'],
+ ['dress','洋裝','p',"Mom's dress is long.",'媽媽的洋裝很長。'],
+ ['jacket','外套、夾克','p','His jacket is black.','他的外套是黑色的。'],
+ ['sweater','毛衣','p',"Grandpa's sweater is warm.",'爺爺的毛衣很暖和。'],
+ ['hat','帽子','p','Is it your hat?','它是你的帽子嗎？'],
+ ['pants','長褲','p','My pants are blue.','我的長褲是藍色的。'],
+ ['shoes','鞋子','p','Our shoes are new.','我們的鞋子是新的。'],
+ ['socks','襪子','p','Your socks are on the bed.','你的襪子在床上。']
+];
+const READ5={title:'Laundry Day',lines:[
+ ['It is Saturday.','今天是星期六。'],
+ ["The clean clothes are on Mom's bed.",'洗乾淨的衣服都放在媽媽的床上。'],
+ ['The small socks are mine.','小襪子是我的。'],
+ ["The pink skirt is my sister's.",'粉紅色裙子是我姊姊的。'],
+ ["The blue shirt and the black pants are Dad's.",'藍襯衫和黑長褲是爸爸的。'],
+ ["The yellow dress is Mom's.",'黃色洋裝是媽媽的。'],
+ ['It is her favorite dress.','那是她最喜歡的洋裝。'],
+ ["Is the green sweater my brother's?",'綠色毛衣是我哥哥的嗎？'],
+ ["No, it isn't. It is Grandpa's.",'不是，是爺爺的。'],
+ ['Now the clothes are in our closets.','現在衣服都收進我們的衣櫃了。'],
+ ['Good job, family!','大家做得好！']
+],qs:[
+ {q:'The clothes are on ___ bed.',o:["Mom's","Dad's","my sister's"],a:0,why:"文章說 The clean clothes are on Mom's bed.（衣服在媽媽的床上）"},
+ {q:'The pink skirt is ___.',o:["Mom's","my sister's","Grandpa's"],a:1,why:"文章說 The pink skirt is my sister's.（裙子是姊姊的）"},
+ {q:'The blue shirt is ___.',o:["Dad's","Mom's","my brother's"],a:0,why:"文章說 The blue shirt and the black pants are Dad's.（襯衫是爸爸的）"},
+ {q:"Mom's favorite dress is ___.",o:['pink','yellow','green'],a:1,why:"文章說 The yellow dress is Mom's. It is her favorite dress.（黃色洋裝）"},
+ {q:"Is the green sweater my brother's?",o:['Yes, it is.',"No, it isn't.","No, he isn't."],a:1,why:"文章說 No, it isn't. It is Grandpa's.（是爺爺的）"}
+]};
+const DRAMA5=[];
+DRAMAS[5]={title:'',lines:DRAMA5,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[5]='n. 名詞＝人或東西';
+
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
