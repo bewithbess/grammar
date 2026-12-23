@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261222122647">
+<meta name="bwb-version" content="20261222124349">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -464,7 +464,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 5</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 6</p>
 
 <script>
 {
@@ -615,22 +615,21 @@ const VOC1=[
 const READ1={title:'Hi, I am Amy!',lines:[
  ['Hi! I am Amy.','嗨！我是 Amy。'],
  ['I am eleven years old.','我十一歲。'],
+ ['Lucky is my dog.','Lucky 是我的狗。'],
+ ['He is small and cute.','牠小小的，很可愛。'],
  ['I am a student in Class 5.','我是五班的學生。'],
- ['Tom is my classmate.','Tom 是我的同學。'],
- ['He is tall and kind.','他很高，人也很好。'],
  ['Ms. Smith is my teacher.','Smith 老師是我的老師。'],
- ['She is tall, too.','她也很高。'],
+ ['She is kind.','她人很好。'],
+ ['Tom is my classmate.','Tom 是我的同學。'],
+ ['He is tall.','他很高。'],
  ['Tom and I are good friends.','Tom 和我是好朋友。'],
- ['My dog Lucky is at home.','我的狗 Lucky 在家。'],
- ['He is cute!','牠好可愛！'],
- ['It is lunchtime now.','現在是午餐時間。'],
- ['Tom and I are hungry.','Tom 和我好餓。']
+ ['I am happy at school!','我在學校很開心！']
 ],qs:[
  {q:'Amy is ___ years old.',o:['ten','eleven','twelve'],a:1,why:'文章說 I am eleven years old.（我十一歲）'},
- {q:'Tom and Amy are ___.',o:['teachers','brothers','classmates'],a:2,why:'文章說 Tom is my classmate.（Tom 是我的同學）'},
- {q:'Tom and Amy are ___ now.',o:['hungry','tired','happy'],a:0,why:'文章說 It is lunchtime now. Tom and I are hungry.（現在是午餐時間，Tom 和我好餓）'},
- {q:'Ms. Smith is ___.',o:['a student','a teacher','my dog'],a:1,why:'文章說 Ms. Smith is my teacher.（Smith 老師是我的老師）'},
- {q:'___ is at home.',o:['Ms. Smith','Lucky','Tom'],a:1,why:'文章說 My dog Lucky is at home.（Lucky 在家）'}
+ {q:'Lucky is small and ___.',o:['cute','tall','hungry'],a:0,why:'文章說 He is small and cute.（牠小小的，很可愛）'},
+ {q:'Ms. Smith is ___.',o:['a student','a teacher','a dog'],a:1,why:'文章說 Ms. Smith is my teacher.（Smith 老師是我的老師）'},
+ {q:'Tom and Amy are ___.',o:['teachers','classmates','doctors'],a:1,why:'文章說 Tom is my classmate.（Tom 是我的同學）'},
+ {q:'Tom is ___.',o:['tall','small','cute'],a:0,why:'文章說 He is tall.（他很高）；small 和 cute 是在說 Lucky'}
 ]};
 const VOC2=[
  ['sister','姊妹','p',"She isn't my sister.",'她不是我的姊妹。'],
@@ -644,24 +643,20 @@ const VOC2=[
  ['ready','準備好的','a',"Are you ready?",'你準備好了嗎？'],
  ['sweet','甜的','a',"The cake isn't sweet.",'蛋糕不甜。']
 ];
-const READ2={title:'Where Is Tom?',lines:[
- ['It is Monday.','今天是星期一。'],
- ['Tom is not at school.','Tom 沒有在學校。'],
- ["Is he late? No, he isn't.",'他遲到了嗎？沒有。'],
- ["Is he in the library? No, he isn't.",'他在圖書館嗎？沒有。'],
- ['He is at home. He is sick.','他在家，他生病了。'],
- ['Amy is sad.','Amy 很難過。'],
- ['After school, Amy is with Tom.','放學後，Amy 去陪 Tom。'],
- ['"Are you OK, Tom?"','「Tom，你還好嗎？」'],
- ['"No, I am not. I am sick."','「不好，我生病了。」'],
- ['"This cake is for you. It is sweet!"','「這個蛋糕給你，很甜喔！」'],
- ['"Thank you, Amy!"','「謝謝你，Amy！」']
+const READ2={title:'Tom Is Not Here Today',dialog:true,lines:[
+ ['It is Monday morning. The students are in the classroom.','星期一早上，學生們都在教室裡。'],
+ ['Good morning, class! Tom is not here today.','各位同學早安！Tom 今天沒有來。','Ms. Smith'],
+ ['Is he late?','他遲到了嗎？','Ben'],
+ ["No, he isn't. He is sick.",'沒有，他生病了。','Ms. Smith'],
+ ['Oh no! Is he very sick?','噢，不會吧！他病得很嚴重嗎？','Amy'],
+ ["No, he isn't. He is at home in bed.",'沒有，他在家躺著休息。','Ms. Smith'],
+ ['Oh, good!','噢，那就好！','Amy']
 ],qs:[
- {q:'Is Tom at school?',o:['Yes, he is.',"No, he isn't.",'Yes, I am.'],a:1,why:'文章說 Tom is not at school.（Tom 沒有在學校）'},
- {q:'Is Tom late?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"文章說 Is he late? No, he isn't.（他沒有遲到）"},
- {q:'Tom is ___.',o:['sick','busy','hungry'],a:0,why:'文章說 He is sick.（他生病了）'},
- {q:'Tom is at ___.',o:['school','home','the library'],a:1,why:'文章說 He is at home.（他在家）'},
- {q:'Is Amy happy?',o:['Yes, she is.',"No, she isn't.","No, he isn't."],a:1,why:'文章說 Amy is sad.（Amy 很難過）'}
+ {q:'Is Tom at school today?',o:['Yes, he is.',"No, he isn't.",'Yes, I am.'],a:1,why:'Smith 老師說 Tom is not here today.（Tom 今天沒有來）'},
+ {q:'Is Tom late?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"Ben 問 Is he late? Smith 老師說 No, he isn't.（他沒有遲到）"},
+ {q:'Tom is ___.',o:['sick','busy','happy'],a:0,why:'Smith 老師說 He is sick.（他生病了）'},
+ {q:'Tom is ___.',o:['at school','at home','in the library'],a:1,why:'Smith 老師說 He is at home in bed.（他在家躺著休息）'},
+ {q:'Is Tom very sick?',o:['Yes, he is.',"No, he isn't.","No, she isn't."],a:1,why:"Amy 問 Is he very sick? Smith 老師說 No, he isn't.（沒有很嚴重）"}
 ]};
 const VG=[{name:'聽聽選選',d:'聽發音，選出你聽到的單字',c:'var(--am)'},{name:'拼拼字',d:'用字母方塊拼出單字',c:'var(--sky)'}];
 const KIND={p:'n. 名詞',a:'adj. 形容詞'};
@@ -673,7 +668,7 @@ const DRAMA1=[];
 const DRAMA2=[];
 const DRAMAS={
  1:{title:'Amy 第一天上學',lines:DRAMA1,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
- 2:{title:'Amy 好忙',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
+ 2:{title:'上學前',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
 };
 const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[CL]=new Set());
 const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
@@ -822,7 +817,7 @@ let RS=null;
 function drawRead(){
  Q=null;const R=LESSONS[CL].read;RS={mode:'read',found:new Set(),ans:{},ok:0};
  let wi=0;const total=R.lines.reduce((s,l)=>s+(l[0].match(/\b(am|is|are)\b/gi)||[]).length,0);RS.total=total;
- const text=R.lines.map((l,i)=>`<span class="ln" data-ln="${i}">${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`).join(' ');
+ const text=R.lines.map((l,i)=>`<span class="ln" data-ln="${i}">${l[2]?`<b>${l[2]}:</b> `:''}${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`).join(R.dialog?'<br>':' ');
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">讀讀看</span></div>
  <div class="rdg torn rd-read" id="rdg">${tape(2)}<h2>${R.title}</h2>
  <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">② 找 be 動詞</button>${spk(R.lines.map(l=>l[0]).join(' '))}</div>
