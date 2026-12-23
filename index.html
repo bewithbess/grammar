@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261222124349">
+<meta name="bwb-version" content="20261223043426">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -426,6 +426,9 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .rtip{text-align:center;min-height:2.6em;background:var(--sun);padding:8px 12px;font-weight:700;font-size:17px;max-width:560px;margin:0 auto 16px;transform:rotate(-.5deg)}
 .ptext{font-family:var(--hand);font-size:clamp(24px,4.6vw,30px);line-height:1.75;max-width:640px;margin:0 auto;background:repeating-linear-gradient(transparent 0 calc(1.75em - 2px),#e4d8c2 calc(1.75em - 2px) 1.75em)}
 .ln{cursor:pointer;border-radius:3px;padding:0 1px}
+.rdl{padding-left:5.3em;text-indent:-5.3em}.rdl .ln,.rdl0 .ln{text-indent:0}
+.rwho{display:inline-block;width:4.8em;margin-right:.5em;text-align:right;text-indent:0;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.rdl{padding-left:4.6em;text-indent:-4.6em}.rwho{width:4.94em;margin-right:.47em;font-size:.85em}}
 .rd-read .ln:hover{background:#f6efdf}
 .ln.on{background:#dcebff}
 .wd{display:inline-block;padding:0 2px;border-radius:3px;transition:background .15s}
@@ -464,7 +467,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-22 版本 6</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 7</p>
 
 <script>
 {
@@ -643,6 +646,7 @@ const VOC2=[
  ['ready','準備好的','a',"Are you ready?",'你準備好了嗎？'],
  ['sweet','甜的','a',"The cake isn't sweet.",'蛋糕不甜。']
 ];
+const NAMEC={'Ms. Smith':'#c25e00','Mr. Brown':'#7a4fb0','Ben':'#4f7d10','Amy':'#c2412f','Tom':'#1f62b0'};
 const READ2={title:'Tom Is Not Here Today',dialog:true,lines:[
  ['It is Monday morning. The students are in the classroom.','星期一早上，學生們都在教室裡。'],
  ['Good morning, class! Tom is not here today.','各位同學早安！Tom 今天沒有來。','Ms. Smith'],
@@ -817,7 +821,8 @@ let RS=null;
 function drawRead(){
  Q=null;const R=LESSONS[CL].read;RS={mode:'read',found:new Set(),ans:{},ok:0};
  let wi=0;const total=R.lines.reduce((s,l)=>s+(l[0].match(/\b(am|is|are)\b/gi)||[]).length,0);RS.total=total;
- const text=R.lines.map((l,i)=>`<span class="ln" data-ln="${i}">${l[2]?`<b>${l[2]}:</b> `:''}${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`).join(R.dialog?'<br>':' ');
+ const lnHTML=(l,i)=>`<span class="ln" data-ln="${i}">${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`;
+ const text=R.dialog?R.lines.map((l,i)=>l[2]?`<div class="rdl"><span class="rwho" style="color:${NAMEC[l[2]]||'#5b5b66'}">${l[2]}</span>${lnHTML(l,i)}</div>`:`<div class="rdl0">${lnHTML(l,i)}</div>`).join(''):R.lines.map(lnHTML).join(' ');
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">讀讀看</span></div>
  <div class="rdg torn rd-read" id="rdg">${tape(2)}<h2>${R.title}</h2>
  <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">② 找 be 動詞</button>${spk(R.lines.map(l=>l[0]).join(' '))}</div>
