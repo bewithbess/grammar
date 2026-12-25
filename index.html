@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225110855">
+<meta name="bwb-version" content="20261225111241">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -160,6 +160,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 @media(min-width:721px) and (max-width:900px){nav a span.t{font-size:15px}nav a{padding:8px 6px}}
 .mechip{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:6px;font-size:15px;white-space:nowrap}
 .mechip[hidden]{display:none}
+.hinm{font:inherit;color:inherit;background:var(--sun);border:0;border-bottom:3px dashed var(--ink);padding:0 8px;margin:0 2px;cursor:pointer;min-height:0;line-height:1.1}
 .mechip b{background:var(--sun);padding:0 8px;font-family:var(--hand);font-size:20px;font-weight:400}
 .mechip button.nm{background:var(--sun);color:var(--ink);padding:0 10px;font-family:var(--hand);font-size:20px;min-height:0;border:0;border-bottom:2px dashed var(--ink);cursor:pointer}
 .who button.nm{background:var(--sun);color:var(--ink);padding:0 8px;font:inherit;border:0;border-bottom:2px dashed var(--ink);cursor:pointer}
@@ -227,7 +228,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </style>
 <div class="hi"><div class="wrap">
   <div class="pola"><span class="tape y"></span><div class="ph" id="hiBB"></div><div class="cap">this is me!</div></div>
-  <div class="note torn"><h1>嗨！我是小<span class="cut" style="background:var(--am);transform:rotate(-5deg)">B</span></h1><p>Bess 老師派我來陪你學文法，跟著我一關一關往前走！</p><a class="btn" id="heroGo" href="#lesson-1">開始第 1 課</a></div>
+  <div class="note torn"><h1>嗨<span id="hiName"></span>！我是小<span class="cut" style="background:var(--am);transform:rotate(-5deg)">B</span></h1><p>Bess 老師派我來陪你學文法，跟著我一關一關往前走！</p><a class="btn" id="heroGo" href="#lesson-1">開始第 1 課</a></div>
 </div></div>
 <div class="path"><div class="wrap" id="stages"></div></div>
 </section>
@@ -549,7 +550,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 40</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 42</p>
 
 <script>
 {
@@ -1256,6 +1257,8 @@ function norm(x){const o=Object.assign(blank(),JSON.parse(JSON.stringify(x)));if
 let S=blank();
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)S=norm(r)}catch(e){}
 const RESET_AT=1797846763700;
+const TEST=typeof STUDENTS!=='undefined'?/測試/.test(STUDENTS[SID]||''):!!window.BWB_TEST;/* 測試帳號：不留任何紀錄 */
+if(TEST){S=blank();try{localStorage.removeItem(KEY)}catch(e){}}
 if((S.at||0)<RESET_AT){S=blank();try{Object.keys(localStorage).filter(k=>k.startsWith(KEY)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function logEvent(e){if(!CODE)return;let q=[];try{q=JSON.parse(localStorage.getItem('bwb-queue')||'[]')}catch(x){}
  q.push(Object.assign({t:Date.now()},e));try{localStorage.setItem('bwb-queue',JSON.stringify(q.slice(-200)))}catch(x){}flushLog()}
@@ -1268,7 +1271,7 @@ let pushT=null;
 function push(){if(!API||!CODE)return;clearTimeout(pushT);pushT=setTimeout(()=>{apiPost({action:'save',code:CODE,progress:S}).catch(()=>{})},1500)}
 const LSt=n=>S.L[n]||(S.L[n]={read:false,best:{}});
 let ref=null,saving=false,again=false;
-function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push();meta()}
+function save(){S.at=Date.now();if(TEST){meta();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push();meta()}
 async function push_claude(){if(!ref)return;if(saving){again=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(again){again=false;push()}}
 const OPENG=()=>{let o=1;try{o=+localStorage.getItem('bwb-open-'+CODE)||1}catch(e){}return o};const isOpen=n=>!!LESSONS[n]&&n<=OPENG();
 let CL=1;try{CL=+localStorage.getItem(KEY+'-cl')||1}catch(e){}if(!isOpen(CL))CL=1;
@@ -1627,7 +1630,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  const box=$('#login'),inp=$('#codeIn'),err=$('#codeErr'),go=$('#codeGo');
  $('#loginBB').innerHTML=bb('happy');
  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;$('#meChip').hidden=false;$('#meChip').innerHTML=`<button class="swapme nm" type="button" title="點名字可以換人" aria-label="${esc(nm)}，點一下可以換人">${esc(nm)}</button>`;$('#sync').innerHTML=`<span class="who">已登入：<button class="swapme nm" type="button" title="點名字可以換人">${esc(nm)}</button>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}</span>`};
+ const showWho=()=>{const nm=localStorage.getItem('bwb-name')||CODE;const hn=$('#hiName');if(hn)hn.innerHTML=` <button class="swapme hinm" type="button" title="點名字可以換人" aria-label="${esc(nm)}，點一下可以換人">${esc(nm)}</button>`;$('#sync').innerHTML=`<span class="who">已登入：<button class="swapme nm" type="button" title="點名字可以換人">${esc(nm)}</button>　${API?'練習紀錄會自動傳給 Bess 老師。':'（離線模式：紀錄只存在這台裝置）'}</span>`};
  const ask=()=>{box.hidden=false;setTimeout(()=>inp.focus(),50)};
  async function login(){const c=inp.value.trim().toUpperCase().replace(/\s+/g,'');if(!c){err.textContent='請先輸入代號';return}
   err.textContent='';go.disabled=true;go.textContent='確認中…';
