@@ -48,7 +48,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225173432">
+<meta name="bwb-version" content="20261225175955">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -568,7 +568,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 48</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 49</p>
 
 <script>
 {
@@ -606,9 +606,9 @@ const SUBJ=[
 ];
 const STAGES=[
  ['階段一','基礎句子',['主詞與 be 動詞','be 動詞的否定與問句','名詞單複數與 a / an / the','主格與受格',"所有格 my / Amy's / mine",'this / that / these / those＋What','位置介系詞＋Where','Who＋疑問詞總整理']],
- ['階段二','動作與習慣',['原形動詞與祈使句','一般動詞現在簡單式','do / does 否定與問句','疑問詞＋do / does','頻率副詞','助動詞 can']],
+ ['階段二','動作與習慣',['疑問詞＋名詞 What color / time / day、Whose','How 家族＋When','原形動詞與祈使句','一般動詞現在簡單式','do / does 否定與問句','疑問詞＋do / does','頻率副詞','助動詞 can']],
  ['階段三','現在、數量與過去',['現在進行式','可數與不可數名詞','There is / There are','時間介系詞 at / on / in','be 動詞過去式 was / were','一般動詞過去式']],
- ['階段四','未來、原因與比較',['未來式 will / be going to','助動詞 must / should / may','疑問詞進階 why / which / how / whose','連接詞 because / so','授與動詞 give / buy','過去進行式＋when','比較級（-er / more / as…as）','最高級']],
+ ['階段四','未來、原因與比較',['未來式 will / be going to','助動詞 must / should / may','疑問詞進階 why / which / how','連接詞 because / so','授與動詞 give / buy','過去進行式＋when','比較級（-er / more / as…as）','最高級']],
  ['階段五','動詞的好朋友',['連綴動詞 look / smell / taste','情態副詞 -ly / well','不定詞與動名詞','花費 spend / take / cost / pay','感官動詞 see / hear / watch','使役動詞 make / let / have','if 條件句']],
  ['階段六','國三進階',['現在完成式','被動語態','分詞形容詞 -ing / -ed','too…to / so…that','附加問句',"附和句 so / neither",'間接問句','關係代名詞（主格）','關係代名詞（受格、whose）']]
 ];
@@ -697,7 +697,7 @@ function flipHTML(){const f=FLIPS[FI];const keep=/^(I|Tom|Amy)$/.test(f[0]);cons
 function mqHTML(k){return MQ[k].map((x,i)=>`<div class="qrow" data-mq="${k}" data-i="${i}"><div class="q" style="font-family:${/[a-z]/i.test(x.q)?'var(--hand)':'var(--wk)'};font-size:${/[a-z]/i.test(x.q)?'':'20px'}">${x.q}</div><div class="ops">${x.o.map((o,j)=>`<button data-mv="${j}">${o}</button>`).join('')}</div><div class="tip"></div></div>`).join('')}
 const opts=q=>q.opts||['am','is','are'];
 function colorOf(v){const l=String(v).toLowerCase();if(l==='am'||l==="'m not"||l==="i'm not")return 'c-am';if(l==='is'||l==="isn't")return 'c-is';if(l==='are'||l==="aren't")return 'c-are';return 'c-n'}
-function warmBuild(){const prev=CL-1;const pool=shuffle(LESSONS[prev].bank.p.slice());const picks=pool.slice(0,2);const wr=shuffle(Object.keys(S.wrong).map(id=>ALL[id]).filter(q=>q&&q.t==='pick'&&q.L<CL&&!picks.includes(q)));W={L:CL,qs:[...picks,wr[0]||pool[2]],fromWrong:!!wr[0],done:0,ok:0,ans:{}}}
+function warmBuild(){let prev=CL-1;while(prev>1&&!LESSONS[prev])prev--;const pool=shuffle(LESSONS[prev].bank.p.slice());const picks=pool.slice(0,2);const wr=shuffle(Object.keys(S.wrong).map(id=>ALL[id]).filter(q=>q&&q.t==='pick'&&q.L<CL&&!picks.includes(q)));W={L:CL,qs:[...picks,wr[0]||pool[2]],fromWrong:!!wr[0],done:0,ok:0,ans:{}}}
 function warmHTML(){return W.qs.map((q,i)=>`<div class="qrow" data-w="${i}">${i===2&&W.fromWrong?'<span class="from">來自你的錯題本</span>':''}<div class="q">${q.q.replace('___','<span class="blank">&nbsp;</span>')}<small>${q.zh||''}</small></div><div class="ops">${opts(q).map(o=>`<button class="${colorOf(o)}" data-wv="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div><div class="tip"></div></div>`).join('')+'<div id="wend"></div>'}
 const STEPS2=[];
 
@@ -1135,17 +1135,17 @@ const DRAMA8=[
 DRAMAS[8]={title:'那是誰？',lines:DRAMA8,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[8]='n. 名詞＝人或東西';
 
-const BANK9={
- s:[['run in the classroom',"Don't",'教室裡跑步很危險，用 Don’t：Don’t run in the classroom.',"Don't run in the classroom."],['listen to your teacher','Please','這是該做的事，用 Please：Please listen to your teacher.','Please listen to your teacher.'],['write in the library books',"Don't",'圖書館的書是大家的，用 Don’t。',"Don't write in the library books."],['close the door（外面很吵）','Please','外面很吵，請人關門，用 Please。','Please close the door.'],['stand on the desk',"Don't",'站在書桌上很危險，用 Don’t。',"Don't stand on the desk."],['be quiet in the library','Please','圖書館要安靜，用 Please：Please be quiet.','Please be quiet in the library.'],['be late for school',"Don't",'上學不要遲到，用 Don’t：Don’t be late.',"Don't be late for school."],['wait for Amy（她還沒到）','Please','Amy 還沒到，請人等她，用 Please。','Please wait for Amy.'],['talk in the library',"Don't",'圖書館裡不要說話，用 Don’t。',"Don't talk in the library."],['open your book（上課了）','Please','上課要打開課本，用 Please。','Please open your book.'],['run to the door',"Don't",'在室內不要用跑的，用 Don’t。',"Don't run to the door."],['sit down（老師要上課了）','Please','要上課了，請人坐下，用 Please。','Please sit down.']].map((x,i)=>({id:'9s'+(i+1),L:9,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['Please',"Don't"],ask:'在學校裡，這件事要說 Please 還是 Don’t？'})),
- p:[['___ the window, please.','Open',['Open','Opens','You open'],'請人做事，用原形動詞開頭，不用說 you。','請打開窗戶。'],['___ run in the library.',"Don't",["Don't",'Not','No'],'叫人不要做，用 Don’t＋原形。','不要在圖書館裡跑。'],['Please ___ quiet.','be',['be','is','are'],'am、is、are 的原形是 be。','請安靜。'],["Don't ___ late for school.",'be',['be','are','is'],'Don’t 後面用原形 be。','上學不要遲到。'],["Let's ___ this book.",'read',['read','to read','reads'],'Let’s 後面直接接原形，不加 to。','我們來讀這本書吧。'],['Please wait for ___.','me',['me','I','my'],'for 後面用受格 me。','請等我。'],['___ to your teacher.','Listen',['Listen','Listens','You listens'],'用原形動詞開頭。','聽老師說。'],["Don't ___ on the chair.",'stand',['stand','stands','to stand'],'Don’t 後面用原形。','不要站在椅子上。'],['___ read together!',"Let's",["Let's","Don't",'Is'],'邀請別人一起做，用 Let’s。','我們一起讀吧！'],['Look at ___! He is so funny.','him',['him','he','his'],'at 後面用受格 him。','你看他！他好好笑。'],['Please ___ in the library. It is a quiet place.',"don't talk",["don't talk",'not talk',"don't talks"],'Please 後面也可以接 don’t＋原形。','請不要在圖書館說話，那是安靜的地方。'],['___ down, please. The movie is on.','Sit',['Sit','Sits','To sit'],'用原形動詞開頭。','請坐下，電影開始了。']].map((x,i)=>({id:'9p'+(i+1),L:9,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
- b:[['請關門。','Please close the door.',['closes'],'Please 後面用原形 close。'],['不要在教室裡跑。',"Don't run in the classroom.",['Not'],'叫人不要做，用 Don’t＋原形。'],['我們來讀這本書吧。',"Let's read this book.",['to'],'Let’s 後面直接接原形，不加 to。'],['請安靜。','Please be quiet.',['is'],'am、is、are 的原形是 be。'],['在門口等我。','Wait for me at the door.',['I'],'for 後面用受格 me。'],['不要站在椅子上。',"Don't stand on the chair.",['stands'],'Don’t 後面用原形 stand。'],['上學不要遲到。',"Don't be late for school.",['are'],'Don’t 後面用原形 be。'],['請不要在書上寫字。',"Please don't write in the books.",['not'],'Please 後面接 don’t＋原形。']].map((x,i)=>({id:'9b'+(i+1),L:9,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3],ord:'單字都對，只是順序不對。順序是：Please／Don’t／Let’s → 原形動詞 → 後面的內容。'})),
- f:[['Not run in the classroom.',0,"Don't",['Not',"Don't",'No'],'叫人不要做，用 Don’t。'],["Don't late for school.",1,'be late',['late','be late','is late'],'late 是形容詞，前面要有 be：Don’t be late.'],["Let's reads this book.",1,'read',['reads','read','to read'],'Let’s 後面用原形 read。'],['Please is quiet.',1,'be',['is','be','are'],'am、is、are 的原形是 be。'],["Don't runs in the library.",1,'run',['runs','run','to run'],'Don’t 後面用原形 run。'],['Wait for I at the door.',2,'me',['I','me','my'],'for 後面用受格 me。'],['Opens the window, please.',0,'Open',['Opens','Open','Is open'],'請人做事，用原形動詞開頭。'],['Please not talk in the library.',1,"don't",['not',"don't",'no'],'叫人不要做，用 don’t＋原形。']].map((x,i)=>({id:'9f'+(i+1),L:9,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+const BANK11={
+ s:[['run in the classroom',"Don't",'教室裡跑步很危險，用 Don’t：Don’t run in the classroom.',"Don't run in the classroom."],['listen to your teacher','Please','這是該做的事，用 Please：Please listen to your teacher.','Please listen to your teacher.'],['write in the library books',"Don't",'圖書館的書是大家的，用 Don’t。',"Don't write in the library books."],['close the door（外面很吵）','Please','外面很吵，請人關門，用 Please。','Please close the door.'],['stand on the desk',"Don't",'站在書桌上很危險，用 Don’t。',"Don't stand on the desk."],['be quiet in the library','Please','圖書館要安靜，用 Please：Please be quiet.','Please be quiet in the library.'],['be late for school',"Don't",'上學不要遲到，用 Don’t：Don’t be late.',"Don't be late for school."],['wait for Amy（她還沒到）','Please','Amy 還沒到，請人等她，用 Please。','Please wait for Amy.'],['talk in the library',"Don't",'圖書館裡不要說話，用 Don’t。',"Don't talk in the library."],['open your book（上課了）','Please','上課要打開課本，用 Please。','Please open your book.'],['run to the door',"Don't",'在室內不要用跑的，用 Don’t。',"Don't run to the door."],['sit down（老師要上課了）','Please','要上課了，請人坐下，用 Please。','Please sit down.']].map((x,i)=>({id:'11s'+(i+1),L:11,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['Please',"Don't"],ask:'在學校裡，這件事要說 Please 還是 Don’t？'})),
+ p:[['___ the window, please.','Open',['Open','Opens','You open'],'請人做事，用原形動詞開頭，不用說 you。','請打開窗戶。'],['___ run in the library.',"Don't",["Don't",'Not','No'],'叫人不要做，用 Don’t＋原形。','不要在圖書館裡跑。'],['Please ___ quiet.','be',['be','is','are'],'am、is、are 的原形是 be。','請安靜。'],["Don't ___ late for school.",'be',['be','are','is'],'Don’t 後面用原形 be。','上學不要遲到。'],["Let's ___ this book.",'read',['read','to read','reads'],'Let’s 後面直接接原形，不加 to。','我們來讀這本書吧。'],['Please wait for ___.','me',['me','I','my'],'for 後面用受格 me。','請等我。'],['___ to your teacher.','Listen',['Listen','Listens','You listens'],'用原形動詞開頭。','聽老師說。'],["Don't ___ on the chair.",'stand',['stand','stands','to stand'],'Don’t 後面用原形。','不要站在椅子上。'],['___ read together!',"Let's",["Let's","Don't",'Is'],'邀請別人一起做，用 Let’s。','我們一起讀吧！'],['Look at ___! He is so funny.','him',['him','he','his'],'at 後面用受格 him。','你看他！他好好笑。'],['Please ___ in the library. It is a quiet place.',"don't talk",["don't talk",'not talk',"don't talks"],'Please 後面也可以接 don’t＋原形。','請不要在圖書館說話，那是安靜的地方。'],['___ down, please. The movie is on.','Sit',['Sit','Sits','To sit'],'用原形動詞開頭。','請坐下，電影開始了。']].map((x,i)=>({id:'11p'+(i+1),L:11,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['請關門。','Please close the door.',['closes'],'Please 後面用原形 close。'],['不要在教室裡跑。',"Don't run in the classroom.",['Not'],'叫人不要做，用 Don’t＋原形。'],['我們來讀這本書吧。',"Let's read this book.",['to'],'Let’s 後面直接接原形，不加 to。'],['請安靜。','Please be quiet.',['is'],'am、is、are 的原形是 be。'],['在門口等我。','Wait for me at the door.',['I'],'for 後面用受格 me。'],['不要站在椅子上。',"Don't stand on the chair.",['stands'],'Don’t 後面用原形 stand。'],['上學不要遲到。',"Don't be late for school.",['are'],'Don’t 後面用原形 be。'],['請不要在書上寫字。',"Please don't write in the books.",['not'],'Please 後面接 don’t＋原形。']].map((x,i)=>({id:'11b'+(i+1),L:11,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3],ord:'單字都對，只是順序不對。順序是：Please／Don’t／Let’s → 原形動詞 → 後面的內容。'})),
+ f:[['Not run in the classroom.',0,"Don't",['Not',"Don't",'No'],'叫人不要做，用 Don’t。'],["Don't late for school.",1,'be late',['late','be late','is late'],'late 是形容詞，前面要有 be：Don’t be late.'],["Let's reads this book.",1,'read',['reads','read','to read'],'Let’s 後面用原形 read。'],['Please is quiet.',1,'be',['is','be','are'],'am、is、are 的原形是 be。'],["Don't runs in the library.",1,'run',['runs','run','to run'],'Don’t 後面用原形 run。'],['Wait for I at the door.',2,'me',['I','me','my'],'for 後面用受格 me。'],['Opens the window, please.',0,'Open',['Opens','Open','Is open'],'請人做事，用原形動詞開頭。'],['Please not talk in the library.',1,"don't",['not',"don't",'no'],'叫人不要做，用 don’t＋原形。']].map((x,i)=>({id:'11f'+(i+1),L:11,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
 };
-const ROUNDS9=[{k:'s',name:'丟丟看',d:'要說 Please 還是 Don’t？',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的動詞',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出請別人做事的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
-const FIX9=[];
-FIXES[9]=FIX9;
-const STEPS9=[];
-const VOC9=[
+const ROUNDS11=[{k:'s',name:'丟丟看',d:'要說 Please 還是 Don’t？',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的動詞',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出請別人做事的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
+const FIX11=[];
+FIXES[11]=FIX11;
+const STEPS11=[];
+const VOC11=[
  ['open','打開','v','Please open the window.','請打開窗戶。'],
  ['close','關上','v','Close the door, please.','請關門。'],
  ['sit','坐','v','Sit next to me.','坐我旁邊。'],
@@ -1159,7 +1159,7 @@ const VOC9=[
  ['stop','停止','v',"Stop! Don't run!",'停！不要跑！'],
  ['quiet','安靜的','a','Please be quiet.','請安靜。']
 ];
-const READ9={title:'Library Rules',hunt:{btn:'② 找動作動詞',what:'動作動詞',words:['read','close','put','run','talk','eat','drink','write','stand','wait','sit','open'],done:'這些動詞都是原形，前面都沒有主角。'},lines:[
+const READ11={title:'Library Rules',hunt:{btn:'② 找動作動詞',what:'動作動詞',words:['read','close','put','run','talk','eat','drink','write','stand','wait','sit','open'],done:'這些動詞都是原形，前面都沒有主角。'},lines:[
  ['Welcome to our school library!','歡迎來到我們學校的圖書館！'],
  ['Please read these rules first.','請先讀這些規則。'],
  ['Close the door behind you.','進來後請關門。'],
@@ -1176,7 +1176,7 @@ const READ9={title:'Library Rules',hunt:{btn:'② 找動作動詞',what:'動作�
  {q:'Your book is up high. What is the rule?',o:['Stand on a chair.','Wait for a teacher.','Run to the door.'],a:1,why:'公告說 Wait for a teacher.（等老師來幫忙）'},
  {q:'Tom and Ben are in the library. They are very loud! What is a good rule for them?',o:["Don't talk here.","Don't write in the books.",'Close the door.'],a:0,why:"他們太吵了，所以要提醒他們 Don't talk here.（不要在這裡說話）"}
 ]};
-const DRAMA9=[
+const DRAMA11=[
  ['Tom','Amy, look at this book! This dog is so funny!','Amy，妳看這本書！這隻狗好好笑！'],
  ['Amy','Shh! Please be quiet, Tom. We are in the library.','噓！請安靜，Tom。我們在圖書館裡。'],
  ['Tom',"Oh, I'm sorry! Let's read it together.",'喔，對不起！我們一起讀吧。'],
@@ -1188,8 +1188,8 @@ const DRAMA9=[
  ['Tom',"OK! Ha ha ha! Look at the dog's hat! It is so big!",'好！哈哈哈！妳看這隻狗的帽子！好大喔！'],
  ['Amy','Tom! Shh! Please be quiet!','Tom！噓！請安靜！']
 ];
-DRAMAS[9]={title:'圖書館裡，請安靜！',lines:DRAMA9,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
-KINDS[9]='n. 名詞＝人或東西';
+DRAMAS[11]={title:'圖書館裡，請安靜！',lines:DRAMA11,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[11]='n. 名詞＝人或東西';
 
 /* listening */
 /* 第一部分 辨識句意：['zh'|'en', 聽到的句子, 選項, 正解, 句子中文]
@@ -1308,7 +1308,7 @@ const LIS={
 ['dlgq',[['Amy','Tom, where is Mr. Brown?','Tom，Brown 老師在哪裡？'],['Tom','He is in the gym. Ben is in the gym, too.','他在體育館裡。Ben 也在體育館裡。']],'Question: Who is in the gym?','誰在體育館裡？',['Mr. Brown and Ben.','Only Ben.','Amy and Tom.'],'Mr. Brown and Ben.','Brown 老師和 Ben。'],
 ['dlgq',[['Tom','Amy, is that woman your mom?','Amy，那位女士是妳媽媽嗎？'],['Amy','No, she isn\u2019t. She is my aunt.','不，她不是。她是我阿姨。']],'Question: Who is the woman?','那位女士是誰？',['Amy\u2019s aunt.','Amy\u2019s mom.','Amy\u2019s teacher.'],'Amy\u2019s aunt.','Amy 的阿姨。']
 ],
-9:[
+11:[
 ['zh','Please close the window and sit down.',['請關上窗戶，然後坐下。','請打開窗戶，然後坐下。','請關上門，然後坐下。'],'請關上窗戶，然後坐下。','請關上窗戶，然後坐下。'],
 ['zh','Don’t stand on the chair.',['不要站在椅子上。','不要坐在椅子上。','請站在椅子旁邊。'],'不要站在椅子上。','不要站在椅子上。'],
 ['en','Wait for me at the door.',['Wait for me at the door.','Wait for him at the door.','Wait for me at the window.'],'Wait for me at the door.','在門口等我。'],
@@ -1322,7 +1322,7 @@ const LIS={
 ['dlgq',[['Amy','Shh! Listen! Is that a dog?','噓！你聽！那是狗嗎？'],['Ben','No, it isn’t. Look behind the door!','不是。妳看門後面！'],['Amy','Oh, it is a cat! It is so small!','喔，是一隻貓！牠好小喔！']],'Question: What is behind the door?','門後面是什麼？',['A small cat.','A big cat.','A small dog.'],'A small cat.','一隻小貓。'],
 ['dlgq',[['Tom','Let’s read in the classroom.','我們在教室裡讀書吧。'],['Amy','No, it is so loud there.','不要，那裡好吵。'],['Tom','Is the library open?','圖書館有開嗎？'],['Amy','Yes, it is. Let’s read there.','有開。我們去那裡讀吧。']],'Question: Where is a good place for them?','哪裡是適合他們的地方？',['In the library.','In the classroom.','On the playground.'],'In the library.','在圖書館裡。']
 ]};
-Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:BANK4,5:BANK5,6:BANK6,7:BANK7,8:BANK8,9:BANK9}[n],R={1:ROUNDS1,2:ROUNDS2,3:ROUNDS3,4:ROUNDS4,5:ROUNDS5,6:ROUNDS6,7:ROUNDS7,8:ROUNDS8,9:ROUNDS9}[n];
+Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:BANK4,5:BANK5,6:BANK6,7:BANK7,8:BANK8,11:BANK11}[n],R={1:ROUNDS1,2:ROUNDS2,3:ROUNDS3,4:ROUNDS4,5:ROUNDS5,6:ROUNDS6,7:ROUNDS7,8:ROUNDS8,11:ROUNDS11}[n];
  B.l=arr.map((x,i)=>{const id=`${n}l${i+1}`;
   if(x[0]==='zh'||x[0]==='en')return{id,L:n,t:'lis',pt:1,m:x[0],say:x[1],opts:x[2],a:x[3],zh:x[4],why:`意思：${x[4]}`};
   if(x[0]==='resp')return{id,L:n,t:'lis',pt:2,m:'resp',say:x[1],opts:x[3],a:x[4],zh:x[2],full:`${x[1]} ${x[4]}`,why:`${x[2]}→ 最適合的回答：${x[5]}`};
@@ -1332,7 +1332,7 @@ Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:
 const LPART={1:'第一部分・辨識句意',2:'第二部分・基本問答',3:'第三部分・言談理解'};
 /* /listening */
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5},6:{title:'this / that / these / those＋What',steps:STEPS6,bank:BANK6,rounds:ROUNDS6,vocab:VOC6,read:READ6},7:{title:'位置介系詞＋Where',steps:STEPS7,bank:BANK7,rounds:ROUNDS7,vocab:VOC7,read:READ7},8:{title:'Who＋疑問詞總整理',steps:STEPS8,bank:BANK8,rounds:ROUNDS8,vocab:VOC8,read:READ8},9:{title:'原形動詞與祈使句',steps:STEPS9,bank:BANK9,rounds:ROUNDS9,vocab:VOC9,read:READ9}};
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5},6:{title:'this / that / these / those＋What',steps:STEPS6,bank:BANK6,rounds:ROUNDS6,vocab:VOC6,read:READ6},7:{title:'位置介系詞＋Where',steps:STEPS7,bank:BANK7,rounds:ROUNDS7,vocab:VOC7,read:READ7},8:{title:'Who＋疑問詞總整理',steps:STEPS8,bank:BANK8,rounds:ROUNDS8,vocab:VOC8,read:READ8},11:{title:'原形動詞與祈使句',steps:STEPS11,bank:BANK11,rounds:ROUNDS11,vocab:VOC11,read:READ11}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -1537,7 +1537,7 @@ function playEl(a,rate){try{if(window.speechSynthesis)speechSynthesis.cancel()}c
 /* /listening-audio */
 function startRound(i){
  const k=LESSONS[CL].rounds[i].k;let list=shuffle([...LESSONS[CL].bank[k]]);
- if(CL>1&&k!=='s'){const old=[];for(let n=1;n<CL;n++)old.push(...(LESSONS[n].bank[k]||[]));const m=Math.max(1,Math.round(list.length*.25));list=shuffle(list.concat(shuffle(old).slice(0,m)))}
+ if(CL>1&&k!=='s'){const old=[];for(let n=1;n<CL;n++)if(LESSONS[n])old.push(...(LESSONS[n].bank[k]||[]));const m=Math.max(1,Math.round(list.length*.25));list=shuffle(list.concat(shuffle(old).slice(0,m)))}
  if(k==='l')list.sort((a,b)=>a.pt-b.pt);
  Q={list,i:0,ok:0,mode:'round',ri:i,streak:0,binned:[]};
  if(k==='l'){stage().innerHTML='<div class="qcard torn" style="text-align:center;padding:40px">準備音檔中…</div>';const T=Q;Promise.all(list.map(probeAud)).then(()=>{if(Q===T)drawQ()})}else drawQ()}
