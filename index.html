@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225103739">
+<meta name="bwb-version" content="20261225104648">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -741,6 +741,9 @@ const DRAMAS={
 const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[CL]=new Set());
 const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
 const dspk=(i,t)=>`<button class="spk" data-dk="S${CL}-${i+1}" data-dt="${t.replace(/"/g,'&quot;')}" aria-label="唸出來">${SPK}</button>`;
+function probeRead(n){const R=LESSONS[n]&&LESSONS[n].read;if(!R||typeof probeOne!=='function')return;R.lines.forEach((d,i)=>{const k=`R${n}-${i+1}`;if(k in AUD)return;AUD[k]=false;probeOne(`audio/L${n}-R${String(i+1).padStart(2,'0')}.mp3`).then(a=>{if(a)AUD[k]=a})})}
+function readPlayAll(){const R=LESSONS[CL].read;const ks=R.lines.map((d,i)=>`R${CL}-${i+1}`);
+ if(ks.every(k=>AUD[k])){let j=0;const nx=()=>{document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));if(j>=ks.length||!document.getElementById('ptext'))return;const el=document.querySelector(`.ln[data-ln="${j}"]`);if(el)el.classList.add('on');const a=AUD[ks[j++]];a.onended=()=>setTimeout(nx,350);playEl(a,1)};nx()}else speak(R.lines.map(l=>l[0]).join(' '))}
 function probeSkit(n){const D=DRAMAS[n];if(!D||typeof probeOne!=='function')return;D.lines.forEach((d,i)=>{const k=`S${n}-${i+1}`;if(k in AUD)return;AUD[k]=false;probeOne(`audio/L${n}-S${i+1}.mp3`).then(a=>{if(a)AUD[k]=a})})}
 const dramaHTML=(hunt)=>{probeSkit(CL);let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':dspk(i,d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
@@ -1359,13 +1362,13 @@ function startVG(i){const vq=LESSONS[CL].vq;Q={list:shuffle([...(i?vq.sp:vq.h)])
 /* --- reading --- */
 let RS=null;
 function drawRead(){
- Q=null;const R=LESSONS[CL].read;RS={mode:'read',found:new Set(),ans:{},ok:0};
+ Q=null;const R=LESSONS[CL].read;probeRead(CL);RS={mode:'read',found:new Set(),ans:{},ok:0};
  let wi=0;const total=R.lines.reduce((s,l)=>s+(l[0].match(/\b(am|is|are)\b/gi)||[]).length,0);RS.total=total;
  const lnHTML=(l,i)=>`<span class="ln" data-ln="${i}">${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`;
  const text=R.dialog?R.lines.map((l,i)=>l[2]?`<div class="rdl"><span class="rwho" style="color:${NAMEC[l[2]]||'#5b5b66'}">${l[2]}</span>${lnHTML(l,i)}</div>`:`<div class="rdl0">${lnHTML(l,i)}</div>`).join(''):R.lines.map(lnHTML).join(' ');
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">讀讀看</span></div>
  <div class="rdg torn rd-read" id="rdg">${tape(2)}<h2>${R.title}</h2>
- <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">② 找 be 動詞</button>${spk(R.lines.map(l=>l[0]).join(' '))}</div>
+ <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">② 找 be 動詞</button><button class="spk" data-readall aria-label="整篇播放" style="display:inline-flex">${SPK}</button><span style="font-size:14px;color:var(--mute)">整篇播放</span></div>
  <div class="rtip" id="rtip">點一個句子看中文意思，按喇叭可以聽它怎麼唸。</div>
  <div class="ptext" id="ptext">${text}</div></div>
  <div class="rq torn">${tape(0)}<h3 style="margin-bottom:2px">③ 讀懂了嗎？</h3><div style="color:var(--mute);font-size:15px">選出對的英文填進空格。看不懂可以回去上面點句子看中文喔！</div>
@@ -1485,6 +1488,7 @@ stage().addEventListener('click',e=>{
  if(t.closest('[data-words]')){drawWords();window.scrollTo(0,0);return}
  if(t.closest('[data-skit]')){drawSkit();window.scrollTo(0,0);return}
  if(t.closest('[data-skitall]')){skitPlayAll();return}
+ if(t.closest('[data-readall]')){readPlayAll();return}
  {const b=t.closest('[data-skiten],[data-skitzh]');if(b){const k=b.hasAttribute('data-skiten')?'hide-en':'hide-zh',sk=$('#skit');sk.classList.toggle(k);const on=!sk.classList.contains(k);b.textContent=(k==='hide-en'?(on?'隱藏英文':'顯示英文'):(on?'隱藏中文':'顯示中文'));if(k==='hide-zh'&&on){sk.classList.remove('hide-en');const e=$('[data-skiten]');if(e)e.textContent='隱藏英文'}return}}
  const vg=t.closest('[data-vg]');if(vg){startVG(+vg.dataset.vg);window.scrollTo(0,0);return}
  if(t.closest('[data-read]')){drawRead();window.scrollTo(0,0);return}
@@ -1495,7 +1499,7 @@ stage().addEventListener('click',e=>{
   if(RS.mode==='hunt'){const wd=t.closest('[data-wd]');if(wd){const b=wd.dataset.be;if(b){if(!RS.found.has(wd.dataset.wd)){RS.found.add(wd.dataset.wd);wd.classList.add('hit',BE[b])}
     $('#rtip').innerHTML=RS.found.size===RS.total?`全部找到了！${RS.total} 個 be 動詞：am 配 I，is 配一個，are 配很多個。`:`文章裡藏了 ${RS.total} 個 be 動詞，點點看！已找到 ${RS.found.size} 個`}
    else{wd.classList.remove('miss');void wd.offsetWidth;wd.classList.add('miss');setTimeout(()=>wd.classList.remove('miss'),700);$('#rtip').textContent=`「${wd.textContent.replace(/[^A-Za-z]/g,'')}」不是 be 動詞喔！已找到 ${RS.found.size} / ${RS.total} 個`}return}}
-  else{const ln=t.closest('[data-ln]');if(ln){document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));ln.classList.add('on');const L=LESSONS[CL].read.lines[+ln.dataset.ln];$('#rtip').innerHTML=`<span class="en" style="font-size:22px">${beWrap(L[0])}</span> ${spk(L[0])}<br>${L[1]}`;return}}
+  else{const ln=t.closest('[data-ln]');if(ln){document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));ln.classList.add('on');const L=LESSONS[CL].read.lines[+ln.dataset.ln];$('#rtip').innerHTML=`<span class="en" style="font-size:22px">${beWrap(L[0])}</span> <button class="spk" style="display:inline-flex" data-dk="R${CL}-${+ln.dataset.ln+1}" data-dt="${L[0].replace(/"/g,'&quot;')}" aria-label="唸出來">${SPK}</button><br>${L[1]}`;return}}
   const ro=t.closest('[data-ro]');if(ro){const row=ro.closest('[data-rq]'),i=+row.dataset.rq;if(RS.ans[i]!=null)return;const x=LESSONS[CL].read.qs[i],j=+ro.dataset.ro,ok=j===x.a;RS.ans[i]=ok;if(ok)RS.ok++;
    row.querySelectorAll('[data-ro]').forEach(b=>{b.disabled=true;if(+b.dataset.ro===x.a)b.classList.add('good')});if(!ok)ro.classList.add('bad');
    const bl=row.querySelector('.blank');if(bl)bl.textContent=x.o[x.a];const tp=row.querySelector('.tip');tp.className='tip '+(ok?'ok':'no');tp.textContent=(ok?'答對了！':'再看一次：')+x.why;
