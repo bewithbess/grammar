@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225110050">
+<meta name="bwb-version" content="20261225110615">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -114,7 +114,13 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offs
 <style>
 header{background:var(--paper);position:sticky;top:0;z-index:5;clip-path:polygon(0 0,100% 0,100% 88%,97% 100%,93% 90%,88% 99%,83% 89%,78% 100%,72% 90%,66% 99%,60% 89%,54% 100%,48% 90%,42% 99%,36% 89%,30% 100%,24% 90%,18% 99%,12% 89%,6% 100%,0 90%)}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:66px;padding-bottom:6px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.lchip{margin-inline-end:auto;display:inline-flex;flex-direction:column;line-height:1.15;padding:4px 12px;background:var(--sun,#f8e27a);border:2px solid var(--ink);border-radius:4px;transform:rotate(-2deg);font-weight:700;font-size:17px;white-space:nowrap;max-width:240px}
+.lchip small{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.lchip[hidden]{display:none}
+.lchip[hidden]+nav{margin-inline-start:auto}
+@media(max-width:1300px){.lchip small{display:none}}
+@media(max-width:520px){.lchip{font-size:14px;padding:3px 8px}}
 .brand svg{width:40px;height:40px}
 nav{display:flex;gap:2px}
 nav a[hidden]{display:none!important}
@@ -157,6 +163,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </style>
 <header><div class="wrap">
   <a class="brand" href="#map" id="brand">Be with <span class="hl">Bess</span></a><span class="mechip" id="meChip" hidden></span>
+  <span class="lchip" id="lchip" hidden></span>
   <nav>
     <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="t">路線圖</span></a>
     <a href="#lesson-1" data-v="lesson" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg><span class="t">學觀念</span></a>
@@ -538,7 +545,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 37</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 38</p>
 
 <script>
 {
@@ -765,8 +772,8 @@ const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[
 const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
 const dspk=(i,t)=>`<button class="spk" data-dk="S${CL}-${i+1}" data-dt="${t.replace(/"/g,'&quot;')}" aria-label="唸出來">${SPK}</button>`;
 function probeRead(n){const R=LESSONS[n]&&LESSONS[n].read;if(!R||typeof probeOne!=='function')return;R.lines.forEach((d,i)=>{const k=`R${n}-${i+1}`;if(k in AUD)return;AUD[k]=false;probeOne(`audio/L${n}-R${String(i+1).padStart(2,'0')}.mp3`).then(a=>{if(a)AUD[k]=a})})}
-function readPlayAll(){const R=LESSONS[CL].read;const ks=R.lines.map((d,i)=>`R${CL}-${i+1}`);
- if(ks.every(k=>AUD[k])){let j=0;const nx=()=>{document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));if(j>=ks.length||!document.getElementById('ptext'))return;const el=document.querySelector(`.ln[data-ln="${j}"]`);if(el)el.classList.add('on');const a=AUD[ks[j++]];a.onended=()=>setTimeout(nx,350);playEl(a,1)};nx()}else speak(R.lines.map(l=>l[0]).join(' '))}
+function readPlayAll(){const R=LESSONS[CL].read;const my=++SNDSEQ;let j=0;
+ const nx=()=>{if(my!==SNDSEQ)return;document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));if(j>=R.lines.length||!document.getElementById('ptext'))return;const el=document.querySelector(`.ln[data-ln="${j}"]`);if(el)el.classList.add('on');const k=`R${CL}-${++j}`;playKey(k,R.lines[j-1][0],()=>setTimeout(nx,350),my)};nx()}
 function probeSkit(n){const D=DRAMAS[n];if(!D||typeof probeOne!=='function')return;D.lines.forEach((d,i)=>{const k=`S${n}-${i+1}`;if(k in AUD)return;AUD[k]=false;probeOne(`audio/L${n}-S${i+1}.mp3`).then(a=>{if(a)AUD[k]=a})})}
 const dramaHTML=(hunt)=>{probeSkit(CL);let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':dspk(i,d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
@@ -1304,7 +1311,7 @@ const snakeRO=new ResizeObserver(()=>layoutSnake());
 /* ---------- deck ---------- */
 let LS=0;
 function loadStep(){try{LS=+localStorage.getItem(stepKey(CL))||0}catch(e){LS=0}if(LS>=LESSONS[CL].steps.length)LS=0}
-function drawStep(){
+function drawStep(){stopSound();
  const steps=LESSONS[CL].steps,st=steps[LS],L=steps.length;
  $('#deckT').textContent=`第 ${CL} 課 ${LESSONS[CL].title}`;
  $('#deck').innerHTML=`${tape(LS)}<h2>${st.t}</h2>${st.s?say(st.m,st.s):''}${st.b()}`;
@@ -1348,7 +1355,7 @@ $('#deck').addEventListener('click',e=>{
 let Q=null,wantReview=false;
 const stage=()=>$('#stage');
 const rdCard=(i,no,c,t,d,sc,attr,lab)=>`<div class="rd torn">${tape(i)}<div class="no" style="background:${c}">${no}</div><div class="t">${t}</div><div class="d">${d}</div>${sc===false?'':stk(starsOf(sc))}<button class="btn${sc!=null&&sc!==false?' alt':''}" style="align-self:flex-start;margin-top:8px" ${attr}>${lab||(sc!=null&&sc!==false?'再玩一次':'開始')}</button></div>`;
-function practiceHome(){
+function practiceHome(){stopSound();
  Q=null;RS=null;const l=LESSONS[CL],R=l.rounds,st=LSt(CL);const V=l.vocab,RD=l.read;
  const games=`<div class="rounds">${R.map((r,i)=>rdCard(i,i+1,r.c,r.name,r.d,st.best[i],`data-round="${i}"`)).join('')}</div>`;
  if(!V&&!RD){stage().innerHTML=`<h1>第 ${CL} 課 小遊戲</h1>${say('happy',CL>1?'每關都會混幾題前面課的題目，看看你還記不記得！':'四個小遊戲，每關都集滿三張星星貼紙吧！')}${games}`;return}
@@ -1369,9 +1376,8 @@ function drawSkit(){
  <div class="skit hide-en hide-zh" id="skit">${D.lines.map((d,i)=>`<div class="skl"><span class="rwho" style="color:${NAMEC[d[0]]||'#5b5b66'}">${d[0]}</span>${dspk(i,d[1])}<div class="skt"><div class="sen">${d[1]}</div><div class="szh">${d[2]}</div><div class="sq">（第 ${i+1} 句）</div></div></div>`).join('')}</div>
  <div class="rowc" style="margin:20px 0"><button class="btn alt" id="home">回練習列表</button></div>`;
 }
-function skitPlayAll(){const D=DRAMAS[CL];if(!D)return;const ks=D.lines.map((d,i)=>`S${CL}-${i+1}`);
- if(ks.every(k=>AUD[k])){let j=0;const nx=()=>{if(j>=ks.length)return;const a=AUD[ks[j++]];a.onended=()=>setTimeout(nx,350);playEl(a,1)};nx()}
- else speak(D.lines.map(d=>d[1]).join(' '))}
+function skitPlayAll(){const D=DRAMAS[CL];if(!D)return;const my=++SNDSEQ;let j=0;
+ const nx=()=>{if(my!==SNDSEQ||j>=D.lines.length||!document.getElementById('skit'))return;const k=`S${CL}-${++j}`;playKey(k,D.lines[j-1][1],()=>setTimeout(nx,350),my)};nx()}
 /* --- word cards --- */
 function drawWords(){
  Q=null;RS=null;const V=LESSONS[CL].vocab;probeVocab(CL);
@@ -1406,7 +1412,24 @@ function probeOne(url){return new Promise(r=>{const a=new Audio();let d=false;co
 async function probeAud(q){if(!q||!q.pt)return false;if(q.id in AUD)return AUD[q.id];
  for(const ext of ['mp3','m4a']){const a=await probeOne(audBase(q)+'.'+ext);if(a){AUD[q.id]=a;return a}if(a===null)return false}
  AUD[q.id]=false;return false}
-let AUDNOW=null;
+let AUDNOW=null,SNDSEQ=0;
+/* 錄音直接用檔名播放；沒有檔案才用語音 */
+function keyUrl(k){let m=k.match(/^S(\d+)-(\d+)$/);if(m)return `audio/L${m[1]}-S${m[2]}.mp3`;m=k.match(/^R(\d+)-(\d+)$/);if(m)return `audio/L${m[1]}-R${String(m[2]).padStart(2,'0')}.mp3`;return ''}
+function playKey(k,text,onend,my){if(my==null)my=++SNDSEQ;const live=()=>my===SNDSEQ;
+ let a=AUD[k];const url=keyUrl(k);
+ if(!a&&url){a=new Audio(url);a.preload='auto';AUD[k]=a}
+ if(!a){speak(text);if(onend)setTimeout(()=>{if(live())onend()},Math.max(1500,text.length*80));return}
+ let fell=false;const fall=()=>{if(fell||!live())return;fell=true;if(AUD[k]===a)AUD[k]=false;speak(text);if(onend)setTimeout(()=>{if(live())onend()},Math.max(1500,text.length*80))};
+ a.onerror=fall;a.onended=()=>{if(live()&&onend)onend()};
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(AUDNOW&&AUDNOW!==a)AUDNOW.pause();AUDNOW=a;try{a.currentTime=0}catch(e){}a.playbackRate=1;
+ const pr=a.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError')return;fall()})}
+function stopSound(){SNDSEQ++;try{if(AUDNOW){AUDNOW.onended=null;AUDNOW.pause()}}catch(e){}
+ Object.values(AUD).forEach(a=>{try{if(a&&a.pause)a.pause()}catch(e){}});
+ try{if(typeof WAUD!=='undefined')Object.values(WAUD).forEach(a=>{try{a&&a.pause&&a.pause()}catch(e){}})}catch(e){}
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ try{if(typeof tts!=='undefined'&&tts){(tts.stop||tts.cancel||function(){}).call(tts)}}catch(e){}
+ document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'))}
+addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()});addEventListener('pagehide',stopSound);
 function playAud(id,rate){const a=AUD[id];if(!a)return;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
  if(AUDNOW&&AUDNOW!==a)AUDNOW.pause();AUDNOW=a;a.pause();a.currentTime=0;a.playbackRate=rate||1;try{a.preservesPitch=true}catch(e){}a.play().catch(()=>{})}
 const WAUD={},WPROBED={};
@@ -1557,8 +1580,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#nbRev')){wantReview=
 
 /* ---------- router ---------- */
 let view='';
-function meta(){const n=Object.keys(S.wrong).filter(id=>ALL[id]).length;const el=$('#wrongN');el.hidden=!n;el.textContent=n}
+function meta(){try{const lc=$('#lchip');if(lc){const on=(view==='lesson'||view==='practice')&&LESSONS[CL];lc.hidden=!on;if(on)lc.innerHTML=`第 ${CL} 課<small>${LESSONS[CL].title}</small>`}}catch(e){}const n=Object.keys(S.wrong).filter(id=>ALL[id]).length;const el=$('#wrongN');el.hidden=!n;el.textContent=n}
 function route(){
+ stopSound();
  const h=location.hash.slice(1).replace(/^lesson-/,'practice-');const m=h.match(/^(lesson|practice)-(\d+)$/);
  if(m&&!isOpen(+m[2])){location.hash='#map';return}
  if(m&&LESSONS[+m[2]]){view=m[1];if(CL!==+m[2]){CL=+m[2];tri=0;NI=0;FI=0;flipped=false;ct2=false}try{localStorage.setItem(KEY+'-cl',CL)}catch(e){}}
@@ -1590,7 +1614,7 @@ let tts=null;
  tts={speak:(t)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=pick();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}return Promise.resolve()}};
  document.body.classList.add('has-tts')})();
 function speak(t,r){if(!tts)return;tts.speak(t,{language:'en',rate:r||.85}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;document.body.classList.remove('has-tts')}})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const wa=typeof WAUD!=='undefined'&&WAUD[b.dataset.say.toLowerCase()];if(wa)playEl(wa,1);else speak(b.dataset.say)}const sl=e.target.closest('[data-slow]');if(sl)speak(sl.dataset.slow,.55);const ab=e.target.closest('[data-aud]');if(ab)playAud(ab.dataset.aud,ab.dataset.rate?+ab.dataset.rate:1);const dk=e.target.closest('[data-dk]');if(dk){if(AUD[dk.dataset.dk])playAud(dk.dataset.dk,1);else speak(dk.dataset.dt)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const wa=typeof WAUD!=='undefined'&&WAUD[b.dataset.say.toLowerCase()];if(wa)playEl(wa,1);else speak(b.dataset.say)}const sl=e.target.closest('[data-slow]');if(sl)speak(sl.dataset.slow,.55);const ab=e.target.closest('[data-aud]');if(ab)playAud(ab.dataset.aud,ab.dataset.rate?+ab.dataset.rate:1);const dk=e.target.closest('[data-dk]');if(dk){const k=dk.dataset.dk;if(keyUrl(k))playKey(k,dk.dataset.dt);else if(AUD[k])playAud(k,1);else speak(dk.dataset.dt)}});
 
 
 
