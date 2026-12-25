@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>/* test-mode */
+(function(){
+ var T=/測試/;
+ function isT(){try{return T.test(localStorage.getItem('bwb-name')||'')}catch(e){return false}}
+ window.BWB_TEST=isT();
+ if(window.BWB_TEST){try{
+  var c=(localStorage.getItem('bwb-code')||'').toUpperCase();
+  Object.keys(localStorage).forEach(function(k){
+   if(k==='bwb-queue'||k==='bwb-ph-queue'||(c&&(k.indexOf('bwb-p-'+c)===0||k.indexOf('bwb-ph-p-'+c)===0||k==='bwb-bee-'+c)))localStorage.removeItem(k)});
+ }catch(e){}}
+ var F=window.fetch;if(!F)return;
+ window.fetch=function(u,o){
+  var url=String(u&&u.url||u||'');
+  if(url.indexOf('script.google.com')<0)return F.apply(this,arguments);
+  var post=o&&String(o.method||'').toUpperCase()==='POST';
+  if(post){if(window.BWB_TEST)return Promise.resolve(new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}}));return F.apply(this,arguments)}
+  return F.apply(this,arguments).then(function(r){return r.json().then(function(j){
+   if(j&&T.test(j.name||'')){window.BWB_TEST=true;j.progress=null}
+   return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})});
+ };
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,7 +33,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225104648">
+<meta name="bwb-version" content="20261225110050">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -515,7 +538,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 36</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 37</p>
 
 <script>
 {
