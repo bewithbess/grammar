@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225110615">
+<meta name="bwb-version" content="20261225110803">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -56,6 +56,12 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offs
 .c-am{--c:var(--am);--cT:var(--amT)}
 .c-not{--c:#ffe36e;--cT:#c9a21a}.c-is{--c:var(--is);--cT:var(--isT)}.c-are{--c:var(--are);--cT:var(--areT)}
 .torn{background:var(--paper);clip-path:polygon(0 1.2%,5% 0,11% 1%,18% 0,26% .9%,33% 0,41% 1.1%,49% .2%,57% 1%,64% 0,72% 1.2%,80% .1%,87% 1%,94% 0,100% .8%,100% 99%,95% 100%,88% 99.1%,81% 100%,73% 99%,66% 100%,58% 99.2%,50% 100%,42% 99%,35% 100%,27% 99.1%,19% 100%,12% 99%,6% 100%,0 99.2%)}
+/* 紙膠帶貼在紙和背景的交界：撕紙形狀改畫在底層 */
+.torn:has(>.tape){clip-path:none;background:transparent!important;position:relative;isolation:isolate;--tbg:var(--paper)}
+.done.torn{--tbg:#e8f8f0}
+.torn:has(>.tape)::before{content:'';position:absolute;inset:0;background:var(--tbg);clip-path:polygon(0 1.2%,5% 0,11% 1%,18% 0,26% .9%,33% 0,41% 1.1%,49% .2%,57% 1%,64% 0,72% 1.2%,80% .1%,87% 1%,94% 0,100% .8%,100% 99%,95% 100%,88% 99.1%,81% 100%,73% 99%,66% 100%,58% 99.2%,50% 100%,42% 99%,35% 100%,27% 99.1%,19% 100%,12% 99%,6% 100%,0 99.2%);z-index:-1}
+.torn>.tape{top:-12px!important}
+
 .tape{position:absolute;width:96px;height:24px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(255,163,179,.72);z-index:2}
 .tape.m{background-color:rgba(143,220,192,.75)}.tape.y{background-color:rgba(255,227,110,.8)}.tape.p{background-color:rgba(211,178,243,.78)}
 .cut{display:inline-block;font-family:"Archivo Black",sans-serif;padding:0 .18em;line-height:1.15;margin:0 .04em}
@@ -545,7 +551,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 38</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 39</p>
 
 <script>
 {
@@ -1673,7 +1679,8 @@ let BEE={v:1,at:0,g:0,p:0,pick:'happy',seen:['happy']};
 try{const r=JSON.parse(localStorage.getItem(LK));if(r&&r.v===1)BEE=Object.assign(BEE,r)}catch(e){}
 if(['rain','cap','grad'].includes(BEE.pick))BEE.pick=BEE.pick==='grad'?'school':BEE.pick==='cap'?'excited':'happy';
 BEE.seen=(BEE.seen||[]).map(k=>k==='grad'?'school':k==='cap'?'excited':k);
-const total=()=>(+BEE.g||0)+(+BEE.p||0);
+const total=()=>window.BWB_TEST?999:(+BEE.g||0)+(+BEE.p||0);
+if(window.BWB_TEST)BEE.seen=BEE_LOOKS.map(x=>x[0]);
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(BEE))}catch(e){}};
 let pushT=null;
 const push=()=>{BEE.at=Date.now();keep();if(!A)return;clearTimeout(pushT);pushT=setTimeout(()=>{fetch(A,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'bee',action:'save',code:C,progress:BEE})}).catch(()=>{})},1500)};
