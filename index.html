@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261223102541">
+<meta name="bwb-version" content="20261225072814">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -38,6 +38,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offs
 .cut{display:inline-block;font-family:"Archivo Black",sans-serif;padding:0 .18em;line-height:1.15;margin:0 .04em}
 .spk{display:none;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);color:var(--ink);vertical-align:middle;flex:none}
 .has-tts .spk{display:inline-flex}
+.spk{margin-left:12px}.sar .spk{margin-left:16px;border:2px solid var(--ink);border-style:solid;padding:0;color:var(--ink);font-size:16px}.dlgl .spk,.skl .spk,.wc .spk,.dl .spk{margin-left:0}
 .spk svg{width:17px;height:17px}
 .say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 18px}
 .say svg.bb{width:60px;height:60px;flex:none}
@@ -279,7 +280,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .qrow .tip{font-size:15px;margin-top:6px;min-height:1.2em}.qrow .tip.ok{color:var(--ok)}.qrow .tip.no{color:var(--red)}
 .from{display:inline-block;font:700 13px var(--wk);background:var(--am);border:1.5px solid var(--ink);padding:0 6px;margin-bottom:4px;transform:rotate(-2deg)}
 .wend{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;text-align:center}
-.sar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;margin:12px 0;font-family:var(--hand);font-size:clamp(22px,4.4vw,28px)}
+.sar{display:grid;grid-template-columns:minmax(0,3fr) minmax(5em,1fr);gap:12px;align-items:center;margin:12px 0;font-family:var(--hand);font-size:clamp(22px,4.4vw,28px)}
 .sar>span{background:var(--paper);border:2px solid var(--ink);padding:2px 12px}
 .sar button{font-family:var(--hand);font-size:inherit;text-align:start;border:2px dashed #b8a98c;padding:2px 12px;color:var(--mute)}
 .sar button.rev{border:2px solid var(--ink);background:var(--sun);color:var(--ink);animation:drop .25s}
@@ -410,6 +411,17 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .wc .bk small{display:block;color:var(--mute);font-size:14px}
 .kinds{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0 0;font-size:15px}
 .kinds span{padding:2px 10px;border:1.5px solid var(--ink);background:var(--paper)}
+.qnav{display:inline-flex;gap:6px;margin-left:8px}.navb{width:36px;height:36px;border:2px solid var(--ink);background:var(--paper);font-size:22px;line-height:1;font-weight:700;box-shadow:2px 2px 0 rgba(43,42,56,.2)}.navb:disabled{opacity:.3}
+.qid{display:inline-block;margin-left:6px;font-size:13px;color:var(--mute);border:1px solid var(--line);padding:1px 6px;font-family:monospace}
+.skit{max-width:640px;margin:10px auto;font-size:21px}.skl{display:grid;grid-template-columns:5.5em 44px 1fr;column-gap:10px;align-items:start;margin:10px 0}.skl .rwho{width:auto;margin:0;padding-top:4px}.skt .szh{font-size:15px;color:var(--mute)}.skt .sq{color:var(--mute);font-size:16px;padding-top:4px}.skit.hide-en .sen,.skit.hide-zh .szh{display:none}.skit:not(.hide-en) .sq{display:none}.skc{gap:10px;flex-wrap:wrap}
+.t22{margin:6px auto;border-collapse:collapse;font-size:20px}.t22 th,.t22 td{border:2px solid var(--ink);padding:10px 18px;text-align:center}.t22 th{background:var(--sun);font-size:16px}.t22 td b{font-size:26px;margin-right:4px}.t22 td small{display:block;font-size:14px;color:var(--mute)}
+.lpart{display:inline-block;font-weight:700;font-size:15px;color:var(--mute);border:1.5px dashed var(--line);padding:2px 10px;margin-bottom:6px}
+.dlgbox{max-width:560px;margin:6px auto 14px;font-size:20px;line-height:1.6;text-align:left}.dlgqr{border-top:1.5px dashed var(--line);padding-top:8px}.dlgqr .rwho{color:var(--mute)}.dlgl.dlgqr.dlga,.dlga+.dlgqr{grid-template-columns:5em 1fr}
+.dlgl.dlga{grid-template-columns:5em 1fr}
+.dlgl{display:grid;grid-template-columns:5em 40px 1fr;column-gap:10px;align-items:start;margin:8px 0}.dlgl .rwho{width:auto;margin:0;padding-top:3px}.dlgl .spk{margin:0}.dlgl .dtx{border:0!important;padding:3px 0 0!important;background:none!important;box-shadow:none!important;min-height:0}.dtx i{color:var(--mute);font-style:normal;font-size:16px}.dtx small{display:block;font-size:15px;color:var(--mute)}
+.qs.dq{font-size:24px}
+.opts.lopts{grid-template-columns:1fr;max-width:420px;gap:12px}
+.lopts .opt{font-family:var(--wk),"Archivo Black";font-size:21px;min-height:58px;padding:10px 16px;line-height:1.35}
 .bigspk{width:96px;height:96px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(43,42,56,.2);display:inline-grid;place-items:center}
 .bigspk svg{width:44px;height:44px}
 .zhh{font-family:var(--wk);font-weight:700;font-size:30px}
@@ -472,7 +484,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-23 版本 16</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 35</p>
 
 <script>
 {
@@ -509,10 +521,10 @@ const SUBJ=[
  ['my parents','are','parents 有 s，用 are！','My parents are teachers.']
 ];
 const STAGES=[
- ['階段一','基礎句子',['主詞與 be 動詞','be 動詞的否定與問句','名詞單複數與 a / an / the','主格與受格',"所有格 my / Amy's / mine",'this / that / these / those','位置介系詞','疑問詞 what / who / where / whose']],
+ ['階段一','基礎句子',['主詞與 be 動詞','be 動詞的否定與問句','名詞單複數與 a / an / the','主格與受格',"所有格 my / Amy's / mine",'this / that / these / those＋What','位置介系詞＋Where','Who＋疑問詞總整理']],
  ['階段二','動作與習慣',['原形動詞與祈使句','一般動詞現在簡單式','do / does 否定與問句','疑問詞＋do / does','頻率副詞','助動詞 can']],
  ['階段三','現在、數量與過去',['現在進行式','可數與不可數名詞','There is / There are','時間介系詞 at / on / in','be 動詞過去式 was / were','一般動詞過去式']],
- ['階段四','未來、原因與比較',['未來式 will / be going to','助動詞 must / should / may','疑問詞進階 why / which / how','連接詞 because / so','授與動詞 give / buy','過去進行式＋when','比較級（-er / more / as…as）','最高級']],
+ ['階段四','未來、原因與比較',['未來式 will / be going to','助動詞 must / should / may','疑問詞進階 why / which / how / whose','連接詞 because / so','授與動詞 give / buy','過去進行式＋when','比較級（-er / more / as…as）','最高級']],
  ['階段五','動詞的好朋友',['連綴動詞 look / smell / taste','情態副詞 -ly / well','不定詞與動名詞','花費 spend / take / cost / pay','感官動詞 see / hear / watch','使役動詞 make / let / have','if 條件句']],
  ['階段六','國三進階',['現在完成式','被動語態','分詞形容詞 -ing / -ed','too…to / so…that','附加問句',"附和句 so / neither",'間接問句','關係代名詞（主格）','關係代名詞（受格、whose）']]
 ];
@@ -675,15 +687,31 @@ const beWrap=s=>s.replace(/\b(am|is|are|Am|Is|Are)\b/g,m=>`<b class="t-${m.toLow
 function vocabQs(n,V){return {
  h:V.map((v,i)=>({id:`w${n}h${i}`,t:'hear',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})),
  sp:V.map((v,i)=>v[5]==='r'?null:({id:`w${n}s${i}`,t:'spell',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})).filter(Boolean)}}
-const DRAMA1=[];
-const DRAMA2=[];
+const DRAMA1=[
+ ['Amy','Hi! I am Amy. I am new here.','嗨！我是 Amy，我是新來的。'],
+ ['Tom','Hi, Amy! I am Tom. I am in Class 5.','嗨，Amy！我是 Tom，我在五班。'],
+ ['Amy','Class 5? I am in Class 5, too!','五班？我也在五班！'],
+ ['Tom','Great! You are in my class! Ms. Smith is our teacher. She is very kind.','太好了！妳在我們班！Smith 老師是我們的老師，她人很好。'],
+ ['Amy','Cool! We are classmates! I am so happy.','太棒了！我們是同學！我好開心。']
+];
+const DRAMA2=[
+ ['Tom','Amy, are you OK? Are you sick?','Amy，妳還好嗎？妳生病了嗎？'],
+ ['Amy',"No, I'm not sick.",'沒有，我沒生病。'],
+ ['Tom','Are you sad?','妳在難過嗎？'],
+ ['Amy',"No, I'm not. I'm just sleepy.",'沒有，我只是很想睡覺。'],
+ ['Tom',"Sleepy? It is only nine o'clock!",'想睡覺？現在才九點耶！'],
+ ['Amy','Yes, but my baby brother is very loud at night.','對啊，可是我的寶寶弟弟晚上很吵。'],
+ ['Tom',"Oh no! The baby isn't sleepy, but you are!",'噢，不會吧！寶寶不想睡，妳卻好想睡！']
+];
 const DRAMAS={
  1:{title:'Amy 第一天上學',lines:DRAMA1,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
  2:{title:'Amy 怎麼了？',lines:DRAMA2,what:'',ask:'',key:()=>'',cls:()=>'',rules:''},
 };
 const DTS={};const curD=()=>DRAMAS[CL]||DRAMAS[1];const curDT=()=>DTS[CL]||(DTS[CL]=new Set());
 const dTotal=()=>curD().lines.reduce((n,d)=>n+d[1].split(' ').filter(w=>curD().key(w)).length,0);
-const dramaHTML=(hunt)=>{let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':spk(d[1])}</div>`).join('')}</div>`};
+const dspk=(i,t)=>`<button class="spk" data-dk="S${CL}-${i+1}" data-dt="${t.replace(/"/g,'&quot;')}" aria-label="唸出來">${SPK}</button>`;
+function probeSkit(n){const D=DRAMAS[n];if(!D||typeof probeOne!=='function')return;D.lines.forEach((d,i)=>{const k=`S${n}-${i+1}`;if(k in AUD)return;AUD[k]=false;probeOne(`audio/L${n}-S${i+1}.mp3`).then(a=>{if(a)AUD[k]=a})})}
+const dramaHTML=(hunt)=>{probeSkit(CL);let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':dspk(i,d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
 const KINDS={1:'n. 名詞＝人或東西',2:null};
 const kindsHTML=n=>{const V=(LESSONS[n]&&LESSONS[n].vocab)||[],hp=V.some(v=>v[2]==='p'),ha=V.some(v=>v[2]==='a');return `<div class="kinds">${hp&&KINDS[n]!==null?`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`:''}${ha?'<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span>':''}</div>`};
@@ -732,8 +760,16 @@ const READ3={title:'The Lost-and-Found Box',lines:[
  {q:'The umbrella is ___.',o:['black','yellow','in the bag'],a:1,why:'文章說 The umbrella is yellow.（雨傘是黃色的）'},
  {q:'Is Ms. Smith happy?',o:['Yes, she is.',"No, she isn't.","No, he isn't."],a:1,why:'文章說 Ms. Smith is not happy.（老師不開心）'}
 ]};
-const DRAMA3=[];
-DRAMAS[3]={title:'',lines:DRAMA3,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+const DRAMA3=[
+ ['Tom','Amy, your bag is so big!','Amy，妳的書包好大喔！'],
+ ['Amy','Yes. I have two notebooks, three books, and a dictionary.','對啊，我帶了兩本筆記本、三本書，還有一本字典。'],
+ ['Tom','A dictionary? Wow!','字典？哇！'],
+ ['Amy','And I have an umbrella, too. It is rainy today.','我還帶了一把雨傘，今天下雨。'],
+ ['Tom','Oh no! My umbrella is at home.','糟糕！我的雨傘放在家裡。'],
+ ['Amy',"It's OK. The umbrella is big!",'沒關係，這把傘很大，我們可以一起撐！'],
+ ['Tom','Great! Thank you, Amy!','太好了！謝謝妳，Amy！']
+];
+DRAMAS[3]={title:'下雨天的大書包',lines:DRAMA3,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[3]='n. 名詞＝人或東西';
 
 /* ---------- lesson 4 data ---------- */
@@ -782,8 +818,16 @@ const READ4={title:'A Sunday with My Family',lines:[
  {q:'Ben is ___.',o:['five','six','seven'],a:1,why:'文章說 He is six.（他六歲）'},
  {q:'The kitten is ___.',o:['white','black','yellow'],a:0,why:'文章說 It is white.（牠是白色的）'}
 ]};
-const DRAMA4=[];
-DRAMAS[4]={title:'',lines:DRAMA4,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+const DRAMA4=[
+ ['Amy','Tom, look at my family photo!','Tom，你看我的全家福！'],
+ ['Tom','Wow! Is she your mom?','哇！她是妳媽媽嗎？'],
+ ['Amy','Yes, she is. I love her.','對，她是我媽媽。我好愛她。'],
+ ['Tom','And is he your dad? He is tall!','那他是妳爸爸嗎？他好高！'],
+ ['Amy','Yes. He is funny. I like him a lot.','對，他很好笑，我很喜歡他。'],
+ ['Tom','Oh, a puppy! I like it! It is so cute!','噢，有小狗！我喜歡牠！牠好可愛！'],
+ ['Amy','Yes! It is at home now. Come with me after school!','對啊！牠現在在家，放學跟我一起去看！']
+];
+DRAMAS[4]={title:'Amy 的全家福',lines:DRAMA4,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[4]='n. 名詞＝人、東西或地方';
 
 /* ---------- lesson 5 data ---------- */
@@ -828,11 +872,310 @@ const READ5={title:'Laundry Day',lines:[
  {q:"Mom's favorite dress is ___.",o:['pink','yellow','green'],a:1,why:"文章說 The yellow dress is Mom's. It is her favorite dress.（黃色洋裝）"},
  {q:"Is the green sweater my brother's?",o:['Yes, it is.',"No, it isn't.","No, he isn't."],a:1,why:"文章說 No, it isn't. It is Grandpa's.（是爺爺的）"}
 ]};
-const DRAMA5=[];
-DRAMAS[5]={title:'',lines:DRAMA5,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+const DRAMA5=[
+ ['Amy','Tom, is the blue jacket yours?','Tom，那件藍外套是你的嗎？'],
+ ['Tom',"No, it isn't mine. My jacket is black.",'不是我的，我的外套是黑色的。'],
+ ['Amy',"Is it Ben's?",'是 Ben 的嗎？'],
+ ['Tom',"Yes, it's his. His red cap is on the floor, too.",'對，是他的。他的紅帽子也掉在地上。'],
+ ['Amy',"Ha! Ben's things are everywhere.",'哈！Ben 的東西到處都是。'],
+ ['Tom','And look! Your hat is on his desk!','還有你看！妳的帽子在他桌上！'],
+ ['Amy',"Hey! It's my hat!",'嘿！那是我的帽子！']
+];
+DRAMAS[5]={title:'這是誰的？',lines:DRAMA5,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[5]='n. 名詞＝人或東西';
+const BANK6={
+ s:[['this','用 is','this＝這一個，用 is：This is my lunch.','this 用 is'],['that','用 is','that＝那一個，用 is：That is an orange.','that 用 is'],['these','用 are','these＝這些，很多個用 are。','these 用 are'],['those','用 are','those＝那些，很多個用 are。','those 用 are'],['this apple','用 is','一顆蘋果，用 is：This apple is big.','this apple 用 is'],['those eggs','用 are','很多顆蛋，用 are：Those eggs are small.','those eggs 用 are'],['that milk','用 is','that milk 用 is：That milk is cold.','that milk 用 is'],['these sandwiches','用 are','很多個三明治，用 are。','these sandwiches 用 are'],['this juice','用 is','this juice 用 is：This juice is sweet.','this juice 用 is'],['those cookies','用 are','很多塊餅乾，用 are。','those cookies 用 are']].map((x,i)=>({id:'6s'+(i+1),L:6,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['用 is','用 are'],ask:'後面要用 is 還是 are？'})),
+ p:[['___ is my sandwich.（這）','This',['This','These','Those'],'一個、在近處，用 This。','這是我的三明治。'],['___ are your cookies.（那些）','Those',['That','These','Those'],'很多個、在遠處，用 Those。','那些是你的餅乾。'],['These ___ eggs.','are',['am','is','are'],'these 很多個，用 are。','這些是蛋。'],['That banana ___ big.','is',['am','is','are'],'that banana 只有一根，用 is。','那根香蕉很大。'],['I like these ___.','cookies',['cookie','cookies','a cookie'],'these 後面的名詞要變複數。','我喜歡這些餅乾。'],['What is this? ___ is an orange.','It',['This','It','They'],'回答 What is this? 要換成 It。','這是什麼？它是一顆柳橙。'],['What are those? ___ are hamburgers.','They',['Those','It','They'],'回答 What are those? 要換成 They。','那些是什麼？它們是漢堡。'],['___ milk is cold.（這）','This',['This','These','Those'],'牛奶不說「很多個」，近處用 This。','這牛奶是冰的。'],['Is ___ orange yours?（那顆）','that',['that','those','these'],'一顆、在遠處，用 that。','那顆柳橙是你的嗎？'],['___ is this? It is a banana.','What',['What','Is','It'],'問「是什麼」用 What。','這是什麼？它是一根香蕉。']].map((x,i)=>({id:'6p'+(i+1),L:6,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['這是我的午餐。','This is my lunch.',['These'],'一個、在近處，用 This is。'],['那些是香蕉。','Those are bananas.',['That'],'很多根、在遠處，用 Those are。'],['這些餅乾很甜。','These cookies are sweet.',['cookie'],'these 後面的名詞要變複數。'],['那牛奶是冰的。','That milk is cold.',['Those'],'牛奶不說「很多個」，遠處用 That。'],['那顆柳橙是你的嗎？','Is that orange yours?',['your'],'問句把 Is 放前面；後面沒接名詞，用 yours。'],['那些是什麼？','What are those?',['is'],'問「那些是什麼」用 What are those?']].map((x,i)=>({id:'6b'+(i+1),L:6,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['These is my cookies.',1,'are',['am','is','are'],'these 很多個，用 are。'],['That are your sandwiches.',0,'Those',['That','Those','This'],'sandwiches 很多個，用 Those。'],['What is this? This is an egg.',3,'It',['This','It','They'],'回答 What is this? 要換成 It。'],['What are those? Those are apples.',3,'They',['Those','It','They'],'回答 What are those? 要換成 They。'],['This milk are cold.',2,'is',['am','is','are'],'milk 用 is。'],['These sandwich are big.',1,'sandwiches',['sandwich','sandwiches','sandwichs'],'these 後面的名詞要變複數，ch 結尾加 es。'],['What are this?',1,'is',['am','is','are'],'this 只有一個，用 is：What is this?']].map((x,i)=>({id:'6f'+(i+1),L:6,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS6=[{k:'s',name:'丟丟看',d:'用 is 還是 are？',c:'var(--sky)'},{k:'p',name:'選選看',d:'this、that、these、those 選出對的',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出說「這、那」的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
+const FIX6=[];
+FIXES[6]=FIX6;
+const STEPS6=[];
+const VOC6=[
+ ['apple','蘋果','p','This apple is big.','這顆蘋果很大。'],
+ ['banana','香蕉','p','Those bananas are yellow.','那些香蕉是黃色的。'],
+ ['orange','柳橙','p','Is that orange yours?','那顆柳橙是你的嗎？'],
+ ['egg','蛋','p','These eggs are small.','這些蛋很小。'],
+ ['sandwich','三明治','p','This is an egg sandwich.','這是一個蛋三明治。'],
+ ['cookie','餅乾','p','These cookies are sweet.','這些餅乾很甜。'],
+ ['hamburger','漢堡','p','That hamburger is so big!','那個漢堡好大！'],
+ ['bread','麵包','p','This bread is hot.','這麵包是熱的。'],
+ ['milk','牛奶','p','That milk is cold.','那牛奶是冰的。'],
+ ['juice','果汁','p','Is this juice yours?','這果汁是你的嗎？']
+];
+const READ6={title:'Our Picnic Photo',lines:[
+ ['Hi! I am Lily.','嗨！我是 Lily。'],
+ ['This is our picnic photo.','這是我們的野餐照片。'],
+ ['My family is at the park.','我們全家在公園。'],
+ ['This is me.','這是我。'],
+ ['I am in a yellow dress.','我穿著黃色洋裝。'],
+ ['That is my dad.','那是我爸爸。'],
+ ['He is tall.','他很高。'],
+ ['That woman is my mom.','那位女士是我媽媽。'],
+ ['Her hat is red.','她的帽子是紅色的。'],
+ ['These are our sandwiches.','這些是我們的三明治。'],
+ ['They are egg sandwiches.','它們是蛋三明治。'],
+ ['My little brother is in the photo, too.','我弟弟也在照片裡。'],
+ ['Those are his cookies.','那些是他的餅乾。'],
+ ['And this is a big bottle of orange juice.','還有，這是一大瓶柳橙汁。'],
+ ['We are very happy in this photo!','我們在這張照片裡很開心！']
+],qs:[
+ {q:"Lily's dress is ___.",o:['yellow','red','black'],a:0,why:'文章說 I am in a yellow dress.（Lily 穿黃色洋裝）'},
+ {q:'___ is tall.',o:['Lily','Dad','Mom'],a:1,why:'文章說 That is my dad. He is tall.（爸爸很高）'},
+ {q:"Mom's hat is ___.",o:['yellow','red','blue'],a:1,why:'文章說 That woman is my mom. Her hat is red.（媽媽的帽子是紅色的）'},
+ {q:'The cookies are ___.',o:["Lily's","her brother's","Mom's"],a:1,why:'文章說 My little brother is in the photo, too. Those are his cookies.（餅乾是弟弟的）'},
+ {q:'What is in the big bottle?',o:['Orange juice.','Milk.','Apple juice.'],a:0,why:'文章說 this is a big bottle of orange juice.（大瓶子裡是柳橙汁）'}
+]};
+const DRAMA6=[
+ ['Tom','Amy, look! This is my lunch.','Amy，你看！這是我的午餐。'],
+ ['Amy','Wow! What is it?','哇！是什麼？'],
+ ['Tom','It is an egg sandwich. And these are cookies from my grandma.','是蛋三明治。還有這些是我奶奶做的餅乾。'],
+ ['Amy','Yum! My lunch is on the desk. Those are my apples.','好好吃的樣子！我的午餐在桌上，那些是我的蘋果。'],
+ ['Tom','Your apples are so big! Is that orange yours, too?','妳的蘋果好大！那顆柳橙也是妳的嗎？'],
+ ['Amy','Yes, it is. Here, this apple is for you.','對啊。來，這顆蘋果給你。'],
+ ['Tom','Thank you! And this cookie is for you!','謝謝！那這塊餅乾給妳！'],
+ ['Amy','Thanks, Tom! Mmm, it is so sweet!','謝謝你，Tom！嗯，好甜喔！']
+];
+DRAMAS[6]={title:'午餐時間',lines:DRAMA6,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[6]='n. 名詞＝人或東西';
+const BANK7={
+ s:[['在書包裡','in','書包裡面，用 in：in the bag。','in the bag'],['在書桌上','on','放在桌面上（有碰到），用 on：on the desk。','on the desk'],['在床底下','under','下面，用 under：under the bed。','under the bed'],['在盒子裡','in','盒子裡面，用 in：in the box。','in the box'],['在牆上','on','掛在牆上（有碰到），用 on：on the wall。','on the wall'],['在椅子下面','under','下面，用 under：under the chair。','under the chair'],['在衣櫃裡','in','衣櫃裡面，用 in：in the closet。','in the closet'],['在地板上','on','在地板上，用 on：on the floor。','on the floor'],['在書桌底下','under','書桌下面，用 under：under the desk。','under the desk'],['在房間裡','in','房間裡面，用 in：in the room。','in the room']].map((x,i)=>({id:'7s'+(i+1),L:7,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['in','on','under'],ask:'這個位置要用哪一個？'})),
+ p:[['The cat is ___ the bed.（床底下）','under',['in','on','under'],'在下面，用 under。','貓在床底下。'],['My books are ___ the desk.（桌上）','on',['in','on','under'],'放在桌面上，用 on。','我的書在書桌上。'],['The lamp is ___ the bed.（床旁邊）','next to',['next','next to','between'],'旁邊用 next to，to 不能少。','檯燈在床旁邊。'],['My closet is ___ the door.（門後面）','behind',['behind','in front of','between'],'後面用 behind。','我的衣櫃在門後面。'],['The chair is ___ the desk.（書桌前面）','in front of',['in front','in front of','behind'],'前面用 in front of，of 不能少。','椅子在書桌前面。'],['Amy is between Tom ___ Ben.','and',['and','or','to'],'between A and B：A 和 B 中間。','Amy 在 Tom 和 Ben 中間。'],['Lucky is next to ___.（我）','me',['I','me','my'],'介系詞後面用受格 me。','Lucky 在我旁邊。'],['I am at ___ now.（在家）','home',['home','the home','house'],'在家說 at home，不加 the。','我現在在家。'],['My cat is ___ the box.（箱子裡）','in',['in','on','at'],'在裡面，用 in。','我的貓在箱子裡。'],['___ is my cat? It is under the bed.','Where',['Where','What','Is'],'問「在哪裡」用 Where。','我的貓在哪裡？牠在床底下。'],['Where ___ my books?','are',['is','are','am'],'books 很多本，用 are。','我的書在哪裡？']].map((x,i)=>({id:'7p'+(i+1),L:7,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['貓在床底下。','The cat is under the bed.',['on'],'在下面，用 under。'],['我的檯燈在書桌上。','My lamp is on the desk.',['in'],'在桌面上，用 on。'],['時鐘在牆上。','The clock is on the wall.',['under'],'掛在牆上，用 on。'],['我的衣櫃在門後面。','My closet is behind the door.',['front'],'後面，用 behind。'],['Amy 在我旁邊。','Amy is next to me.',['I'],'介系詞後面用受格 me。'],['我的書包在哪裡？','Where is my bag?',['are'],'問「在哪裡」用 Where，書包一個用 is。']].map((x,i)=>({id:'7b'+(i+1),L:7,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['The clock is in the wall.',3,'on',['in','on','at'],'掛在牆上，用 on。'],['I am in home.',2,'at',['in','at','on'],'在家說 at home。'],['Ben is at house.',3,'home',['house','home','houses'],'在家說 at home；house 前面要有 the 或 my。'],['My bag is next the bed.',3,'next to',['next','next to','next of'],'next to 的 to 不能少。'],['The chair is in front the desk.',4,'front of',['front','front of','front to'],'in front of 的 of 不能少。'],['Lucky is next to I.',4,'me',['I','me','my'],'介系詞後面用受格 me。'],['Where are the clock?',1,'is',['is','are','am'],'clock 只有一個，用 is：Where is the clock?']].map((x,i)=>({id:'7f'+(i+1),L:7,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS7=[{k:'s',name:'丟丟看',d:'in、on 還是 under？',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的位置',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出說「在哪裡」的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
+const FIX7=[];
+FIXES[7]=FIX7;
+const STEPS7=[];
+const VOC7=[
+ ['room','房間','p','My room is small.','我的房間很小。'],
+ ['bed','床','p','The cat is under the bed.','貓在床底下。'],
+ ['desk','書桌','p','My books are on the desk.','我的書在書桌上。'],
+ ['chair','椅子','p','The chair is in front of the desk.','椅子在書桌前面。'],
+ ['door','門','p','My bag is behind the door.','我的書包在門後面。'],
+ ['window','窗戶','p','My bed is next to the window.','我的床在窗戶旁邊。'],
+ ['wall','牆壁','p','The clock is on the wall.','時鐘在牆上。'],
+ ['lamp','檯燈','p','The lamp is next to the bed.','檯燈在床旁邊。'],
+ ['clock','時鐘','p','Is the clock on the wall?','時鐘在牆上嗎？'],
+ ['closet','衣櫃','p','My shoes are in the closet.','我的鞋子在衣櫃裡。']
+];
+const READ7={title:'My Room',lines:[
+ ['Hi! I am Ben.','嗨！我是 Ben。'],
+ ['This is my room.','這是我的房間。'],
+ ['It is small, but it is nice.','它很小，但是很棒。'],
+ ['My bed is next to the window.','我的床在窗戶旁邊。'],
+ ['My desk is next to the bed.','我的書桌在床旁邊。'],
+ ['My books and my lamp are on the desk.','我的書和檯燈在書桌上。'],
+ ['My chair is in front of the desk.','我的椅子在書桌前面。'],
+ ['My clock is on the wall.','我的時鐘在牆上。'],
+ ['My closet is behind the door.','我的衣櫃在門後面。'],
+ ['Where is my cat, Mimi? She is under the bed!','我的貓 Mimi 在哪裡？牠在床底下！'],
+ ['She is sleepy.','牠想睡覺。'],
+ ['My room is my favorite place!','我的房間是我最喜歡的地方！']
+],qs:[
+ {q:"Ben's bed is next to the ___.",o:['door','window','closet'],a:1,why:'文章說 My bed is next to the window.（床在窗戶旁邊）'},
+ {q:'The books are ___ the desk.',o:['under','on','behind'],a:1,why:'文章說 My books and my lamp are on the desk.（書在書桌上）'},
+ {q:'The chair is ___ the desk.',o:['in front of','behind','under'],a:0,why:'文章說 My chair is in front of the desk.（椅子在書桌前面）'},
+ {q:'Where is the closet?',o:['Behind the door.','Next to the bed.','In front of the desk.'],a:0,why:'文章說 My closet is behind the door.（衣櫃在門後面）'},
+ {q:'Where is Mimi?',o:['On the desk.','Under the bed.','In the closet.'],a:1,why:'文章說 She is under the bed!（Mimi 在床底下）'}
+]};
+const DRAMA7=[
+ ['Amy',"Oh no! Lucky isn't in his bed. Where is he?",'糟糕！Lucky 不在牠的窩裡。牠在哪裡？'],
+ ['Tom','Is he under your desk?','牠在妳的書桌底下嗎？'],
+ ['Amy',"No, he isn't. Only my bag is under the desk.",'不在。書桌底下只有我的書包。'],
+ ['Tom','Look! Your closet is open.','你看！妳的衣櫃開著。'],
+ ['Amy','Lucky? Are you in the closet?','Lucky？你在衣櫃裡嗎？'],
+ ['Tom','Ha! Yes, he is! He is between your shoes!','哈！對，牠在裡面！牠在妳的兩隻鞋子中間！'],
+ ['Amy','Lucky! You are so funny!','Lucky！你好好笑喔！']
+];
+DRAMAS[7]={title:'Lucky 在哪裡？',lines:DRAMA7,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[7]='n. 名詞＝人或東西';
+const BANK8={
+ s:[['In the library.','Where','說的是位置，用 Where 問：Where is Ben?','Where is Ben? In the library.'],['My aunt.','Who','說的是人，用 Who 問：Who is she?','Who is she? My aunt.'],['An apple.','What','說的是東西，用 What 問：What is this?','What is this? An apple.'],['Under the desk.','Where','說的是位置，用 Where 問。','Where is my bag? Under the desk.'],['Mr. Brown.','Who','說的是人，用 Who 問。','Who is that man? Mr. Brown.'],['A cookie.','What','說的是東西，用 What 問。','What is that? A cookie.'],['On the playground.','Where','說的是位置，用 Where 問。','Where are the students? On the playground.'],['Our nurse.','Who','說的是人，用 Who 問。','Who is Ms. Lee? Our nurse.'],['My music book.','What','說的是東西，用 What 問。','What is in your bag? My music book.'],['Amy and Ben.','Who','說的是人，用 Who 問。','Who are they? Amy and Ben.']].map((x,i)=>({id:'8s'+(i+1),L:8,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['What','Where','Who'],ask:'這個答案要用哪一個字來問？'})),
+ p:[['___ is that woman? She is our nurse.','Who',['Who','What','Where'],'問「是誰」用 Who。','那位女士是誰？她是我們的護理師。'],['Who is he? ___ is my uncle.','He',['He','It','His'],'說人用 he，不用 it。','他是誰？他是我叔叔。'],['Who ___ they? They are my classmates.','are',['is','are','am'],'they 很多人，用 are。','他們是誰？他們是我的同學。'],['___ is in the gym? Mr. Brown is in the gym.','Who',['Who','Where','What'],'問「誰在體育館裡」用 Who。','誰在體育館裡？Brown 老師在體育館裡。'],['___ is the library? It is next to my classroom.','Where',['Where','Who','What'],'問「在哪裡」用 Where。','圖書館在哪裡？它在我的教室旁邊。'],['___ is this? It is my music book.','What',['What','Who','Where'],'問「是什麼」用 What。','這是什麼？它是我的音樂課本。'],['Who is she? ___','She is Ms. Green.',['She is Ms. Green.','Yes, she is.','It is Ms. Green.'],'Who 問句要說出是誰，不能回答 Yes；說人用 she。','她是誰？她是 Green 老師。'],['Who are those students? ___ are Amy and Ben.','They',['They','It','Them'],'很多人當主角用 They。','那些學生是誰？他們是 Amy 和 Ben。'],["___ that man? He is my father.","Who's",["Who's",'Who are',"Where's"],"Who's＝Who is；一個人用 is。",'那位男士是誰？他是我爸爸。'],['Where ___ Ben and Amy? They are on the playground.','are',['is','are','am'],'Ben and Amy 兩個人，用 are。','Ben 和 Amy 在哪裡？他們在操場上。'],['Ms. Lee is ___ the office.（在辦公室裡）','in',['in','on','under'],'在房間裡面，用 in。','Ms. Lee 在辦公室裡。']].map((x,i)=>({id:'8p'+(i+1),L:8,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['那位男士是誰？','Who is that man?',['What'],'問「是誰」用 Who。'],['她是我們的護理師。','She is our nurse.',['It'],'說人用 she，不用 it。'],['他們是誰？','Who are they?',['is'],'they 很多人，用 are。'],['誰在圖書館裡？','Who is in the library?',['Where'],'問「誰在…」用 Who。'],['體育館在哪裡？','Where is the gym?',['Who'],'問「在哪裡」用 Where。'],['Brown 老師是我們的音樂老師。','Mr. Brown is our music teacher.',['are'],'Mr. Brown 一個人，用 is。']].map((x,i)=>({id:'8b'+(i+1),L:8,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3]})),
+ f:[['Who is she? It is my aunt.',3,'She',['It','She','Her'],'說人用 she，不用 it：She is my aunt.'],['Who are he?',1,'is',['is','are','am'],'he 一個人，用 is：Who is he?'],['Who is they?',1,'are',['is','are','am'],'they 很多人，用 are：Who are they?'],['What is that man? He is my uncle.',0,'Who',['What','Who','Where'],'問「是誰」用 Who：Who is that man?'],['Who is your nurse? Her is Ms. Lee.',4,'She',['Her','She','It'],'當主角要用 She：She is Ms. Lee.'],['Where are the gym?',1,'is',['is','are','am'],'gym 只有一個，用 is：Where is the gym?']].map((x,i)=>({id:'8f'+(i+1),L:8,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS8=[{k:'s',name:'丟丟看',d:'這個答案要用 What、Where 還是 Who 問？',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的疑問詞和回答',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出問「是誰」的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
+const FIX8=[];
+FIXES[8]=FIX8;
+const STEPS8=[];
+const VOC8=[
+ ['school','學校','p','My school is big.','我的學校很大。'],
+ ['classroom','教室','p','Our classroom is next to the library.','我們的教室在圖書館旁邊。'],
+ ['library','圖書館','p','Ben is in the library.','Ben 在圖書館裡。'],
+ ['gym','體育館','p','Who is in the gym?','誰在體育館裡？'],
+ ['playground','操場','p','The students are on the playground.','學生們在操場上。'],
+ ['office','辦公室','p','The nurse is in the office.','護理師在辦公室裡。'],
+ ['bathroom','廁所','p','Where is the bathroom?','廁所在哪裡？'],
+ ['nurse','護理師','p','Ms. Lee is our nurse.','Ms. Lee 是我們的護理師。'],
+ ['music','音樂','p','Mr. Brown is our music teacher.','Brown 老師是我們的音樂老師。'],
+ ['art','美術','p','Ms. Green is our art teacher.','Green 老師是我們的美術老師。']
+];
+const READ8={title:'My School',lines:[
+ ['Hi! I am Tom.','嗨！我是 Tom。'],
+ ['This is my school.','這是我的學校。'],
+ ['My classroom is next to the library.','我的教室在圖書館旁邊。'],
+ ['The gym is behind my classroom.','體育館在我的教室後面。'],
+ ['The playground is next to the gym.','操場在體育館旁邊。'],
+ ['The office is in front of my classroom.','辦公室在我的教室前面。'],
+ ['The bathroom is next to the office.','廁所在辦公室旁邊。'],
+ ['Ms. Lee is in the office. She is our nurse.','Ms. Lee 在辦公室裡。她是我們的護理師。'],
+ ["She is Amy's aunt!",'她是 Amy 的阿姨！'],
+ ['Where is Mr. Brown? He is in the music room. He is our music teacher.','Brown 老師在哪裡？他在音樂教室。他是我們的音樂老師。'],
+ ['Ms. Green is in the art room. She is our art teacher.','Green 老師在美術教室。她是我們的美術老師。'],
+ ['Who are those students on the playground? They are Amy and Ben. They are my classmates!','操場上那些學生是誰？他們是 Amy 和 Ben。他們是我的同學！']
+],qs:[
+ {q:'Where is the library?',o:["Next to Tom's classroom.",'Behind the gym.','In front of the office.'],a:0,why:'文章說 My classroom is next to the library.（圖書館在 Tom 的教室旁邊）'},
+ {q:'What is next to the gym?',o:['The office.','The playground.','The bathroom.'],a:1,why:'文章說 The playground is next to the gym.（操場在體育館旁邊）'},
+ {q:'Who is Mr. Brown?',o:['The nurse.','The music teacher.',"Amy's uncle."],a:1,why:'文章說 He is our music teacher.（他是音樂老師）'},
+ {q:'Who is in the art room?',o:['Ms. Lee.','Mr. Brown.','Ms. Green.'],a:2,why:'文章說 Ms. Green is in the art room.（Green 老師在美術教室）'},
+ {q:'Where is Ms. Lee?',o:['In the office.','In the gym.','On the playground.'],a:0,why:'文章說 Ms. Lee is in the office.（Ms. Lee 在辦公室裡）'}
+]};
+const DRAMA8=[
+ ['Ben','Amy, look! Who is that woman in the office?','Amy，妳看！辦公室裡那位女士是誰？'],
+ ['Amy','She is Ms. Lee. She is our new nurse.','她是 Ms. Lee，她是我們新來的護理師。'],
+ ['Ben','Oh! Is she kind?','喔！她人好嗎？'],
+ ['Amy','Yes, she is. She is my aunt!','很好啊，她是我阿姨！'],
+ ['Ben','Really? Wow! And who is that man next to her?','真的嗎？哇！那她旁邊那位男士是誰？'],
+ ['Amy','That is Mr. Brown. He is our music teacher.','那是 Brown 老師，他是我們的音樂老師。'],
+ ['Ben','Is he your uncle, too?','他也是妳叔叔嗎？'],
+ ['Amy',"Ha! No, he isn't!",'哈！不是啦！']
+];
+DRAMAS[8]={title:'那是誰？',lines:DRAMA8,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[8]='n. 名詞＝人或東西';
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5}};
+/* listening */
+/* 第一部分 辨識句意：['zh'|'en', 聽到的句子, 選項, 正解, 句子中文]
+   第二部分 基本問答：['resp', 聽到的句子, 句子中文, 選項, 正解, 正解中文]
+   第三部分 言談理解：['dlg', [[說話者, 英文, 中文]...], 題目, 選項, 正解, 完整答案中文] */
+const LIS={
+1:[
+['zh','She is my teacher.',['她是我的老師。','他是我的老師。','她是我的同學。'],'她是我的老師。','她是我的老師。'],
+['zh','We are hungry.',['我們肚子餓了。','我們很累。','他們肚子餓了。'],'我們肚子餓了。','我們肚子餓了。'],
+['en','He is tall.',['He is tall.','She is tall.','He is kind.'],'He is tall.','他很高。'],
+['en','They are happy.',['They are happy.','They are hungry.','We are happy.'],'They are happy.','他們很開心。'],
+['resp','Hi! I am Amy. I am new here.','嗨！我是 Amy，我是新來的。',['Hi, Amy! I am Tom.','You are tired.','He is my teacher.'],'Hi, Amy! I am Tom.','嗨，Amy！我是 Tom。'],
+['resp','I am hungry.','我肚子餓了。',['I am hungry, too.','You are cute.','He is a student.'],'I am hungry, too.','我也餓了。'],
+['resp','Ms. Smith is my teacher.','Smith 老師是我的老師。',['She is my teacher, too!','He is my friend.','We are hungry.'],'She is my teacher, too!','她也是我的老師！'],
+['resp','Amy is my new classmate.','Amy 是我的新同學。',['Hi, Amy! Nice to meet you.','They are tall.','I am tired.'],'Hi, Amy! Nice to meet you.','嗨，Amy！很高興認識你。'],
+['dlg',[['Tom','Hi! I am Tom. I am in Class 5.','嗨！我是 Tom，我在五班。'],['Amy','Hi, Tom! I am in Class 5, too.','嗨，Tom！我也在五班。'],['Tom','Great! We are classmates!','太好了！我們是同學！']],'Tom and Amy are ___.',['classmates','teachers','tired'],'classmates','Tom 和 Amy 是同學。'],
+['dlg',[['Tom','Amy, your dog is so cute!','Amy，你的狗好可愛！'],['Amy','Thank you! He is Lucky. He is small.','謝謝！牠叫 Lucky，牠很小。']],'Lucky is small and ___.',['cute','tall','tired'],'cute','Lucky 又小又可愛。'],
+['dlg',[['Ms. Smith','Good morning, class! I am Ms. Smith. I am your new teacher.','各位同學早安！我是 Smith 老師，我是你們的新老師。'],['Amy','Good morning, Ms. Smith! I am Amy. Nice to meet you!','Smith 老師早安！我是 Amy，很高興認識您！']],'Ms. Smith is a new ___.',['teacher','student','friend'],'teacher','Smith 老師是一位新老師。'],
+['dlg',[['Tom','I am so tired.','我好累。'],['Amy','Me too. And I am hungry.','我也是，而且我肚子餓了。']],'Amy is tired and ___.',['hungry','happy','tall'],'hungry','Amy 又累又餓。']
+],
+2:[
+['zh','Tom is not sick.',['Tom 沒有生病。','Tom 生病了。','Tom 很難過。'],'Tom 沒有生病。','Tom 沒有生病。'],
+['zh','Are you thirsty?',['你口渴嗎？','你很口渴。','你想睡覺嗎？'],'你口渴嗎？','你口渴嗎？'],
+['en','She isn\u2019t angry.',['She isn\u2019t angry.','She is angry.','He isn\u2019t angry.'],'She isn\u2019t angry.','她沒有生氣。'],
+['en','Is the baby sleepy?',['Is the baby sleepy?','The baby is sleepy.','Is the baby sick?'],'Is the baby sleepy?','寶寶想睡覺嗎？'],
+['resp','Are you sick?','你生病了嗎？',['No, I\u2019m not.','No, you aren\u2019t.','Yes, he is.'],'No, I\u2019m not.','不，我沒有。'],
+['resp','Is Amy sad?','Amy 難過嗎？',['Yes, she is.','Yes, he is.','No, I\u2019m not.'],'Yes, she is.','是的，她很難過。'],
+['resp','Are Tom and Ben thirsty?','Tom 和 Ben 口渴嗎？',['No, they aren\u2019t.','No, we aren\u2019t.','No, he isn\u2019t.'],'No, they aren\u2019t.','不，他們不渴。'],
+['resp','Is it hot today?','今天很熱嗎？',['Yes, it is. It\u2019s very hot.','Yes, I am.','No, they aren\u2019t.'],'Yes, it is. It\u2019s very hot.','是啊，非常熱。'],
+['dlgq',[['Tom','Amy, is your water bottle empty?','Amy，你的水壺空了嗎？'],['Amy','Yes, it is. I\u2019m so thirsty!','對啊，我好渴！']],'Question: Is Amy thirsty?','Amy 口渴嗎？',['Yes, she is.','No, she isn\u2019t.','Yes, it is.'],'Yes, she is.','是的，她很渴。'],
+['dlgq',[['Amy','Is Ben at school today?','Ben 今天有來學校嗎？'],['Tom','No, he isn\u2019t. He is sick at home.','沒有，他生病在家。']],'Question: Is Ben sick?','Ben 生病了嗎？',['Yes, he is.','No, he isn\u2019t.','Yes, she is.'],'Yes, he is.','是的，他生病了。'],
+['dlgq',[['Amy','Are you angry, Tom?','Tom，你在生氣嗎？'],['Tom','No, I\u2019m not angry. I\u2019m just tired. My baby brother is loud at night.','沒有，我不是生氣，只是很累。我的小弟弟晚上很吵。']],'Question: Is Tom angry?','Tom 在生氣嗎？',['No, he isn\u2019t.','Yes, he is.','No, I\u2019m not.'],'No, he isn\u2019t.','不，他沒有生氣。'],
+['dlgq',[['Amy','Tom, your baby brother is so loud! Is he sick?','Tom，你的小弟弟好吵！他生病了嗎？'],['Tom','No, he isn\u2019t. He is just hungry.','沒有，他只是肚子餓了。']],'Question: Is the baby sick?','寶寶生病了嗎？',['No, he isn\u2019t.','Yes, he is.','No, they aren\u2019t.'],'No, he isn\u2019t.','不，他沒有生病。']
+],
+3:[
+['zh','I have two boxes.',['我有兩個箱子。','我有一個箱子。','我有兩個書包。'],'我有兩個箱子。','我有兩個箱子。'],
+['zh','I have an umbrella.',['我有一把雨傘。','我有兩把雨傘。','我有一個橡皮擦。'],'我有一把雨傘。','我有一把雨傘。'],
+['en','The watches are new.',['The watches are new.','The watch is new.','The boxes are new.'],'The watches are new.','那些手錶是新的。'],
+['en','I have a ruler.',['I have a ruler.','I have two rulers.','I have an eraser.'],'I have a ruler.','我有一把尺。'],
+['resp','Is your bag big?','你的書包大嗎？',['Yes, it is.','Yes, they are.','No, I\u2019m not.'],'Yes, it is.','是的，很大。'],
+['resp','Are the notebooks new?','那些筆記本是新的嗎？',['Yes, they are.','Yes, it is.','Yes, I am.'],'Yes, they are.','是的，是新的。'],
+['resp','My umbrella is at home!','我的雨傘放在家裡！',['It\u2019s OK. I have an umbrella.','Yes, I have a ruler.','They are new notebooks.'],'It\u2019s OK. I have an umbrella.','沒關係，我有一把雨傘。'],
+['resp','I have six books, three notebooks, and a dictionary in my bag.','我的書包裡有六本書、三本筆記本和一本字典。',['Wow! Your bag is so big!','Yes, they are.','No, it isn\u2019t.'],'Wow! Your bag is so big!','哇！你的書包好大！'],
+['dlgq',[['Tom','Is the red eraser new?','那個紅色橡皮擦是新的嗎？'],['Amy','Yes, it is. And the rulers are new, too.','對，而且那些尺也是新的。']],'Question: Are the rulers new?','那些尺是新的嗎？',['Yes, they are.','No, they aren\u2019t.','Yes, it is.'],'Yes, they are.','是的，它們是新的。'],
+['dlgq',[['Ben','Look! I have three new boxes for my toys.','你看！我有三個裝玩具的新箱子。'],['Amy','Cool! Are they big?','好酷！它們很大嗎？'],['Ben','No, they aren\u2019t. They are small.','不大，它們很小。']],'Question: Are the boxes big?','那些箱子大嗎？',['No, they aren\u2019t.','Yes, they are.','No, it isn\u2019t.'],'No, they aren\u2019t.','不，它們不大。'],
+['dlgq',[['Amy','Is it rainy today?','今天下雨嗎？'],['Tom','Yes, it is.','對啊。'],['Amy','Oh no! My umbrella is at home.','糟糕！我的雨傘在家裡。']],'Question: Is the umbrella at home?','那把雨傘在家裡嗎？',['Yes, it is.','No, it isn\u2019t.','Yes, they are.'],'Yes, it is.','是的，在家裡。'],
+['dlgq',[['Mr. Brown','Tom, is your watch new?','Tom，你的手錶是新的嗎？'],['Tom','Yes, it is. It\u2019s a gift from my grandma.','是的，是奶奶送的禮物。']],'Question: Is the watch a gift?','那支手錶是禮物嗎？',['Yes, it is.','No, it isn\u2019t.','Yes, they are.'],'Yes, it is.','是的，是禮物。']
+],
+4:[
+['zh','I love her.',['我愛她。','她愛我。','我愛他。'],'我愛她。','我愛她。'],
+['zh','They are my parents.',['他們是我的父母。','他們是我的祖父母。','我們是他的父母。'],'他們是我的父母。','他們是我的父母。'],
+['en','Look at him!',['Look at him!','Look at her!','Look at them!'],'Look at him!','看他！'],
+['en','My uncle is with us.',['My uncle is with us.','My aunt is with us.','My uncle is with them.'],'My uncle is with us.','我的叔叔和我們在一起。'],
+['resp','Is she your mother?','她是你媽媽嗎？',['Yes, she is.','Yes, he is.','Yes, I love him.'],'Yes, she is.','是的，她是。'],
+['resp','Is your grandpa with you?','你爺爺和你在一起嗎？',['Yes, he is with me.','Yes, she is with us.','No, they aren\u2019t.'],'Yes, he is with me.','是的，他和我在一起。'],
+['resp','My brother is so funny!','我哥哥好好笑！',['Yes! I like him a lot.','Yes! I like her a lot.','Yes! I like them a lot.'],'Yes! I like him a lot.','對啊！我很喜歡他。'],
+['resp','Are your parents at home?','你爸媽在家嗎？',['No, they aren\u2019t.','No, we aren\u2019t.','No, she isn\u2019t.'],'No, they aren\u2019t.','不，他們不在。'],
+['dlgq',[['Tom','Is he your dad?','他是你爸爸嗎？'],['Amy','No, he isn\u2019t. He is my uncle.','不是，他是我叔叔。']],'Question: Is he her dad?','他是她的爸爸嗎？',['No, he isn\u2019t.','Yes, he is.','No, she isn\u2019t.'],'No, he isn\u2019t.','不，他不是。'],
+['dlgq',[['Tom','Is your grandma at your house today?','你奶奶今天在你家嗎？'],['Amy','Yes, she is. I am in the kitchen with her now.','對，我現在和她在廚房。']],'Question: Is Amy with her grandma?','Amy 和她奶奶在一起嗎？',['Yes, she is.','No, she isn\u2019t.','Yes, he is.'],'Yes, she is.','是的，她們在一起。'],
+['dlgq',[['Tom','Amy, is the girl your sister?','Amy，那個女生是你妹妹嗎？'],['Amy','Yes, she is. She is kind. I love her.','對，她很善良，我很愛她。']],'Question: Is the girl kind?','那個女生善良嗎？',['Yes, she is.','No, she isn\u2019t.','Yes, I am.'],'Yes, she is.','是的，她很善良。'],
+['dlgq',[['Amy','Are your grandparents with you today?','你的祖父母今天和你在一起嗎？'],['Tom','Yes, they are. I am at the park with them.','對，我和他們在公園。']],'Question: Is Tom at the park?','Tom 在公園嗎？',['Yes, he is.','No, he isn\u2019t.','Yes, I am.'],'Yes, he is.','是的，他在公園。']
+],
+5:[
+['zh','My shoes are black.',['我的鞋子是黑色的。','我的襪子是黑色的。','他的鞋子是黑色的。'],'我的鞋子是黑色的。','我的鞋子是黑色的。'],
+['zh','The jacket is hers.',['那件夾克是她的。','那件夾克是他的。','那件毛衣是她的。'],'那件夾克是她的。','那件夾克是她的。'],
+['en','Is the hat yours?',['Is the hat yours?','Is the hat his?','Are the socks yours?'],'Is the hat yours?','那頂帽子是你的嗎？'],
+['en','Amy\u2019s skirt is red.',['Amy\u2019s skirt is red.','Amy\u2019s shirt is red.','Amy\u2019s skirts are red.'],'Amy\u2019s skirt is red.','Amy 的裙子是紅色的。'],
+['resp','Is the T-shirt yours?','那件 T 恤是你的嗎？',['No, it isn\u2019t mine.','No, they aren\u2019t mine.','Yes, she is.'],'No, it isn\u2019t mine.','不，不是我的。'],
+['resp','Are the socks Ben\u2019s?','那雙襪子是 Ben 的嗎？',['Yes, they are his.','Yes, it is his.','Yes, they are hers.'],'Yes, they are his.','是的，是他的。'],
+['resp','Your dress is so cute!','你的洋裝好可愛！',['Thank you! It\u2019s my sister\u2019s.','Yes, they are mine.','No, it isn\u2019t his.'],'Thank you! It\u2019s my sister\u2019s.','謝謝！這是我姊姊的。'],
+['resp','Is your jacket in your bag?','你的夾克在書包裡嗎？',['Yes, it is.','Yes, they are.','Yes, I am.'],'Yes, it is.','是的，在書包裡。'],
+['dlgq',[['Amy','Tom, is the black jacket yours?','Tom，那件黑色夾克是你的嗎？'],['Tom','No, it isn\u2019t. It\u2019s Ben\u2019s.','不是，是 Ben 的。']],'Question: Is the black jacket Tom\u2019s?','那件黑色夾克是 Tom 的嗎？',['No, it isn\u2019t.','Yes, it is.','No, they aren\u2019t.'],'No, it isn\u2019t.','不，不是他的。'],
+['dlgq',[['Amy','Ben, are the shoes yours?','Ben，那雙鞋子是你的嗎？'],['Ben','No, they aren\u2019t mine. They\u2019re my sister\u2019s.','不是我的，是我妹妹的。']],'Question: Are the shoes Ben\u2019s?','那雙鞋子是 Ben 的嗎？',['No, they aren\u2019t.','Yes, they are.','No, it isn\u2019t.'],'No, they aren\u2019t.','不，不是他的。'],
+['dlgq',[['Amy','Tom, your sweater is so big!','Tom，你的毛衣好大件！'],['Tom','Ha! It isn\u2019t my sweater. It\u2019s my dad\u2019s.','哈！這不是我的毛衣，是我爸爸的。']],'Question: Is the sweater his dad\u2019s?','那件毛衣是他爸爸的嗎？',['Yes, it is.','No, it isn\u2019t.','Yes, he is.'],'Yes, it is.','是的，是他爸爸的。'],
+['dlgq',[['Ms. Smith','Tom, are the white socks yours?','Tom，那雙白襪子是你的嗎？'],['Tom','No, they aren\u2019t. Mine are blue.','不是，我的是藍色的。']],'Question: Are Tom\u2019s socks white?','Tom 的襪子是白色的嗎？',['No, they aren\u2019t.','Yes, they are.','No, he isn\u2019t.'],'No, they aren\u2019t.','不，是藍色的。']
+],
+6:[
+['zh','These cookies are sweet.',['這些餅乾很甜。','那些餅乾很甜。','這塊餅乾很甜。'],'這些餅乾很甜。','這些餅乾很甜。'],
+['zh','That is an orange.',['那是一顆柳橙。','這是一顆柳橙。','那是一顆蘋果。'],'那是一顆柳橙。','那是一顆柳橙。'],
+['en','Those are bananas.',['Those are bananas.','These are bananas.','Those are apples.'],'Those are bananas.','那些是香蕉。'],
+['en','This milk is cold.',['This milk is cold.','That milk is cold.','This juice is cold.'],'This milk is cold.','這牛奶是冰的。'],
+['resp','What is this?','這是什麼？',['It is a hamburger.','They are hamburgers.','Yes, it is.'],'It is a hamburger.','它是一個漢堡。'],
+['resp','What are those?','那些是什麼？',['They are oranges.','It is an orange.','Yes, they are.'],'They are oranges.','它們是柳橙。'],
+['resp','Is this your sandwich?','這是你的三明治嗎？',['Yes, it\u2019s mine.','Yes, they\u2019re mine.','Yes, I am.'],'Yes, it\u2019s mine.','是的，是我的。'],
+['resp','These cookies are for you!','這些餅乾給你！',['Thank you! I love cookies!','No, it isn\u2019t.','Yes, they are mine.'],'Thank you! I love cookies!','謝謝！我很愛吃餅乾！'],
+['dlgq',[['Tom','Amy, is that a banana in your bag?','Amy，妳書包裡的那個是香蕉嗎？'],['Amy','No, it isn\u2019t. It is an orange.','不是，是柳橙。']],'Question: What is in Amy\u2019s bag?','Amy 的書包裡有什麼？',['An orange.','A banana.','An apple.'],'An orange.','一顆柳橙。'],
+['dlgq',[['Mr. Brown','Ben, what are those on your desk?','Ben，你書桌上那些是什麼？'],['Ben','They are eggs. They are my lunch.','是蛋，是我的午餐。']],'Question: What is Ben\u2019s lunch?','Ben 的午餐是什麼？',['Eggs.','Cookies.','Bananas.'],'Eggs.','蛋。'],
+['dlgq',[['Amy','Tom, what is in your cup? Is it orange juice?','Tom，你杯子裡是什麼？是柳橙汁嗎？'],['Tom','No, it isn\u2019t. It is apple juice.','不是，是蘋果汁。']],'Question: What is in Tom\u2019s cup?','Tom 的杯子裡是什麼？',['Apple juice.','Orange juice.','Milk.'],'Apple juice.','蘋果汁。'],
+['dlgq',[['Ben','Is this hamburger for me?','這個漢堡是給我的嗎？'],['Amy','No, it isn\u2019t. It is for Tom. This sandwich is for you.','不是，是給 Tom 的。這個三明治是給你的。']],'Question: What is for Ben?','什麼是給 Ben 的？',['A sandwich.','A hamburger.','An egg.'],'A sandwich.','一個三明治。']
+],
+7:[
+['zh','The cat is under the bed.',['貓在床底下。','貓在床上。','貓在床旁邊。'],'貓在床底下。','貓在床底下。'],
+['zh','My bag is behind the door.',['我的書包在門後面。','我的書包在門前面。','我的書包在窗戶後面。'],'我的書包在門後面。','我的書包在門後面。'],
+['en','The lamp is on the desk.',['The lamp is on the desk.','The lamp is under the desk.','The clock is on the desk.'],'The lamp is on the desk.','檯燈在書桌上。'],
+['en','Amy is between Tom and Ben.',['Amy is between Tom and Ben.','Amy is behind Tom and Ben.','Tom is between Amy and Ben.'],'Amy is between Tom and Ben.','Amy 在 Tom 和 Ben 中間。'],
+['resp','Where is the clock?','時鐘在哪裡？',['It is on the wall.','They are on the wall.','Yes, it is.'],'It is on the wall.','它在牆上。'],
+['resp','Where are your books?','你的書在哪裡？',['They are on my desk.','It is on my desk.','Yes, they are.'],'They are on my desk.','它們在我的書桌上。'],
+['resp','My cat is under the bed!','我的貓在床底下！',['Oh, she is so cute!','Yes, they are.','Yes, I am.'],'Oh, she is so cute!','喔，牠好可愛！'],
+['resp','Is your room big?','你的房間大嗎？',['No, it isn\u2019t. It is small.','No, they aren\u2019t. They are small.','No, I\u2019m not. I am small.'],'No, it isn\u2019t. It is small.','不，它很小。'],
+['dlgq',[['Amy','Tom, where is your cap? Is it on the chair?','Tom，你的帽子在哪裡？在椅子上嗎？'],['Tom','No, it isn\u2019t. It is under the chair.','不是，它在椅子底下。']],'Question: Where is Tom\u2019s cap?','Tom 的帽子在哪裡？',['Under the chair.','On the chair.','In his bag.'],'Under the chair.','在椅子底下。'],
+['dlgq',[['Ben','Amy, is my book on your desk?','Amy，我的書在妳的書桌上嗎？'],['Amy','No, it isn\u2019t. It is in your bag.','不，它在你的書包裡。']],'Question: Where is Ben\u2019s book?','Ben 的書在哪裡？',['In his bag.','On Amy\u2019s desk.','Under the desk.'],'In his bag.','在他的書包裡。'],
+['dlgq',[['Tom','Amy, is your cat in the box?','Amy，妳的貓在箱子裡嗎？'],['Amy','No, she isn\u2019t. She is on the box!','不，牠在箱子上面！']],'Question: Where is Amy\u2019s cat?','Amy 的貓在哪裡？',['On the box.','In the box.','Under the box.'],'On the box.','在箱子上面。'],
+['dlgq',[['Ben','Tom, where are my shoes? Are they under your bed?','Tom，我的鞋子在哪裡？在你的床底下嗎？'],['Tom','No, they aren\u2019t. They are in front of the door.','不，它們在門前面。']],'Question: Where are Ben\u2019s shoes?','Ben 的鞋子在哪裡？',['In front of the door.','Under Tom\u2019s bed.','Behind the door.'],'In front of the door.','在門前面。']
+],
+8:[
+['zh','The nurse is in the office.',['護理師在辦公室裡。','護理師在圖書館裡。','老師在辦公室裡。'],'護理師在辦公室裡。','護理師在辦公室裡。'],
+['zh','Who is that man?',['那位男士是誰？','那位男士在哪裡？','那是什麼？'],'那位男士是誰？','那位男士是誰？'],
+['en','Mr. Brown is our music teacher.',['Mr. Brown is our music teacher.','Mr. Brown is our art teacher.','Ms. Brown is our music teacher.'],'Mr. Brown is our music teacher.','Brown 老師是我們的音樂老師。'],
+['en','The gym is behind the library.',['The gym is behind the library.','The gym is next to the library.','The playground is behind the library.'],'The gym is behind the library.','體育館在圖書館後面。'],
+['resp','Who is that girl?','那個女孩是誰？',['She is my sister.','It is my sister.','Yes, she is.'],'She is my sister.','她是我妹妹。'],
+['resp','Who are they?','他們是誰？',['They are my classmates.','They are in the gym.','Yes, they are.'],'They are my classmates.','他們是我的同學。'],
+['resp','Where is the bathroom?','廁所在哪裡？',['It is next to the office.','It is my bathroom.','Yes, it is.'],'It is next to the office.','它在辦公室旁邊。'],
+['resp','What is this?','這是什麼？',['It is my music book.','It is in my bag.','He is my teacher.'],'It is my music book.','它是我的音樂課本。'],
+['dlgq',[['Ben','Amy, what is that on your desk?','Amy，妳書桌上那是什麼？'],['Amy','It is my art book. My music book is in my bag.','是我的美術課本。我的音樂課本在書包裡。']],'Question: What is on Amy\u2019s desk?','Amy 的書桌上有什麼？',['Her art book.','Her music book.','Her bag.'],'Her art book.','她的美術課本。'],
+['dlgq',[['Tom','Where is Ben? Is he in the classroom?','Ben 在哪裡？他在教室裡嗎？'],['Amy','No, he isn\u2019t. He is on the playground.','不，他不在。他在操場上。']],'Question: Where is Ben?','Ben 在哪裡？',['On the playground.','In the classroom.','In the gym.'],'On the playground.','在操場上。'],
+['dlgq',[['Amy','Tom, where is Mr. Brown?','Tom，Brown 老師在哪裡？'],['Tom','He is in the gym. Ben is in the gym, too.','他在體育館裡。Ben 也在體育館裡。']],'Question: Who is in the gym?','誰在體育館裡？',['Mr. Brown and Ben.','Only Ben.','Amy and Tom.'],'Mr. Brown and Ben.','Brown 老師和 Ben。'],
+['dlgq',[['Tom','Amy, is that woman your mom?','Amy，那位女士是妳媽媽嗎？'],['Amy','No, she isn\u2019t. She is my aunt.','不，她不是。她是我阿姨。']],'Question: Who is the woman?','那位女士是誰？',['Amy\u2019s aunt.','Amy\u2019s mom.','Amy\u2019s teacher.'],'Amy\u2019s aunt.','Amy 的阿姨。']
+]};
+Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:BANK4,5:BANK5,6:BANK6,7:BANK7,8:BANK8}[n],R={1:ROUNDS1,2:ROUNDS2,3:ROUNDS3,4:ROUNDS4,5:ROUNDS5,6:ROUNDS6,7:ROUNDS7,8:ROUNDS8}[n];
+ B.l=arr.map((x,i)=>{const id=`${n}l${i+1}`;
+  if(x[0]==='zh'||x[0]==='en')return{id,L:n,t:'lis',pt:1,m:x[0],say:x[1],opts:x[2],a:x[3],zh:x[4],why:`意思：${x[4]}`};
+  if(x[0]==='resp')return{id,L:n,t:'lis',pt:2,m:'resp',say:x[1],opts:x[3],a:x[4],zh:x[2],full:`${x[1]} ${x[4]}`,why:`${x[2]}→ 最適合的回答：${x[5]}`};
+  if(x[0]==='dlgq')return{id,L:n,t:'dlg',pt:3,lines:x[1],qa:x[2],qzh:x[3],opts:x[4],a:x[5],zh:x[6],full:`${x[2].replace('Question: ','')} ${x[5]}`,why:`問題：${x[3]}→ ${x[6]}`};
+  return{id,L:n,t:'dlg',pt:3,lines:x[1],q:x[2],opts:x[3],a:x[4],zh:x[5],full:x[2].replace('___',x[4]),why:`意思：${x[5]}`}});
+ R.push({k:'l',name:'聽聽看',d:'會考三大題型：辨識句意、基本問答、言談理解',c:'var(--sky)'})});
+const LPART={1:'第一部分・辨識句意',2:'第二部分・基本問答',3:'第三部分・言談理解'};
+/* /listening */
+
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5},6:{title:'this / that / these / those＋What',steps:STEPS6,bank:BANK6,rounds:ROUNDS6,vocab:VOC6,read:READ6},7:{title:'位置介系詞＋Where',steps:STEPS7,bank:BANK7,rounds:ROUNDS7,vocab:VOC7,read:READ7},8:{title:'Who＋疑問詞總整理',steps:STEPS8,bank:BANK8,rounds:ROUNDS8,vocab:VOC8,read:READ8}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -869,8 +1212,8 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const stk=n=>`<span class="stk">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 const starsOf=sc=>sc==null?0:sc>=.9?3:sc>=.7?2:sc>0?1:0;
 const joinS=(s,a)=>a[0]==="'"?`${cap(s)}${a}`:`${cap(s)} ${a}`;
-function full(q){if(q.full)return q.full;if(q.t==='hear'||q.t==='spell')return q.w;if(q.t==='sort')return joinS(q.s,q.a);if(q.t==='pick')return q.q.replace('___',q.a);if(q.t==='build')return q.a;const w=[...q.w];w[q.bad]=q.fix;return w.join(' ')}
-function label(q){const p=`第 ${q.L} 課・`;if(q.t==='hear'||q.t==='spell')return p+'單字：'+q.zh;if(q.t==='sort')return p+'丟丟看：'+q.s;if(q.t==='pick')return p+'選選看：'+q.q;if(q.t==='build')return p+'拼拼看：'+q.zh;return p+'抓抓看：'+q.w.join(' ')}
+function full(q){if(q.full)return q.full;if(q.t==='lis')return q.say;if(q.t==='hear'||q.t==='spell')return q.w;if(q.t==='sort')return joinS(q.s,q.a);if(q.t==='pick')return q.q.replace('___',q.a);if(q.t==='build')return q.a;const w=[...q.w];w[q.bad]=q.fix;return w.join(' ')}
+function label(q){const p=`第 ${q.L} 課・`;if(q.t==='lis'||q.t==='dlg')return p+'聽聽看：'+q.zh;if(q.t==='hear'||q.t==='spell')return p+'單字：'+q.zh;if(q.t==='sort')return p+'丟丟看：'+q.s;if(q.t==='pick')return p+'選選看：'+q.q;if(q.t==='build')return p+'拼拼看：'+q.zh;return p+'抓抓看：'+q.w.join(' ')}
 function progress(n){const st=LSt(n),l=LESSONS[n];let c=0,t=l.rounds.length;l.rounds.forEach((r,i)=>{if(st.best[i]!=null)c++});
  if(l.vocab){t+=2;[0,1].forEach(i=>{if(st.vb&&st.vb[i]!=null)c++})}if(l.read){t++;if(st.rb!=null)c++}return c/t}
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -957,11 +1300,24 @@ function practiceHome(){
  <h2 class="sec"><span class="cut">${++k}</span>文法小遊戲 ${CL>1?'<small>會混前面課的題目</small>':''}</h2>${games}
  ${V?`<h2 class="sec"><span class="cut">${++k}</span>單字背熟 <small>${V.length} 個單字・<button class="lnk" data-words>再看一次單字卡</button></small></h2><div class="rounds">
   ${VG.map((g,i)=>rdCard(i+1,'B'+(i+1),g.c,g.name,g.d,vb[i],`data-vg="${i}"`)).join('')}</div>`:''}
+ ${DRAMAS[CL]&&DRAMAS[CL].lines&&DRAMAS[CL].lines.length?`<h2 class="sec"><span class="cut">${++k}</span>聽聽小劇場</h2><div class="rounds">${rdCard(1,'S','var(--sky)','聽聽小劇場：'+(DRAMAS[CL].title||''),'先用耳朵聽，再看英文、跟著唸',false,'data-skit')}</div>`:''}
  ${RD?`<h2 class="sec"><span class="cut">${++k}</span>讀讀看</h2><div class="rounds">${rdCard(2,'R','var(--is)',RD.title,(CL===1?'讀一篇小短文，找出 be 動詞，再回答問題':'讀一篇小短文，再用英文回答問題'),st.rb,'data-read')}</div>`:''}`;
 }
+/* --- skit listening --- */
+function drawSkit(){
+ Q=null;RS=null;const D=DRAMAS[CL];probeSkit(CL);
+ stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">第 ${CL} 課 聽聽小劇場</span></div>
+ ${say('happy','先只用耳朵聽，聽懂了再按「顯示英文」，最後跟著唸一次！')}
+ <div class="rowc skc"><button class="btn" data-skitall>▶ 整段播放</button><button class="btn alt" data-skiten>顯示英文</button><button class="btn alt" data-skitzh>顯示中文</button></div>
+ <div class="skit hide-en hide-zh" id="skit">${D.lines.map((d,i)=>`<div class="skl"><span class="rwho" style="color:${NAMEC[d[0]]||'#5b5b66'}">${d[0]}</span>${dspk(i,d[1])}<div class="skt"><div class="sen">${d[1]}</div><div class="szh">${d[2]}</div><div class="sq">（第 ${i+1} 句）</div></div></div>`).join('')}</div>
+ <div class="rowc" style="margin:20px 0"><button class="btn alt" id="home">回練習列表</button></div>`;
+}
+function skitPlayAll(){const D=DRAMAS[CL];if(!D)return;const ks=D.lines.map((d,i)=>`S${CL}-${i+1}`);
+ if(ks.every(k=>AUD[k])){let j=0;const nx=()=>{if(j>=ks.length)return;const a=AUD[ks[j++]];a.onended=()=>setTimeout(nx,350);playEl(a,1)};nx()}
+ else speak(D.lines.map(d=>d[1]).join(' '))}
 /* --- word cards --- */
 function drawWords(){
- Q=null;RS=null;const V=LESSONS[CL].vocab;
+ Q=null;RS=null;const V=LESSONS[CL].vocab;probeVocab(CL);
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">第 ${CL} 課 單字卡</span></div>
  ${say('happy','點卡片翻面看中文，按喇叭聽發音！')}
  ${kindsHTML(CL)}
@@ -986,16 +1342,35 @@ function drawRead(){
 }
 function readMode(m){RS.mode=m;$('#rdg').className='rdg torn rd-'+m;document.querySelectorAll('[data-rm]').forEach(b=>b.classList.toggle('on',b.dataset.rm===m));document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));
  $('#rtip').textContent=m==='read'?'點一個句子看中文意思，按喇叭可以聽它怎麼唸。':`文章裡藏了 ${RS.total} 個 be 動詞，點點看！已找到 ${RS.found.size} 個`}
+/* listening-audio */
+const AUD={};
+const audBase=q=>`audio/L${q.L}-${String(q.id.split('l')[1]).padStart(2,'0')}`;
+function probeOne(url){return new Promise(r=>{const a=new Audio();let d=false;const fin=v=>{if(d)return;d=true;r(v)};a.preload='auto';a.addEventListener('loadedmetadata',()=>fin(a),{once:true});a.addEventListener('canplaythrough',()=>fin(a),{once:true});a.addEventListener('error',()=>fin(false),{once:true});setTimeout(()=>fin(null),5000);a.src=url})}
+async function probeAud(q){if(!q||!q.pt)return false;if(q.id in AUD)return AUD[q.id];
+ for(const ext of ['mp3','m4a']){const a=await probeOne(audBase(q)+'.'+ext);if(a){AUD[q.id]=a;return a}if(a===null)return false}
+ AUD[q.id]=false;return false}
+let AUDNOW=null;
+function playAud(id,rate){const a=AUD[id];if(!a)return;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ if(AUDNOW&&AUDNOW!==a)AUDNOW.pause();AUDNOW=a;a.pause();a.currentTime=0;a.playbackRate=rate||1;try{a.preservesPitch=true}catch(e){}a.play().catch(()=>{})}
+const WAUD={},WPROBED={};
+function probeVocab(n){if(!n||WPROBED[n]||typeof probeOne!=='function'||!LESSONS[n]||!LESSONS[n].vocab)return;WPROBED[n]=1;LESSONS[n].vocab.forEach((v,i)=>{probeOne(`audio/L${n}-V${String(i+1).padStart(2,'0')}.mp3`).then(a=>{if(a)WAUD[v[0].toLowerCase()]=a})})}
+function playEl(a,rate){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(AUDNOW&&AUDNOW!==a)AUDNOW.pause();AUDNOW=a;a.pause();a.currentTime=0;a.playbackRate=rate||1;a.play().catch(()=>{})}
+/* /listening-audio */
 function startRound(i){
  const k=LESSONS[CL].rounds[i].k;let list=shuffle([...LESSONS[CL].bank[k]]);
- if(CL>1&&k!=='s'){const old=[];for(let n=1;n<CL;n++)old.push(...LESSONS[n].bank[k]);const m=Math.max(1,Math.round(list.length*.25));list=shuffle(list.concat(shuffle(old).slice(0,m)))}
- Q={list,i:0,ok:0,mode:'round',ri:i,streak:0,binned:[]};drawQ()}
+ if(CL>1&&k!=='s'){const old=[];for(let n=1;n<CL;n++)old.push(...(LESSONS[n].bank[k]||[]));const m=Math.max(1,Math.round(list.length*.25));list=shuffle(list.concat(shuffle(old).slice(0,m)))}
+ if(k==='l')list.sort((a,b)=>a.pt-b.pt);
+ Q={list,i:0,ok:0,mode:'round',ri:i,streak:0,binned:[]};
+ if(k==='l'){stage().innerHTML='<div class="qcard torn" style="text-align:center;padding:40px">準備音檔中…</div>';const T=Q;Promise.all(list.map(probeAud)).then(()=>{if(Q===T)drawQ()})}else drawQ()}
 function startReview(){const list=Object.keys(S.wrong).map(id=>ALL[id]).filter(Boolean);if(!list.length){practiceHome();return}Q={list:shuffle(list),i:0,ok:0,mode:'review',streak:0,binned:[]};drawQ()}
 const optBtns=(q,cls)=>opts(q).map(o=>`<button class="${cls} ${colorOf(o)}" style="${o.length>4?'font-size:20px':''}" data-ans="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('');
 function drawQ(){
  const q=Q.list[Q.i],L=Q.list.length;Q.done=false;Q.tap=[];Q.fixHit=false;
+ if(q.t==='hear'||q.t==='spell')probeVocab(q.L);
+ if(q.pt&&!(q.id in AUD)){const T=Q,ii=Q.i;probeAud(q).then(a=>{if(a&&Q===T&&Q.i===ii&&!Q.done)drawQ()})}
+ const au=q.pt?AUD[q.id]:false;
  const title=Q.mode==='review'?'錯題複習':Q.mode==='vg'?VG[Q.vi].name:LESSONS[CL].rounds[Q.ri].name;
- const tag=q.L!==CL&&Q.mode==='round'?`<span class="from">複習第 ${q.L} 課</span>`:'';
+ const tag=q.L!==CL&&Q.mode==='round'?`<span class="from">複習第 ${q.L} 課</span>`:'';const ptag=q.pt?`<div class="lpart">${LPART[q.pt]}</div>`:'';
  let body='';
  if(q.t==='sort'){const bins=q.bins||['am','is','are'];
   body=`<p class="ask">${q.ask||'要放進哪個信封？'}</p><div style="text-align:center;margin:4px 0 24px"><span class="subjCard">${q.s}</span></div>
@@ -1006,6 +1381,19 @@ function drawQ(){
   const pool=LESSONS[q.L].vocab.map(v=>v[0]).filter(w=>w!==q.w);q.opts=shuffle([q.w,...shuffle(pool).slice(0,2)]);
   body=tts?`<p class="ask">按喇叭聽一聽，選出你聽到的單字</p><div class="qs"><button class="bigspk" data-say="${q.w}" aria-label="再聽一次">${SPK}</button></div><div class="rowc"><button class="hintb" id="hintb">聽不出來？看中文提示</button></div><div class="opts">${optBtns(q,'opt wopt')}</div>`
    :`<p class="ask">看中文，選出對的英文單字</p><div class="qs"><span class="zhh">${q.zh}</span></div><div class="opts">${optBtns(q,'opt wopt')}</div>`;
+ }else if(q.t==='lis'){
+  if(!q._sh){q.opts=shuffle(q.opts.slice());q._sh=1}
+  body=au?`<p class="ask">${q.m==='zh'?'按喇叭聽一聽，這句話是什麼意思？':q.m==='resp'?'按喇叭聽一聽，選出最適合的回答':'按喇叭聽一聽，選出你聽到的句子'}</p><div class="qs"><button class="bigspk" data-aud="${q.id}" aria-label="聽一次">${SPK}</button></div><div class="rowc"><button class="hintb" data-aud="${q.id}" data-rate=".75">慢慢聽一次</button></div><div class="opts lopts">${optBtns(q,'opt')}</div>`
+   :tts?`<p class="ask">${q.m==='zh'?'按喇叭聽一聽，這句話是什麼意思？':q.m==='resp'?'按喇叭聽一聽，選出最適合的回答':'按喇叭聽一聽，選出你聽到的句子'}</p><div class="qs"><button class="bigspk" data-say="${q.say.replace(/"/g,'&quot;')}" aria-label="聽一次">${SPK}</button></div><div class="rowc"><button class="hintb" data-slow="${q.say.replace(/"/g,'&quot;')}">慢慢唸一次</button></div><div class="opts lopts">${optBtns(q,'opt')}</div>`
+   :`<p class="ask">${q.m==='zh'?'讀一讀，這句話是什麼意思？':q.m==='resp'?'讀一讀，選出最適合的回答':'看中文，選出對的英文句子'}</p><div class="qs"><span class="zhh">${q.m==='en'?q.zh:q.say}</span></div><div class="opts lopts">${optBtns(q,'opt')}</div>`;
+ }else if(q.t==='dlg'){
+  if(!q._sh){q.opts=shuffle(q.opts.slice());q._sh=1}
+  const allTxt=q.lines.map(l=>l[1]).join(' ')+(q.qa?' '+q.qa:''),esc=t=>t.replace(/"/g,'&quot;');
+  const play=au?`<button class="bigspk" data-aud="${q.id}" aria-label="播放">${SPK}</button>`:tts?`<button class="bigspk" data-say="${esc(allTxt)}" aria-label="播放">${SPK}</button>`:'';
+  const slow=au?`<button class="hintb" data-aud="${q.id}" data-rate=".75">慢慢聽一次</button>`:tts?`<button class="hintb" data-slow="${esc(allTxt)}">慢慢聽一次</button>`:'';
+  const listen=au||tts;
+  const trans=`<div class="dlgbox" id="dlgT"${listen?' hidden':''}>${q.lines.map(l=>`<div class="dlgl dlga"><span class="rwho" style="color:${NAMEC[l[0]]||'#5b5b66'}">${l[0]}</span><span class="dtx">${l[1]}${listen?`<small>${l[2]}</small>`:''}</span></div>`).join('')}${q.qa?`<div class="dlgl dlga dlgqr"><span class="rwho">問題</span><span class="dtx">${q.qa}${listen?`<small>${q.qzh}</small>`:''}</span></div>`:''}</div>`;
+  body=`<p class="ask">${listen?(q.qa?'按喇叭聽對話和問題，選出最適合的答案':'按喇叭聽對話，再回答問題'):'讀一讀對話，再回答問題'}</p>${listen?`<div class="qs">${play}</div><div class="rowc">${slow}</div>`:''}${trans}${q.qa?'':`<div class="qs dq">${q.q.split('___').join('<span class="blank" id="blank">&nbsp;</span>')}</div>`}<div class="opts lopts">${optBtns(q,'opt')}</div>`;
  }else if(q.t==='spell'){
   const ex='aeiorstnlhy'.split('').filter(c=>!q.w.includes(c));Q.tiles=shuffle(q.w.split('').concat(shuffle(ex).slice(0,2)));
   body=`<div class="spell"><p class="ask">用字母方塊拼出這個單字</p><div class="qs" style="font-family:var(--wk);font-weight:700">${q.zh}${spk(q.w)}</div><div class="line" id="line"></div><div class="pool" id="pool"></div><div class="rowc"><button class="btn" id="check">檢查</button></div></div>`;
@@ -1015,8 +1403,8 @@ function drawQ(){
  }else{
   body=`<p class="ask" id="fixAsk">有一個字錯了，點它！</p><div class="pool">${q.w.map((w,i)=>`<button class="word" data-w="${i}">${w}</button>`).join('')}</div><div class="opts" id="fixOpts" hidden>${optBtns(q,'opt')}</div>`;
  }
- stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">${title}</span><span style="color:var(--mute)">${Q.i+1} / ${L}</span><span class="streak">${Q.streak>=2?'連對 '+Q.streak+' 題！':''}</span></div>
- <div class="pbar"><i style="width:${Q.i/L*100}%"></i></div><div class="qcard torn" id="qcard">${tape(Q.i)}<div style="text-align:center">${tag}</div>${body}<div id="fb"></div></div>`;
+ stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">${title}</span><span style="color:var(--mute)">${Q.i+1} / ${L}</span>${typeof navBtns==='function'?navBtns():''}<span class="streak">${Q.streak>=2?'連對 '+Q.streak+' 題！':''}</span></div>
+ <div class="pbar"><i style="width:${Q.i/L*100}%"></i></div><div class="qcard torn" id="qcard">${tape(Q.i)}<div style="text-align:center">${ptag}${tag}${typeof qidTag==='function'?qidTag(q):''}</div>${body}<div id="fb"></div></div>`;
  if(q.t==='build'||q.t==='spell')drawBuild();
 }
 function drawBuild(){
@@ -1034,9 +1422,10 @@ function buildWhy(q,given){
 }
 function answer(ok,info){
  const q=Q.list[Q.i];Q.done=true;info=info||{};const why=(!ok&&info.why)||q.why;
+ if(Q.peek){if(ok){Q.ok++;Q.streak++}else Q.streak=0}else{
  if(ok){Q.ok++;Q.streak++;delete S.wrong[q.id]}else{Q.streak=0;(Q.miss=Q.miss||[]).push(label(q)+(info.your?'｜學生答：'+info.your:'')+'｜正解：'+full(q));const o=S.wrong[q.id];S.wrong[q.id]={n:(o?o.n:0)+1,last:Date.now()};if(info.your){S.wrong[q.id].your=info.your;S.wrong[q.id].why=why}}
- save();
- document.querySelectorAll('#qcard button:not(.spk)').forEach(b=>b.disabled=true);
+ save();}
+ document.querySelectorAll('#qcard button:not(.spk):not([data-aud])').forEach(b=>b.disabled=true);
  if(!ok){const c=$('#qcard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
  const praise=[['很棒！','GOOD'],['答對了','YES!'],['厲害！','GREAT'],['正確！','NICE']][Q.ok%4];
  const last=Q.i+1>=Q.list.length;
@@ -1044,12 +1433,13 @@ function answer(ok,info){
  $('#nextQ').focus();
 }
 function finish(){
+ if(Q.peek){stage().innerHTML=`<div class="qcard torn" style="text-align:center;padding:40px"><p class="ask">檢查模式：用了左右箭頭，這次不記分數</p><button class="btn" id="home">回練習列表</button></div>`;return}
  const L=Q.list.length,sc=Q.ok/L,st=starsOf(sc);let extra='';
  logEvent({lesson:Q.mode==='review'?'錯題本':CL,act:Q.mode==='review'?'錯題複習':Q.mode==='vg'?VG[Q.vi].name:LESSONS[CL].rounds[Q.ri].name,score:sc,stars:st,wrong:Q.miss||[]});
  if(Q.mode==='vg'){const i=Q.vi,st0=LSt(CL);st0.vb=st0.vb||{};if(st0.vb[i]==null||sc>st0.vb[i]){st0.vb[i]=sc;save()}
   extra=i===0?`<button class="btn" data-vg="1">下一關：拼拼字</button>`:LESSONS[CL].read?`<button class="btn" data-read>下一關：讀讀看</button>`:`<button class="btn alt" id="home">回練習列表</button>`}
  if(Q.mode==='round'){const i=Q.ri,b=LSt(CL).best;if(b[i]==null||sc>b[i]){b[i]=sc;save()}
-  extra=i<3?`<button class="btn" data-round="${i+1}">下一關</button>`:LESSONS[CL].vocab?`<button class="btn" data-vg="0">下一關：單字背熟</button>`:(isOpen(CL+1)?`<a class="btn" href="#practice-${CL+1}">前往第 ${CL+1} 課</a>`:`<a class="btn" href="#map">回路線圖</a>`)}
+  extra=i<LESSONS[CL].rounds.length-1?`<button class="btn" data-round="${i+1}">下一關</button>`:LESSONS[CL].vocab?`<button class="btn" data-vg="0">下一關：單字背熟</button>`:(isOpen(CL+1)?`<a class="btn" href="#practice-${CL+1}">前往第 ${CL+1} 課</a>`:`<a class="btn" href="#map">回路線圖</a>`)}
  const wn=Object.keys(S.wrong).filter(id=>ALL[id]).length;
  stage().innerHTML=`<div class="done torn">${tape(1,'left:50%;top:4px;margin-left:-48px')}${st===3?'<span class="stamp">滿分<i>PERFECT</i></span>':''}${bb(st>=2?'happy':'wow')}<h1>${Q.mode==='review'?'複習完成！':(Q.mode==='vg'?VG[Q.vi].name:LESSONS[CL].rounds[Q.ri].name)+' 完成！'}</h1>${stk(st)}<div class="score">${Q.ok} / ${L}</div>
  <p>${st===3?'全部答對，超強！':st===2?'很不錯！再玩一次集滿三張貼紙！':'沒關係，回去看看觀念再試一次！'}</p>
@@ -1062,6 +1452,9 @@ stage().addEventListener('click',e=>{
  if(t.closest('#rev')){startReview();return}
  if(t.closest('#nextQ')){Q.i++;Q.i>=Q.list.length?finish():drawQ();return}
  if(t.closest('[data-words]')){drawWords();window.scrollTo(0,0);return}
+ if(t.closest('[data-skit]')){drawSkit();window.scrollTo(0,0);return}
+ if(t.closest('[data-skitall]')){skitPlayAll();return}
+ {const b=t.closest('[data-skiten],[data-skitzh]');if(b){const k=b.hasAttribute('data-skiten')?'hide-en':'hide-zh',sk=$('#skit');sk.classList.toggle(k);const on=!sk.classList.contains(k);b.textContent=(k==='hide-en'?(on?'隱藏英文':'顯示英文'):(on?'隱藏中文':'顯示中文'));if(k==='hide-zh'&&on){sk.classList.remove('hide-en');const e=$('[data-skiten]');if(e)e.textContent='隱藏英文'}return}}
  const vg=t.closest('[data-vg]');if(vg){startVG(+vg.dataset.vg);window.scrollTo(0,0);return}
  if(t.closest('[data-read]')){drawRead();window.scrollTo(0,0);return}
  const wc=t.closest('[data-wc]');if(wc){if(!t.closest('.spk'))wc.classList.toggle('flip');return}
@@ -1084,6 +1477,8 @@ stage().addEventListener('click',e=>{
  const a=t.closest('[data-ans]');
  const mark=(sel,right)=>{a.classList.add('pick');[...document.querySelectorAll(sel+'[data-ans]')].find(x=>x.dataset.ans===right)?.classList.add('right')};
  if(a&&q.t==='sort'){const ok=a.dataset.ans===q.a;mark('.bin',q.a);Q.binned.push({s:q.s,a:q.a});[...document.querySelectorAll('.bin')].find(x=>x.dataset.ans===q.a).querySelector('.in').insertAdjacentHTML('beforeend',`<span>${q.s}</span>`);answer(ok);return}
+ if(a&&q.t==='dlg'){const ok=a.dataset.ans===q.a;mark('.opt',q.a);const bl=$('#blank');if(bl)bl.textContent=q.a;const dt=$('#dlgT');if(dt)dt.hidden=false;answer(ok);return}
+ if(a&&q.t==='lis'){const ok=a.dataset.ans===q.a;mark('.opt',q.a);answer(ok);return}
  if(a&&q.t==='hear'){const ok=a.dataset.ans===q.w;mark('.opt',q.w);answer(ok);return}
  if(a&&q.t==='pick'){const ok=a.dataset.ans===q.a;mark('.opt',q.a);const bl=$('#blank');bl.textContent=q.a;bl.className='blank '+colorOf(q.a).replace('c-','t-');answer(ok);return}
  if(a&&q.t==='fix'){const ok=a.dataset.ans===q.fix;mark('.opt',q.fix);const w=document.querySelector(`.word[data-w="${q.bad}"]`);w.textContent=q.fix;w.className='word '+(ok?'good':'bad');answer(ok);return}
@@ -1136,8 +1531,9 @@ let tts=null;
  const pick=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));return vs.find(v=>/Samantha|Ava|Allison|Google US English|Jenny|Aria/i.test(v.name))||vs[0]||null};
  tts={speak:(t)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=pick();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}return Promise.resolve()}};
  document.body.classList.add('has-tts')})();
-function speak(t){if(!tts)return;tts.speak(t,{language:'en',rate:.85}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;document.body.classList.remove('has-tts')}})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+function speak(t,r){if(!tts)return;tts.speak(t,{language:'en',rate:r||.85}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;document.body.classList.remove('has-tts')}})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const wa=typeof WAUD!=='undefined'&&WAUD[b.dataset.say.toLowerCase()];if(wa)playEl(wa,1);else speak(b.dataset.say)}const sl=e.target.closest('[data-slow]');if(sl)speak(sl.dataset.slow,.55);const ab=e.target.closest('[data-aud]');if(ab)playAud(ab.dataset.aud,ab.dataset.rate?+ab.dataset.rate:1);const dk=e.target.closest('[data-dk]');if(dk){if(AUD[dk.dataset.dk])playAud(dk.dataset.dk,1);else speak(dk.dataset.dt)}});
+
 
 
 /* ---------- student code login + Google Sheets sync ---------- */
