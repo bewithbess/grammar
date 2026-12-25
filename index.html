@@ -48,7 +48,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225175955">
+<meta name="bwb-version" content="20261225182103">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -484,6 +484,17 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .wc{position:relative;min-height:170px;padding:34px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;user-select:none}
 .wc:nth-child(odd){transform:rotate(-1deg)}.wc:nth-child(even){transform:rotate(1deg)}
 .wc .tag{position:absolute;left:10px;top:10px;font:700 13px var(--wk);padding:0 8px;border:1.5px solid var(--ink);transform:rotate(-4deg)}
+.numSt{position:relative;display:flex;align-items:center;gap:18px;max-width:560px;margin:34px auto 6px;padding:22px 24px;color:var(--ink);text-decoration:none}.numSt b{display:block;font-size:22px}.numSt small{color:var(--mute);font-size:15px}
+.n123{display:flex;gap:5px;flex:none}.n123 i{font:400 26px/1 "Archivo Black",sans-serif;padding:8px 9px;border:2.5px solid var(--ink);background:var(--sky);transform:rotate(-5deg)}.n123 i:nth-child(2){background:var(--sun);transform:rotate(4deg)}.n123 i:nth-child(3){background:var(--is);transform:rotate(-3deg)}
+.nin{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.nin input{width:150px;font:400 38px/1 "Archivo Black",sans-serif;text-align:center;border:2.5px solid var(--ink);background:#fff;color:var(--ink);padding:8px;border-radius:0}
+.ntry{text-align:center;margin:14px 0 4px;color:var(--mute)}.ntry button{font:22px var(--hand);color:var(--ink);background:var(--paper);border:1.5px dashed #9a8f7a;min-width:52px;min-height:44px;margin:4px}
+.nbs{display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.8vw,14px);margin:22px 0 8px}.nmb{display:flex;flex-direction:column;align-items:center;gap:10px}.nmd{font:400 clamp(34px,9vw,68px)/1 "Archivo Black",sans-serif;background:var(--k);border:3px solid var(--ink);padding:14px clamp(10px,2.4vw,20px);min-width:64px;text-align:center}.nmw{font:clamp(20px,5vw,34px)/1.2 var(--hand);background:var(--k);border:2.5px solid var(--ink);padding:3px clamp(6px,1.6vw,14px);white-space:nowrap}.nj{font:30px var(--hand)}
+.nall{display:flex;justify-content:center;align-items:center;font:clamp(30px,6vw,40px)/1.2 var(--hand);margin-top:18px;text-align:center}.nrule{text-align:center;margin:10px 0 4px;font-size:17px;font-weight:700}
+.n2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.n2>div{border:2.5px solid var(--ink);padding:14px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}.n2 span{font:26px/1.3 var(--hand)}.n2 .en{display:flex;align-items:center;flex-wrap:wrap;justify-content:center}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.nc{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid #9a8f7a;padding:6px 12px}.nc b{font:400 22px "Archivo Black",sans-serif;min-width:36px}.nc span{font:26px var(--hand);flex:1}.nc .spk{margin:0}
+.nlock{display:flex;align-items:center;gap:10px;color:var(--mute);border:2px dashed #b8a98c;padding:16px 20px;margin:12px 0}.nlock svg{width:26px;height:26px}
+.ntips>div:not(.nvs){display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:12px;padding:10px 0;border-bottom:1.5px dashed #cdbf9f}.nvs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:16px}.nvs span{display:flex;align-items:center;font:400 24px "Archivo Black",sans-serif;border:2px solid var(--ink);padding:4px 8px 4px 14px}
+.nq{font-family:var(--hand)!important}#numBox .opts:not(.lopts) .opt{font-size:30px}
 .wc.pp .tag{background:var(--sky)}.wc.aa .tag{background:var(--sun)}.wc.vv .tag{background:var(--is)}
 .wc .spk{position:absolute;right:10px;top:8px}
 .wc .f b{font-family:var(--hand);font-weight:400;font-size:clamp(28px,7.4vw,42px);line-height:1.1}
@@ -545,6 +556,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </section>
 
 <!-- ============ NOTEBOOK ============ -->
+<section class="view" id="v-num" hidden><div class="pz"><div class="wrap" id="numBox"></div></div></section>
 <section class="view" id="v-notebook" hidden>
 <style>
 .nb{padding:22px 0 60px}
@@ -568,7 +580,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 49</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 50</p>
 
 <script>
 {
@@ -1385,7 +1397,7 @@ function renderMap(){
   return `<a class="node open" href="#practice-${n}">${tag}<span class="dot" style="${n%2?'':'background:var(--is)'}">${n}</span><span class="nm">${u}</span><span class="prog">${p}% done</span></a>`}).join('');
  let html='',later='';
  STAGES.forEach((s,si)=>{const b0=base,has=s[2].some((u,i)=>LESSONS[b0+i+1]);base+=s[2].length;
-  if(has)html+=`<div class="stg"${made++?' style="margin-top:44px"':''}><span>${s[0]}・${s[1]}</span></div><div class="snake"><svg class="snk" aria-hidden="true"></svg>${pathOf(s,b0)}</div>`;
+  if(has)html+=`<div class="stg"${made++?' style="margin-top:44px"':''}><span>${s[0]}・${s[1]}</span></div><div class="snake"><svg class="snk" aria-hidden="true"></svg>${pathOf(s,b0)}</div>${si===0?numCard():''}`;
   else later+=`<div class="lk torn">${tape(si)}<div class="lh">${LOCK}<b>${s[0]}・${s[1]}</b></div><div class="lc">${s[2].map((u,i)=>`<span>${b0+i+1}. ${u}</span>`).join('')}</div></div>`});
  $('#stages').innerHTML=html+`<h3 class="soon">之後會開放的關卡</h3><div class="lks">${later}</div>`;
  const g=$('#heroGo');const st=LSt(CL);g.href='#practice-'+CL;g.textContent=progress(CL)>0?`繼續第 ${CL} 課練習`:`開始第 ${CL} 課練習`;
@@ -1679,6 +1691,83 @@ function renderNote(){
 document.addEventListener('click',e=>{if(e.target.closest('#nbRev')){wantReview=true;if(location.hash==='#practice-'+CL)route();else location.hash='#practice-'+CL}});
 
 /* ---------- router ---------- */
+/* ---------- 數字小站 ---------- */
+const N1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],N10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const nw=n=>n===1000?'one thousand':n>=100?N1[Math.floor(n/100)]+' hundred'+(n%100?' '+nw(n%100):''):n>=20?N10[Math.floor(n/10)]+(n%10?'-'+N1[n%10]:''):N1[n];
+const nRoom=n=>{const h=Math.floor(n/100),r=n%100;return n<100||n===1000||!r?nw(n):r<10?`${N1[h]}-oh-${N1[r]}`:`${N1[h]} ${nw(r)}`};
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const NSET=[{t:'1～12',d:'直接背',u:2,l:rng(1,12)},{t:'13～19',d:'數字＋teen',u:4,l:rng(13,19)},{t:'20～90',d:'數字＋ty',u:5,l:rng(2,9).map(x=>x*10)},{t:'21～99',d:'幾十 - 幾',u:6,l:null},{t:'100～1000',d:'幾百｜後面的數字',u:7,l:null}];
+const NG=[{t:'聽聽選選',d:'聽英文，選出對的數字',c:'var(--am)'},{t:'讀讀選選',d:'看英文，選出對的數字',c:'var(--is)'},{t:'拼拼看',d:'看數字，拼出英文',c:'var(--sun)'}];
+const nOpen=i=>typeof isOpen!=='function'||(typeof OPENG==='function'&&OPENG()>=NSET[i].u);
+const nPick=a=>a[Math.floor(Math.random()*a.length)];
+let NV=365,NQ=null,NS=0;
+let nProbed=false;function nProbe(){if(nProbed)return;nProbed=true;[...rng(1,20),30,40,50,60,70,80,90].forEach(n=>probeOne(`audio/NUM-${String(n).padStart(2,'0')}.mp3`).then(a=>{if(a)WAUD[nw(n)]=a}))}
+function nBlocks(n){const b=(x,w,c)=>[x,w,c];
+ if(n===1000)return{b:[b('1000','one thousand','is')],r:'一千：one thousand，也可以說 a thousand'};
+ if(n>=100){const h=Math.floor(n/100)*100,r=n%100;return{b:r?[b(h,nw(h),'sky'),b(r,nw(r),'sun')]:[b(h,nw(h),'sky')],r:r?'先唸幾百，再唸後面的數字':'幾＋hundred，hundred 不加 s'}}
+ if(n>20&&n%10)return{b:[b(n-n%10,nw(n-n%10),'sky'),b(n%10,nw(n%10),'sun')],j:'-',r:'幾十和幾中間，要加一條短線'};
+ if(n>=20){const w=nw(n);return{b:[b(n/10,w.slice(0,-2),'sky'),b('十','ty','sun')],j:'＋',r:({20:'two 變成 twen',30:'three 變成 thir',40:'forty 沒有 u！',50:'five 變成 fif',80:'eighty 只有一個 t'})[n]||'直接加 ty'}}
+ if(n>=13){const w=nw(n);return{b:[b(n-10,w.slice(0,-4),'sky'),b('十','teen','sun')],j:'＋',r:({13:'three 變成 thir',15:'five 變成 fif',18:'eighteen 只有一個 t'})[n]||'直接加 teen'}}
+ return{b:[b(n,nw(n),'sun')],r:'1～12 要直接背起來'}}
+function nMachine(){const x=nBlocks(NV),w=nw(NV),r=nRoom(NV),dif=NV>=100&&r!==w;
+ return `<div class="nbs">${x.b.map((k,i)=>`${i?`<b class="nj">${x.j||''}</b>`:''}<div class="nmb" style="--k:var(--${k[2]})"><span class="nmd">${k[0]}</span><span class="nmw">${k[1]}</span></div>`).join('')}</div><div class="nall"><span class="en">${w}</span>${spk(w)}</div><div class="nrule">${x.r}</div>${dif?`<div class="n2"><div style="background:var(--is)"><b>算有幾個</b><span>${NV} books</span><span class="en">${w}${spk(w)}</span></div><div style="background:var(--am)"><b>唸一個號碼</b><span>Room ${NV}</span><span class="en">${r}${spk(r.replace(/-/g,' '))}</span></div></div>${NV%100<10?'<div class="nrule">號碼裡的 0 唸 oh，跟字母 O 一樣</div>':''}`:''}`}
+function nHome(){NQ=null;stopSound();nProbe();const st=LSt('num').best;
+ $('#numBox').innerHTML=`<h1>數字小站</h1>${say('happy','輸入數字，看它怎麼切、怎麼唸！')}
+ <div class="qcard torn">${tape(0)}<h2 style="text-align:center;margin-bottom:10px">數字變身機</h2><div class="nin"><input id="nIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="${NV}" aria-label="輸入 1 到 1000 的數字"><button class="btn" id="nGo">變身！</button><button class="btn alt" id="nRnd">隨機一個</button></div><div class="ntry">試試看：${[15,40,28,101,365].map(n=>`<button data-nt="${n}">${n}</button>`).join('')}</div><div id="nOut">${nMachine()}</div></div>
+ 
+ ${NSET.map((s,i)=>{const o=nOpen(i);return `<h2 class="sec"><span class="cut">${i+1}</span>${s.t} <small>${s.d}</small></h2>${o?`${s.l?`<div class="ncards">${s.l.map(n=>`<div class="nc"><b>${n}</b><span>${nw(n)}</span>${spk(nw(n))}</div>`).join('')}</div>`:''}<div class="rounds">${NG.map((g,k)=>rdCard(k,k+1,g.c,g.t,g.d,st[i+'-'+k],`data-ng="${i}-${k}"`)).join('')}</div>`:`<div class="nlock">${LOCK}<span>上完第 ${s.u} 課就會開放</span></div>`}`}).join('')}`}
+/* 出題 */
+function nNear(i,n){const S0=new Set();const add=x=>{if(x>0&&x<=1000&&x!==n)S0.add(x)};
+ if(i===0){[n-1,n+1,n+2,n-2].forEach(x=>{if(x>=1&&x<=12)add(x)})}
+ if(i===1){add((n-10)*10);shuffle(rng(13,19)).slice(0,3).forEach(add)}
+ if(i===2){if(n>20)add(n/10+10);else add(12);shuffle(rng(2,9)).slice(0,3).forEach(x=>add(x*10))}
+ if(i===3){const a=Math.floor(n/10),b=n%10;if(b>1&&a!==b)add(b*10+a);add(a===9?n-10:n+10);add(b===9?n-1:n+1)}
+ if(i===4){const h=Math.floor(n/100),r=n%100,a=Math.floor(r/10),b=r%10;if(n===1000){add(100);add(900)}else{if(r&&a!==b)add(h*100+b*10+a);add(h===9?n-100:n+100);if(r>=13&&r<=19)add(h*100+(r-10)*10);else if(r%10===0&&r>20)add(h*100+r/10+10);add(h*100+(r+10)%100||n+10)}}
+ const first=[...S0];return (i===1||i===2)?[first[0],nPick(first.slice(1))]:shuffle(first).slice(0,2)}
+function nList(i){if(NSET[i].l){const l=shuffle(NSET[i].l.slice());return i===0?l.slice(0,10):l}
+ const s=new Set();if(i===3){while(s.size<8){const n=21+Math.floor(Math.random()*79);if(n%10)s.add(n)}}
+ else{s.add(1000);s.add((1+Math.floor(Math.random()*9))*100+1+Math.floor(Math.random()*9));s.add((1+Math.floor(Math.random()*9))*100+13+Math.floor(Math.random()*7));s.add((2+Math.floor(Math.random()*8))*100);while(s.size<8)s.add(121+Math.floor(Math.random()*870))}
+ return shuffle([...s])}
+function nStart(i,k,only){let l=(only||nList(i)).map(n=>({n}));
+ if(i===4&&k===1&&!only)l=l.slice(0,5).concat(shuffle([[101,1],[101,0],[305,1],[208,0]]).slice(0,3).map(x=>({n:x[0],m:x[1]})));
+ l.forEach(q=>{if(q.m!=null){q.o=shuffle([nw(q.n),nRoom(q.n),`${N1[Math.floor(q.n/100)]} ten ${N1[q.n%10]}`]);q.a=q.m?nRoom(q.n):nw(q.n)}else if(k<2){q.o=shuffle([q.n,...nNear(i,q.n)]).map(String);q.a=String(q.n)}
+  else{q.w=nw(q.n);if(i<3){const ex='aeiorstnlhy'.split('').filter(c=>!q.w.includes(c));q.join='';q.p=q.w.split('');q.tiles=shuffle(q.p.concat(shuffle(ex).slice(0,2)))}
+   else{const r=q.n%100;q.p=i===3?[N10[Math.floor(q.n/10)],N1[q.n%10]]:q.n===1000?['one','thousand']:[N1[Math.floor(q.n/100)],'hundred',...(r?[nw(r)]:[])];q.join=i===3?'-':' ';
+    const ex=i===3?[N1[Math.floor(q.n/10)],N10[q.n%10]||N1[q.n%10+10]]:q.n===1000?['hundred','ten']:r?[nw(nNear(4,q.n).map(x=>x%100).find(x=>x&&x!==r)||r%90+1),'hundreds']:['hundreds','thousand'];q.tiles=shuffle(q.p.concat([...new Set(ex)].filter(x=>x&&!q.p.includes(x))))}}});
+ NQ={i,k,l,at:0,ok:0,bad:[],only:!!only};nDraw();window.scrollTo(0,0)}
+function nDraw(){const Q0=NQ,q=Q0.l[Q0.at],L=Q0.l.length;q.tap=[];Q0.done=false;let body;
+ if(q.m!=null)body=`<p class="ask">${q.m?'這是房間號碼，要怎麼唸？':'這是在算有幾本書，要怎麼說？'}</p><div class="qs nq">${q.m?'Room '+q.n:q.n+' books'}</div>`;
+ else if(Q0.k===0)body=tts||WAUD[nw(q.n)]?`<p class="ask">按喇叭聽一聽，是哪一個數字？</p><div class="qs"><button class="bigspk" data-say="${nw(q.n)}" aria-label="聽一次">${SPK}</button></div>`:`<p class="ask">讀一讀，是哪一個數字？</p><div class="qs nq">${nw(q.n)}</div>`;
+ else if(Q0.k===1)body=`<p class="ask">讀一讀，是哪一個數字？</p><div class="qs nq">${nw(q.n)}</div>`;
+ else body=`<p class="ask">${q.join===''?'用字母方塊拼出這個數字':'點紙條，拼出這個數字的英文'}</p><div class="qs nq">${q.n}</div>`;
+ body+=Q0.k<2?`<div class="opts ${q.m!=null?'lopts':''}">${q.o.map(o=>`<button class="opt c-n" data-no="${o}">${o}</button>`).join('')}</div>`:`<div class="${q.join===''?'spell':''}"><div class="line" id="nLine"></div><div class="pool" id="nPool"></div><div class="rowc"><button class="btn" id="nChk">檢查</button></div></div>`;
+ $('#numBox').innerHTML=`<div class="qtop"><button class="x" id="nBack" aria-label="離開">✕</button><span class="t">${NSET[Q0.i].t} ${NG[Q0.k].t}</span><span style="color:var(--mute)">${Q0.at+1} / ${L}</span></div><div class="pbar"><i style="width:${Q0.at/L*100}%"></i></div><div class="qcard torn" id="nCard">${tape(Q0.at)}${body}<div id="nFb"></div></div>`;if(Q0.k===2)nTiles()}
+function nTiles(){const q=NQ.l[NQ.at];$('#nLine').innerHTML=q.tap.map((t,j)=>`${j&&q.join==='-'?'<b class="nj">-</b>':''}<button class="tile" data-nb="${j}">${q.tiles[t]}</button>`).join('');$('#nPool').innerHTML=q.tiles.map((w,j)=>`<button class="tile${q.tap.includes(j)?' used':''}" data-np="${j}">${w}</button>`).join('')}
+function nAns(ok,your){const q=NQ.l[NQ.at],w=q.m!=null?q.a:nw(q.n);NQ.done=true;if(ok)NQ.ok++;else NQ.bad.push({q,your});
+ document.querySelectorAll('#nCard .opt,#nCard .tile,#nChk').forEach(b=>{b.disabled=true;if(b.dataset.no===q.a&&NQ.k<2)b.classList.add('right')});
+ const why=q.m!=null?(q.m?'唸號碼，一個一個唸，0 唸 oh。':'算有幾個，要說 hundred。'):nBlocks(q.n).r;
+ $('#nFb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${bb(ok?'happy':'oops')}<div style="flex:1"><h3>${ok?'答對了！':'差一點點！'}</h3><div class="ans">${q.n} → ${w}${spk(w.replace(/-oh-/,' oh '))}</div>${ok||!your?'':`<div class="m">你的答案：<s>${your}</s></div>`}<div class="m">${why}</div></div>${ok?'<span class="stamp">很棒！<i>GOOD</i></span>':'<span class="stamp b">再想想<i>TRY AGAIN</i></span>'}</div><div class="rowc" style="margin-top:16px"><button class="btn" id="nNext">${NQ.at+1>=NQ.l.length?'看結果':'下一題'}</button></div>`;$('#nNext').focus()}
+function nEnd(){const Q0=NQ,L=Q0.l.length,sc=Q0.ok/L,s=starsOf(sc);
+ if(!Q0.only){logEvent({lesson:'數字小站',act:NSET[Q0.i].t+' '+NG[Q0.k].t,score:sc,stars:s,wrong:Q0.bad.map(x=>`${x.q.n}${x.your?'｜學生答：'+x.your:''}｜正解：${x.q.a&&x.q.m!=null?x.q.a:nw(x.q.n)}`)});const b=LSt('num').best,key=Q0.i+'-'+Q0.k;if(b[key]==null||sc>b[key]){b[key]=sc;save()}}
+ $('#numBox').innerHTML=`<div class="done torn">${tape(1,'left:50%;top:4px;margin-left:-48px')}${s===3?'<span class="stamp">滿分<i>PERFECT</i></span>':''}${bb(s>=2?'happy':'wow')}<h1>${NG[Q0.k].t} 完成！</h1>${stk(s)}<div class="score">${Q0.ok} / ${L}</div><div class="row">${Q0.bad.some(x=>x.q.m==null)?'<button class="btn" id="nBad">再練答錯的</button>':Q0.k<2?`<button class="btn" data-ng="${Q0.i}-${Q0.k+1}">下一關</button>`:''}<button class="btn alt" data-ng="${Q0.i}-${Q0.k}">再玩一次</button><button class="btn alt" id="nBack">回數字小站</button></div></div>`}
+function nSet(v){const n=Math.round(+v);if(!/^\d+$/.test(String(v).trim())||n<1||n>1000){$('#nOut').innerHTML='<div class="nrule" style="color:var(--red)">請輸入 1 到 1000 的數字喔！</div>';return}NV=n;$('#nIn').value=n;$('#nOut').innerHTML=nMachine()}
+$('#numBox').addEventListener('click',e=>{const t=e.target;let b;
+ if((b=t.closest('[data-ng]'))){const [i,k]=b.dataset.ng.split('-').map(Number);if(nOpen(i))nStart(i,k);return}
+ if(t.closest('#nBack')){nHome();window.scrollTo(0,0);return}
+ if(t.closest('#nGo')){nSet($('#nIn').value);return}
+ if(t.closest('#nRnd')){nSet(1+Math.floor(Math.random()*(Math.random()<.5?99:999)));return}
+ if((b=t.closest('[data-nt]'))){nSet(b.dataset.nt);return}
+ if(!NQ)return;
+ if(t.closest('#nNext')){NQ.at++;NQ.at>=NQ.l.length?nEnd():nDraw();return}
+ if(t.closest('#nBad')){nStart(NQ.i,NQ.k,[...new Set(NQ.bad.filter(x=>x.q.m==null).map(x=>x.q.n))]);return}
+ if(NQ.done)return;const q=NQ.l[NQ.at];
+ if((b=t.closest('[data-no]'))){const ok=b.dataset.no===q.a;b.classList.add('pick');nAns(ok,b.dataset.no);return}
+ if((b=t.closest('[data-np]'))){const j=+b.dataset.np;if(!q.tap.includes(j)){q.tap.push(j);nTiles()}return}
+ if((b=t.closest('[data-nb]'))){q.tap.splice(+b.dataset.nb,1);nTiles();return}
+ if(t.closest('#nChk')&&q.tap.length){const y=q.tap.map(j=>q.tiles[j]).join(q.join);nAns(y===q.w,y)}});
+$('#numBox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nIn'){e.preventDefault();nSet(e.target.value)}});
+const numCard=()=>`<a class="numSt torn" href="#numbers">${tape(2)}<span class="n123"><i>1</i><i>2</i><i>3</i></span><span><b>數字小站</b><small>輸入數字，看它怎麼唸；再玩三個小遊戲</small></span></a>`;
+/* /數字小站 */
 let view='';
 function meta(){try{const lc=$('#lchip');if(lc){const on=(view==='lesson'||view==='practice')&&LESSONS[CL];lc.hidden=!on;if(on)lc.textContent=`第 ${CL} 課`}}catch(e){}const n=Object.keys(S.wrong).filter(id=>ALL[id]).length;const el=$('#wrongN');el.hidden=!n;el.textContent=n}
 function route(){
@@ -1686,13 +1775,14 @@ function route(){
  const h=location.hash.slice(1).replace(/^lesson-/,'practice-');const m=h.match(/^(lesson|practice)-(\d+)$/);
  if(m&&!isOpen(+m[2])){location.hash='#map';return}
  if(m&&LESSONS[+m[2]]){view=m[1];if(CL!==+m[2]){CL=+m[2];tri=0;NI=0;FI=0;flipped=false;ct2=false}try{localStorage.setItem(KEY+'-cl',CL)}catch(e){}}
- else view=h==='notebook'?'notebook':'map';
+ else view=h==='notebook'?'notebook':h==='numbers'?'num':'map';
  document.querySelectorAll('main>.view').forEach(s=>s.hidden=s.id!=='v-'+view);
  document.querySelectorAll('header nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);if(a.dataset.v==='lesson')a.href='#lesson-'+CL;if(a.dataset.v==='practice')a.href='#practice-'+CL});
  if(view==='map')renderMap();
  if(view==='lesson'){loadStep();drawStep()}
  if(view==='practice'){if(wantReview){wantReview=false;startReview()}else practiceHome()}
  if(view==='notebook')renderNote();
+ if(view==='num')nHome();
  window.scrollTo(0,0);meta();
 }
 addEventListener('hashchange',route);
@@ -1740,7 +1830,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
  if(!API)return;
  apiGet(CODE).then(r=>{if(!r||!r.ok){localStorage.removeItem('bwb-code');ask();err.textContent='這個代號已經不能用了，請問 Bess 老師';return}
   if(r.name){localStorage.setItem('bwb-name',r.name);showWho()}
-  const og=+r.grammarOpen||1;if(og!==OPENG()){try{localStorage.setItem('bwb-open-'+CODE,og)}catch(e){}if(view==='map')renderMap();else if(!isOpen(CL))location.hash='#map'}
+  const og=+r.grammarOpen||1;if(og!==OPENG()){try{localStorage.setItem('bwb-open-'+CODE,og)}catch(e){}if(view==='map')renderMap();else if(view==='num'){if(!NQ)nHome()}else if(!isOpen(CL))location.hash='#map'}
   const x=r.progress;
   if(x&&x.v===1&&(x.at||0)>(S.at||0)){S=norm(x);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}meta();if(view==='map')renderMap();if(view==='notebook')renderNote();if(view==='practice'&&!Q)practiceHome()}
   else if((S.at||0)>((x&&x.at)||0))push();
