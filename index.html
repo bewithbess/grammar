@@ -48,7 +48,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225153139">
+<meta name="bwb-version" content="20261225153201">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -568,7 +568,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 45</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 46</p>
 
 <script>
 {
@@ -1727,7 +1727,7 @@ const FIELD=window.__beeField,POINTS=window.__beePoints;
 let synced=!A;
 const tick=()=>{if(!POINTS)return;let p=0;try{p=POINTS()}catch(e){return}if(p!==BEE[FIELD]){BEE[FIELD]=p;push()}drawBtn();if(synced)checkNew()};
 drawBtn();
-if(A){fetch(A+'?site=bee&code='+encodeURIComponent(C)).then(r=>r.json()).then(r=>{const x=r&&r.progress;if(x&&x.v===1){const other=FIELD==='g'?'p':'g';BEE[other]=+x[other]||0;if((x.at||0)>(BEE.at||0)&&x.pick)BEE.pick=x.pick;BEE.seen=[...new Set([...(BEE.seen||[]),...(x.seen||[])])]}synced=true;tick()}).catch(()=>{synced=true;tick()})}
+if(A){fetch(A+'?site=bee&code='+encodeURIComponent(C)).then(r=>r.json()).then(r=>{const x=r&&r.progress;if(x&&x.v===1){const other=FIELD==='g'?'p':'g';BEE[other]=+x[other]||0;if((x.at||0)>(BEE.at||0)&&x.pick)BEE.pick=x.pick;BEE.seen=[...new Set([...(BEE.seen||[]),...(x.seen||[])])]}synced=true;tick();push()}).catch(()=>{synced=true;tick()})}
 tick();setInterval(tick,2500);
 })();
 /* /bee-wall */
