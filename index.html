@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<script>/* test-mode */
+<script>/* test-mode */window.__BWB_API='https://script.google.com/macros/s/AKfycbzEyL2oTir7Ul3Wtd3F0OERt77FLhVEJJZ-EvzaticrCbPjVWAJuzSGQ8edeOrO1Ulj/exec';
 (function(){
  var T=/測試/;
  function isT(){try{return T.test(localStorage.getItem('bwb-name')||'')}catch(e){return false}}
@@ -11,7 +11,19 @@
   Object.keys(localStorage).forEach(function(k){
    if(k==='bwb-queue'||k==='bwb-ph-queue'||(c&&(k.indexOf('bwb-p-'+c)===0||k.indexOf('bwb-ph-p-'+c)===0||k==='bwb-bee-'+c)))localStorage.removeItem(k)});
  }catch(e){}}
- var F=window.fetch;if(!F)return;
+ var F=window.fetch;
+ if(/[?&]reset\b/.test(location.search)){
+  var A0=window.__BWB_API||'',c0=localStorage.getItem('bwb-code')||'',n0=localStorage.getItem('bwb-name')||c0,CU=c0.toUpperCase();
+  var done0=function(){location.replace(location.pathname+location.hash)};
+  if(!c0){alert('請先用要清除的學生代號登入，再打開這個網址。');done0()}
+  else if(!confirm('要清除「'+n0+'」的所有練習紀錄嗎？\n文法、Phonics 和小B拍立得牆都會從零開始，其他裝置打開後也會跟著清空。\n（試算表「練習紀錄」裡已經有的列要自己刪）'))done0();
+  else{try{Object.keys(localStorage).forEach(function(k){if(k==='bwb-queue'||k==='bwb-ph-queue'||k.indexOf('bwb-p-'+c0)===0||k.indexOf('bwb-ph-p-'+c0)===0||k.indexOf('bwb-p-'+CU)===0||k.indexOf('bwb-ph-p-'+CU)===0||k==='bwb-bee-'+c0||k==='bwb-bee-'+CU)localStorage.removeItem(k)})}catch(e){}
+   var now=Date.now(),post=function(o){return F?F(A0,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).catch(function(){}):Promise.resolve()};
+   if(!A0){alert('已清除這台裝置的紀錄。');done0()}
+   else Promise.all([post({action:'save',code:c0,progress:{v:1,at:now,L:{},wrong:{}}}),post({site:'phonics',action:'save',code:c0,progress:{v:1,at:now,best:{},m:{}}}),post({site:'bee',action:'save',code:c0,progress:{v:1,at:now,g:0,p:0,pick:'happy',seen:['happy']}})]).then(function(){alert('「'+n0+'」的紀錄已經清除。');done0()});
+  }
+ }
+ if(!F)return;
  window.fetch=function(u,o){
   var url=String(u&&u.url||u||'');
   if(url.indexOf('script.google.com')<0)return F.apply(this,arguments);
@@ -33,7 +45,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225111241">
+<meta name="bwb-version" content="20261225141910">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -550,7 +562,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 42</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 43</p>
 
 <script>
 {
