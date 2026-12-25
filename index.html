@@ -48,7 +48,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261225153227">
+<meta name="bwb-version" content="20261225173432">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -484,7 +484,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 .wc{position:relative;min-height:170px;padding:34px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;user-select:none}
 .wc:nth-child(odd){transform:rotate(-1deg)}.wc:nth-child(even){transform:rotate(1deg)}
 .wc .tag{position:absolute;left:10px;top:10px;font:700 13px var(--wk);padding:0 8px;border:1.5px solid var(--ink);transform:rotate(-4deg)}
-.wc.pp .tag{background:var(--sky)}.wc.aa .tag{background:var(--sun)}
+.wc.pp .tag{background:var(--sky)}.wc.aa .tag{background:var(--sun)}.wc.vv .tag{background:var(--is)}
 .wc .spk{position:absolute;right:10px;top:8px}
 .wc .f b{font-family:var(--hand);font-weight:400;font-size:clamp(28px,7.4vw,42px);line-height:1.1}
 .wc .f small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
@@ -568,7 +568,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-25 版本 47</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 48</p>
 
 <script>
 {
@@ -766,7 +766,7 @@ const READ2={title:'A Hot Afternoon',lines:[
  {q:'At the end, Tom and Lily are ___.',o:['happy','angry','thirsty'],a:0,why:'最後 Tom 不渴了、Lily 不生氣了，今天是 a great day，所以他們很開心'}
 ]};
 const VG=[{name:'聽聽選選',d:'聽發音，選出你聽到的單字',c:'var(--am)'},{name:'拼拼字',d:'用字母方塊拼出單字',c:'var(--sky)'}];
-const KIND={p:'n. 名詞',a:'adj. 形容詞'};
+const KIND={p:'n. 名詞',a:'adj. 形容詞',v:'v. 動詞'};
 const beWrap=s=>s.replace(/\b(am|is|are|Am|Is|Are)\b/g,m=>`<b class="t-${m.toLowerCase()}">${m}</b>`);
 function vocabQs(n,V){return {
  h:V.map((v,i)=>({id:`w${n}h${i}`,t:'hear',L:n,w:v[0],zh:v[1],ex:v[3],why:`${v[0]} = ${v[1]}。例句：${v[3]}`})),
@@ -801,7 +801,7 @@ function probeSkit(n){const D=DRAMAS[n];if(!D||typeof probeOne!=='function')retu
 const dramaHTML=(hunt)=>{probeSkit(CL);let wi=0;const D=curD(),DT=curDT();return `<div class="drama">${D.lines.map((d,i)=>`<div class="dl ${d[0]==='Amy'?'amy':'tom'}" ${hunt?'':`data-dl="${i}"`}><span class="who">${d[0]}</span><div class="dtx"><div class="den">${hunt?d[1].split(' ').map(w=>{const b=D.key(w),k=wi++;return `<span class="wd${DT.has(k)?' hit '+D.cls(b):''}" data-dw="${k}" data-be="${b}">${w}</span>`}).join(' '):d[1]}</div>${hunt?'':`<div class="dzh">${d[2]}</div>`}</div>${hunt?'':dspk(i,d[1])}</div>`).join('')}</div>`};
 const ruleHTML=()=>{const D=curD(),DT=curDT(),tot=dTotal();return DT.size<tot?`<div class="rtip" id="dtip">對話裡藏了 ${tot} 個${D.what}，點點看！已找到 ${DT.size} 個</div>`:`<div class="rtip" id="dtip">全部找到了！你發現規則了嗎？</div><div class="rules">${D.rules}</div>`};
 const KINDS={1:'n. 名詞＝人或東西',2:null};
-const kindsHTML=n=>{const V=(LESSONS[n]&&LESSONS[n].vocab)||[],hp=V.some(v=>v[2]==='p'),ha=V.some(v=>v[2]==='a');return `<div class="kinds">${hp&&KINDS[n]!==null?`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`:''}${ha?'<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span>':''}</div>`};
+const kindsHTML=n=>{const V=(LESSONS[n]&&LESSONS[n].vocab)||[],hp=V.some(v=>v[2]==='p'),ha=V.some(v=>v[2]==='a'),hv=V.some(v=>v[2]==='v');return `<div class="kinds">${hp&&KINDS[n]!==null?`<span style="background:var(--sky)">${KINDS[n]||KINDS[1]}</span>`:''}${ha?'<span style="background:var(--sun)">adj. 形容詞＝樣子或感覺</span>':''}${hv?'<span style="background:var(--is)">v. 動詞＝動作</span>':''}</div>`};
 const introSteps=n=>[];
 
 /* ---------- lesson 3 data ---------- */
@@ -1135,6 +1135,62 @@ const DRAMA8=[
 DRAMAS[8]={title:'那是誰？',lines:DRAMA8,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
 KINDS[8]='n. 名詞＝人或東西';
 
+const BANK9={
+ s:[['run in the classroom',"Don't",'教室裡跑步很危險，用 Don’t：Don’t run in the classroom.',"Don't run in the classroom."],['listen to your teacher','Please','這是該做的事，用 Please：Please listen to your teacher.','Please listen to your teacher.'],['write in the library books',"Don't",'圖書館的書是大家的，用 Don’t。',"Don't write in the library books."],['close the door（外面很吵）','Please','外面很吵，請人關門，用 Please。','Please close the door.'],['stand on the desk',"Don't",'站在書桌上很危險，用 Don’t。',"Don't stand on the desk."],['be quiet in the library','Please','圖書館要安靜，用 Please：Please be quiet.','Please be quiet in the library.'],['be late for school',"Don't",'上學不要遲到，用 Don’t：Don’t be late.',"Don't be late for school."],['wait for Amy（她還沒到）','Please','Amy 還沒到，請人等她，用 Please。','Please wait for Amy.'],['talk in the library',"Don't",'圖書館裡不要說話，用 Don’t。',"Don't talk in the library."],['open your book（上課了）','Please','上課要打開課本，用 Please。','Please open your book.'],['run to the door',"Don't",'在室內不要用跑的，用 Don’t。',"Don't run to the door."],['sit down（老師要上課了）','Please','要上課了，請人坐下，用 Please。','Please sit down.']].map((x,i)=>({id:'9s'+(i+1),L:9,t:'sort',s:x[0],a:x[1],why:x[2],full:x[3],bins:['Please',"Don't"],ask:'在學校裡，這件事要說 Please 還是 Don’t？'})),
+ p:[['___ the window, please.','Open',['Open','Opens','You open'],'請人做事，用原形動詞開頭，不用說 you。','請打開窗戶。'],['___ run in the library.',"Don't",["Don't",'Not','No'],'叫人不要做，用 Don’t＋原形。','不要在圖書館裡跑。'],['Please ___ quiet.','be',['be','is','are'],'am、is、are 的原形是 be。','請安靜。'],["Don't ___ late for school.",'be',['be','are','is'],'Don’t 後面用原形 be。','上學不要遲到。'],["Let's ___ this book.",'read',['read','to read','reads'],'Let’s 後面直接接原形，不加 to。','我們來讀這本書吧。'],['Please wait for ___.','me',['me','I','my'],'for 後面用受格 me。','請等我。'],['___ to your teacher.','Listen',['Listen','Listens','You listens'],'用原形動詞開頭。','聽老師說。'],["Don't ___ on the chair.",'stand',['stand','stands','to stand'],'Don’t 後面用原形。','不要站在椅子上。'],['___ read together!',"Let's",["Let's","Don't",'Is'],'邀請別人一起做，用 Let’s。','我們一起讀吧！'],['Look at ___! He is so funny.','him',['him','he','his'],'at 後面用受格 him。','你看他！他好好笑。'],['Please ___ in the library. It is a quiet place.',"don't talk",["don't talk",'not talk',"don't talks"],'Please 後面也可以接 don’t＋原形。','請不要在圖書館說話，那是安靜的地方。'],['___ down, please. The movie is on.','Sit',['Sit','Sits','To sit'],'用原形動詞開頭。','請坐下，電影開始了。']].map((x,i)=>({id:'9p'+(i+1),L:9,t:'pick',q:x[0],a:x[1],opts:x[2],why:x[3],zh:x[4]})),
+ b:[['請關門。','Please close the door.',['closes'],'Please 後面用原形 close。'],['不要在教室裡跑。',"Don't run in the classroom.",['Not'],'叫人不要做，用 Don’t＋原形。'],['我們來讀這本書吧。',"Let's read this book.",['to'],'Let’s 後面直接接原形，不加 to。'],['請安靜。','Please be quiet.',['is'],'am、is、are 的原形是 be。'],['在門口等我。','Wait for me at the door.',['I'],'for 後面用受格 me。'],['不要站在椅子上。',"Don't stand on the chair.",['stands'],'Don’t 後面用原形 stand。'],['上學不要遲到。',"Don't be late for school.",['are'],'Don’t 後面用原形 be。'],['請不要在書上寫字。',"Please don't write in the books.",['not'],'Please 後面接 don’t＋原形。']].map((x,i)=>({id:'9b'+(i+1),L:9,t:'build',zh:x[0],a:x[1],extra:x[2],why:x[3],ord:'單字都對，只是順序不對。順序是：Please／Don’t／Let’s → 原形動詞 → 後面的內容。'})),
+ f:[['Not run in the classroom.',0,"Don't",['Not',"Don't",'No'],'叫人不要做，用 Don’t。'],["Don't late for school.",1,'be late',['late','be late','is late'],'late 是形容詞，前面要有 be：Don’t be late.'],["Let's reads this book.",1,'read',['reads','read','to read'],'Let’s 後面用原形 read。'],['Please is quiet.',1,'be',['is','be','are'],'am、is、are 的原形是 be。'],["Don't runs in the library.",1,'run',['runs','run','to run'],'Don’t 後面用原形 run。'],['Wait for I at the door.',2,'me',['I','me','my'],'for 後面用受格 me。'],['Opens the window, please.',0,'Open',['Opens','Open','Is open'],'請人做事，用原形動詞開頭。'],['Please not talk in the library.',1,"don't",['not',"don't",'no'],'叫人不要做，用 don’t＋原形。']].map((x,i)=>({id:'9f'+(i+1),L:9,t:'fix',w:x[0].split(' '),bad:x[1],fix:x[2],opts:x[3],why:x[4]}))
+};
+const ROUNDS9=[{k:'s',name:'丟丟看',d:'要說 Please 還是 Don’t？',c:'var(--sky)'},{k:'p',name:'選選看',d:'選出對的動詞',c:'var(--is)'},{k:'b',name:'拼拼看',d:'拼出請別人做事的句子',c:'var(--sun)'},{k:'f',name:'抓抓看',d:'找出用錯的字',c:'var(--are)'}];
+const FIX9=[];
+FIXES[9]=FIX9;
+const STEPS9=[];
+const VOC9=[
+ ['open','打開','v','Please open the window.','請打開窗戶。'],
+ ['close','關上','v','Close the door, please.','請關門。'],
+ ['sit','坐','v','Sit next to me.','坐我旁邊。'],
+ ['stand','站','v',"Don't stand on the chair.",'不要站在椅子上。'],
+ ['listen','聽','v','Listen to your teacher.','聽老師說。'],
+ ['read','閱讀','v',"Let's read this book.",'我們來讀這本書吧。'],
+ ['write','寫','v','Write your name here.','在這裡寫你的名字。'],
+ ['talk','說話、聊天','v',"Don't talk in the library.",'不要在圖書館說話。'],
+ ['run','跑','v',"Don't run in the classroom.",'不要在教室裡跑。'],
+ ['wait','等','v','Wait for me!','等我！'],
+ ['stop','停止','v',"Stop! Don't run!",'停！不要跑！'],
+ ['quiet','安靜的','a','Please be quiet.','請安靜。']
+];
+const READ9={title:'Library Rules',hunt:{btn:'② 找動作動詞',what:'動作動詞',words:['read','close','put','run','talk','eat','drink','write','stand','wait','sit','open'],done:'這些動詞都是原形，前面都沒有主角。'},lines:[
+ ['Welcome to our school library!','歡迎來到我們學校的圖書館！'],
+ ['Please read these rules first.','請先讀這些規則。'],
+ ['Close the door behind you.','進來後請關門。'],
+ ['Is your bag big? Put it on the desk next to the door.','你的書包很大嗎？把它放在門旁邊的桌子上。'],
+ ["The library is a quiet place. Don't run, and don't talk to your friends here.",'圖書館是安靜的地方。不要跑，也不要在這裡和朋友聊天。'],
+ ["Don't eat or drink in the library.",'不要在圖書館裡吃東西或喝飲料。'],
+ ["The books are for everyone. Don't write in them.",'這些書是給大家看的。不要在書上寫字。'],
+ ["Is your book up high? Don't stand on a chair! Wait for a teacher.",'你要的書放得很高嗎？不要站在椅子上！等老師來幫忙。'],
+ ["Now sit down and open your book. Let's read!",'現在坐下來，打開你的書。我們來閱讀吧！']
+],qs:[
+ {q:'Is the library a loud place?',o:['Yes, it is.',"No, it isn't.","No, they aren't."],a:1,why:'公告說 The library is a quiet place.（圖書館是安靜的地方）'},
+ {q:'Your bag is big. Where is a good place for it?',o:['On the desk next to the door.','On a chair.','Behind the door.'],a:0,why:'公告說 Put it on the desk next to the door.（放在門旁邊的桌子上）'},
+ {q:'What is not OK in the library?',o:['A book.','A big bag.','A sandwich.'],a:2,why:"公告說 Don't eat or drink in the library.（不能吃東西，所以三明治不行）"},
+ {q:'Your book is up high. What is the rule?',o:['Stand on a chair.','Wait for a teacher.','Run to the door.'],a:1,why:'公告說 Wait for a teacher.（等老師來幫忙）'},
+ {q:'Tom and Ben are in the library. They are very loud! What is a good rule for them?',o:["Don't talk here.","Don't write in the books.",'Close the door.'],a:0,why:"他們太吵了，所以要提醒他們 Don't talk here.（不要在這裡說話）"}
+]};
+const DRAMA9=[
+ ['Tom','Amy, look at this book! This dog is so funny!','Amy，妳看這本書！這隻狗好好笑！'],
+ ['Amy','Shh! Please be quiet, Tom. We are in the library.','噓！請安靜，Tom。我們在圖書館裡。'],
+ ['Tom',"Oh, I'm sorry! Let's read it together.",'喔，對不起！我們一起讀吧。'],
+ ['Amy','OK! But wait for me. My bag is on that desk.','好！不過等我一下，我的書包在那張桌子上。'],
+ ['Tom',"Amy, stop! Don't run in the library!",'Amy，停！不要在圖書館裡跑！'],
+ ['Amy',"Oops! You're right. I'm sorry, too!",'哎呀！你說得對，我也要說對不起！'],
+ ['Tom',"It's OK. Now sit next to me.",'沒關係。現在坐我旁邊吧。'],
+ ['Amy',"Wait, Tom! This is page ten. Let's read from page one!",'等等，Tom！這是第十頁。我們從第一頁開始讀吧！'],
+ ['Tom',"OK! Ha ha ha! Look at the dog's hat! It is so big!",'好！哈哈哈！妳看這隻狗的帽子！好大喔！'],
+ ['Amy','Tom! Shh! Please be quiet!','Tom！噓！請安靜！']
+];
+DRAMAS[9]={title:'圖書館裡，請安靜！',lines:DRAMA9,what:'',ask:'',key:()=>'',cls:()=>'',rules:''};
+KINDS[9]='n. 名詞＝人或東西';
+
 /* listening */
 /* 第一部分 辨識句意：['zh'|'en', 聽到的句子, 選項, 正解, 句子中文]
    第二部分 基本問答：['resp', 聽到的句子, 句子中文, 選項, 正解, 正解中文]
@@ -1251,8 +1307,22 @@ const LIS={
 ['dlgq',[['Tom','Where is Ben? Is he in the classroom?','Ben 在哪裡？他在教室裡嗎？'],['Amy','No, he isn\u2019t. He is on the playground.','不，他不在。他在操場上。']],'Question: Where is Ben?','Ben 在哪裡？',['On the playground.','In the classroom.','In the gym.'],'On the playground.','在操場上。'],
 ['dlgq',[['Amy','Tom, where is Mr. Brown?','Tom，Brown 老師在哪裡？'],['Tom','He is in the gym. Ben is in the gym, too.','他在體育館裡。Ben 也在體育館裡。']],'Question: Who is in the gym?','誰在體育館裡？',['Mr. Brown and Ben.','Only Ben.','Amy and Tom.'],'Mr. Brown and Ben.','Brown 老師和 Ben。'],
 ['dlgq',[['Tom','Amy, is that woman your mom?','Amy，那位女士是妳媽媽嗎？'],['Amy','No, she isn\u2019t. She is my aunt.','不，她不是。她是我阿姨。']],'Question: Who is the woman?','那位女士是誰？',['Amy\u2019s aunt.','Amy\u2019s mom.','Amy\u2019s teacher.'],'Amy\u2019s aunt.','Amy 的阿姨。']
+],
+9:[
+['zh','Please close the window and sit down.',['請關上窗戶，然後坐下。','請打開窗戶，然後坐下。','請關上門，然後坐下。'],'請關上窗戶，然後坐下。','請關上窗戶，然後坐下。'],
+['zh','Don’t stand on the chair.',['不要站在椅子上。','不要坐在椅子上。','請站在椅子旁邊。'],'不要站在椅子上。','不要站在椅子上。'],
+['en','Wait for me at the door.',['Wait for me at the door.','Wait for him at the door.','Wait for me at the window.'],'Wait for me at the door.','在門口等我。'],
+['en','Let’s read this book.',['Let’s read this book.','Let’s read that book.','Don’t read this book.'],'Let’s read this book.','我們來讀這本書吧。'],
+['resp','Ben, please open your book.','Ben，請打開你的課本。',['OK, Ms. Smith.','Yes, it is.','They are my books.'],'OK, Ms. Smith.','好的，Smith 老師。'],
+['resp','Shh! Please be quiet.','噓！請安靜。',['Oh, I’m sorry.','It is in the library.','No, it isn’t.'],'Oh, I’m sorry.','喔，對不起。'],
+['resp','Let’s sit here.','我們坐這裡吧。',['OK! It is a good place.','Yes, they are.','She is my friend.'],'OK! It is a good place.','好啊！這是個好位置。'],
+['resp','Don’t run! The floor is wet.','不要跑！地板是濕的。',['Oh! Thank you!','It is my floor.','Yes, I am.'],'Oh! Thank you!','喔！謝謝你！'],
+['dlgq',[['Tom','Amy, is this chair OK?','Amy，這張椅子可以坐嗎？'],['Amy','No, don’t sit there. It is wet.','不行，不要坐那裡。它是濕的。'],['Tom','Oh no! Where is a good chair?','糟糕！哪裡有好的椅子？'],['Amy','Here! Sit next to me.','這裡！坐我旁邊。']],'Question: Where is a good chair for Tom?','適合 Tom 坐的椅子在哪裡？',['Next to Amy.','Next to the door.','Behind Amy.'],'Next to Amy.','在 Amy 旁邊。'],
+['dlgq',[['Ms. Smith','Stop, Ben! Don’t run in the classroom.','停，Ben！不要在教室裡跑。'],['Ben','I’m sorry, Ms. Smith.','對不起，Smith 老師。'],['Ms. Smith','It’s OK. Where is Tom?','沒關係。Tom 在哪裡？'],['Ben','He is at the door.','他在門口。']],'Question: Who is at the door?','誰在門口？',['Tom.','Ben.','Ms. Smith.'],'Tom.','Tom。'],
+['dlgq',[['Amy','Shh! Listen! Is that a dog?','噓！你聽！那是狗嗎？'],['Ben','No, it isn’t. Look behind the door!','不是。妳看門後面！'],['Amy','Oh, it is a cat! It is so small!','喔，是一隻貓！牠好小喔！']],'Question: What is behind the door?','門後面是什麼？',['A small cat.','A big cat.','A small dog.'],'A small cat.','一隻小貓。'],
+['dlgq',[['Tom','Let’s read in the classroom.','我們在教室裡讀書吧。'],['Amy','No, it is so loud there.','不要，那裡好吵。'],['Tom','Is the library open?','圖書館有開嗎？'],['Amy','Yes, it is. Let’s read there.','有開。我們去那裡讀吧。']],'Question: Where is a good place for them?','哪裡是適合他們的地方？',['In the library.','In the classroom.','On the playground.'],'In the library.','在圖書館裡。']
 ]};
-Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:BANK4,5:BANK5,6:BANK6,7:BANK7,8:BANK8}[n],R={1:ROUNDS1,2:ROUNDS2,3:ROUNDS3,4:ROUNDS4,5:ROUNDS5,6:ROUNDS6,7:ROUNDS7,8:ROUNDS8}[n];
+Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:BANK4,5:BANK5,6:BANK6,7:BANK7,8:BANK8,9:BANK9}[n],R={1:ROUNDS1,2:ROUNDS2,3:ROUNDS3,4:ROUNDS4,5:ROUNDS5,6:ROUNDS6,7:ROUNDS7,8:ROUNDS8,9:ROUNDS9}[n];
  B.l=arr.map((x,i)=>{const id=`${n}l${i+1}`;
   if(x[0]==='zh'||x[0]==='en')return{id,L:n,t:'lis',pt:1,m:x[0],say:x[1],opts:x[2],a:x[3],zh:x[4],why:`意思：${x[4]}`};
   if(x[0]==='resp')return{id,L:n,t:'lis',pt:2,m:'resp',say:x[1],opts:x[3],a:x[4],zh:x[2],full:`${x[1]} ${x[4]}`,why:`${x[2]}→ 最適合的回答：${x[5]}`};
@@ -1262,7 +1332,7 @@ Object.entries(LIS).forEach(([n,arr])=>{n=+n;const B={1:BANK1,2:BANK2,3:BANK3,4:
 const LPART={1:'第一部分・辨識句意',2:'第二部分・基本問答',3:'第三部分・言談理解'};
 /* /listening */
 
-const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5},6:{title:'this / that / these / those＋What',steps:STEPS6,bank:BANK6,rounds:ROUNDS6,vocab:VOC6,read:READ6},7:{title:'位置介系詞＋Where',steps:STEPS7,bank:BANK7,rounds:ROUNDS7,vocab:VOC7,read:READ7},8:{title:'Who＋疑問詞總整理',steps:STEPS8,bank:BANK8,rounds:ROUNDS8,vocab:VOC8,read:READ8}};
+const LESSONS={1:{title:'主詞與 be 動詞',steps:STEPS1,bank:BANK1,rounds:ROUNDS1,vocab:VOC1,read:READ1},2:{title:'be 動詞的否定與問句',steps:STEPS2,bank:BANK2,rounds:ROUNDS2,vocab:VOC2,read:READ2},3:{title:'名詞單複數與 a / an / the',steps:STEPS3,bank:BANK3,rounds:ROUNDS3,vocab:VOC3,read:READ3},4:{title:'主格與受格',steps:STEPS4,bank:BANK4,rounds:ROUNDS4,vocab:VOC4,read:READ4},5:{title:'所有格 my / Amy\'s / mine',steps:STEPS5,bank:BANK5,rounds:ROUNDS5,vocab:VOC5,read:READ5},6:{title:'this / that / these / those＋What',steps:STEPS6,bank:BANK6,rounds:ROUNDS6,vocab:VOC6,read:READ6},7:{title:'位置介系詞＋Where',steps:STEPS7,bank:BANK7,rounds:ROUNDS7,vocab:VOC7,read:READ7},8:{title:'Who＋疑問詞總整理',steps:STEPS8,bank:BANK8,rounds:ROUNDS8,vocab:VOC8,read:READ8},9:{title:'原形動詞與祈使句',steps:STEPS9,bank:BANK9,rounds:ROUNDS9,vocab:VOC9,read:READ9}};
 Object.entries(LESSONS).forEach(([n,l])=>{if(l.vocab)l.vq=vocabQs(+n,l.vocab)});
 const ALL={};Object.values(LESSONS).forEach(l=>{Object.values(l.bank).flat().forEach(q=>ALL[q.id]=q);if(l.vq)Object.values(l.vq).flat().forEach(q=>ALL[q.id]=q)});
 
@@ -1309,18 +1379,21 @@ const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* ---------- map ---------- */
 function renderMap(){
- const s1=STAGES[0];let goSet=false;
- const path=s1[2].map((u,i)=>{const n=i+1;if(!isOpen(n))return `<div class="node"><span class="dot">${LOCK}</span><span class="nm">${n}. ${u}</span>${LESSONS[n]?'<span class="prog">上完課就會開放</span>':''}</div>`;
+ let goSet=false,base=0,made=0;
+ const pathOf=(s1,b0)=>s1[2].map((u,i)=>{const n=b0+i+1;if(!isOpen(n))return `<div class="node"><span class="dot">${LOCK}</span><span class="nm">${n}. ${u}</span>${LESSONS[n]?'<span class="prog">上完課就會開放</span>':''}</div>`;
   const p=Math.round(progress(n)*100);let tag='';if(p<100&&!goSet){goSet=true;tag=`<span class="go1">${n===1&&p===0?'從這裡開始':'繼續這裡'}</span>`}else if(p>=100)tag='<span class="go1" style="background:var(--is)">完成！</span>';
   return `<a class="node open" href="#practice-${n}">${tag}<span class="dot" style="${n%2?'':'background:var(--is)'}">${n}</span><span class="nm">${u}</span><span class="prog">${p}% done</span></a>`}).join('');
- let k=s1[2].length;
- const later=STAGES.slice(1).map((s,i)=>`<div class="lk torn">${tape(i+1)}<div class="lh">${LOCK}<b>${s[0]}・${s[1]}</b></div><div class="lc">${s[2].map(u=>`<span>${++k}. ${u}</span>`).join('')}</div></div>`).join('');
- $('#stages').innerHTML=`<div class="stg"><span>${s1[0]}・${s1[1]}</span></div><div class="snake" id="snake"><svg class="snk" aria-hidden="true"></svg>${path}</div><h3 class="soon">之後會開放的關卡</h3><div class="lks">${later}</div>`;
+ let html='',later='';
+ STAGES.forEach((s,si)=>{const b0=base,has=s[2].some((u,i)=>LESSONS[b0+i+1]);base+=s[2].length;
+  if(has)html+=`<div class="stg"${made++?' style="margin-top:44px"':''}><span>${s[0]}・${s[1]}</span></div><div class="snake"><svg class="snk" aria-hidden="true"></svg>${pathOf(s,b0)}</div>`;
+  else later+=`<div class="lk torn">${tape(si)}<div class="lh">${LOCK}<b>${s[0]}・${s[1]}</b></div><div class="lc">${s[2].map((u,i)=>`<span>${b0+i+1}. ${u}</span>`).join('')}</div></div>`});
+ $('#stages').innerHTML=html+`<h3 class="soon">之後會開放的關卡</h3><div class="lks">${later}</div>`;
  const g=$('#heroGo');const st=LSt(CL);g.href='#practice-'+CL;g.textContent=progress(CL)>0?`繼續第 ${CL} 課練習`:`開始第 ${CL} 課練習`;
- snakeRO.observe($('#snake'));layoutSnake();
+ document.querySelectorAll('.snake').forEach(x=>snakeRO.observe(x));layoutSnake();
 }
-function layoutSnake(){
- const el=$('#snake');if(!el||!el.clientWidth)return;
+function layoutSnake(){document.querySelectorAll('.snake').forEach(layoutOne)}
+function layoutOne(el){
+ if(!el.clientWidth)return;
  const n0=el.querySelectorAll('.node').length;const cols=el.clientWidth>=720?(n0<=6?n0:Math.ceil(n0/2)):3;el.style.setProperty('--cols',cols);
  const nodes=[...el.querySelectorAll('.node')];
  nodes.forEach((nd,i)=>{const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;nd.style.gridRow=r+1;nd.style.gridColumn=c+1;nd.style.setProperty('--y',i%2?16:0)});
@@ -1409,27 +1482,28 @@ function drawWords(){
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">第 ${CL} 課 單字卡</span></div>
  ${say('happy','點卡片翻面看中文，按喇叭聽發音！')}
  ${kindsHTML(CL)}
- <div class="wgrid">${V.map((v,i)=>`<div class="wc torn ${v[2]==='p'?'pp':'aa'}" data-wc="${i}" role="button" tabindex="0" aria-label="${v[0]}，點我翻面">${spk(v[0])}<span class="tag">${KIND[v[2]]}</span><div class="f"><b>${v[0]}</b><small>點我翻面</small></div><div class="bk"><b>${v[1]}</b><div class="ex">${beWrap(v[3])}</div><small>${v[4]}</small></div></div>`).join('')}</div>
+ <div class="wgrid">${V.map((v,i)=>`<div class="wc torn ${v[2]==='p'?'pp':v[2]==='v'?'vv':'aa'}" data-wc="${i}" role="button" tabindex="0" aria-label="${v[0]}，點我翻面">${spk(v[0])}<span class="tag">${KIND[v[2]]}</span><div class="f"><b>${v[0]}</b><small>點我翻面</small></div><div class="bk"><b>${v[1]}</b><div class="ex">${beWrap(v[3])}</div><small>${v[4]}</small></div></div>`).join('')}</div>
  <div class="rowc" style="margin:20px 0"><button class="btn" data-vg="0">去玩聽聽選選</button><button class="btn alt" id="home">回練習列表</button></div>`;
 }
 function startVG(i){const vq=LESSONS[CL].vq;Q={list:shuffle([...(i?vq.sp:vq.h)]),i:0,ok:0,mode:'vg',vi:i,streak:0,binned:[]};drawQ()}
 /* --- reading --- */
 let RS=null;
 function drawRead(){
- Q=null;const R=LESSONS[CL].read;probeRead(CL);RS={mode:'read',found:new Set(),ans:{},ok:0};
- let wi=0;const total=R.lines.reduce((s,l)=>s+(l[0].match(/\b(am|is|are)\b/gi)||[]).length,0);RS.total=total;
- const lnHTML=(l,i)=>`<span class="ln" data-ln="${i}">${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${['am','is','are'].includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`;
+ Q=null;const R=LESSONS[CL].read;probeRead(CL);RS={mode:'read',found:new Set(),ans:{},ok:0};const HK=R.hunt?R.hunt.words:['am','is','are'];
+ let wi=0;const total=R.lines.reduce((s,l)=>s+l[0].split(' ').filter(w=>HK.includes(w.replace(/[^A-Za-z]/g,'').toLowerCase())).length,0);RS.total=total;
+ const lnHTML=(l,i)=>`<span class="ln" data-ln="${i}">${l[0].split(' ').map(w=>{const b=w.replace(/[^A-Za-z]/g,'').toLowerCase();return `<span class="wd" data-wd="${wi++}" data-be="${HK.includes(b)?b:''}">${w}</span>`}).join(' ')}</span>`;
  const text=R.dialog?R.lines.map((l,i)=>l[2]?`<div class="rdl"><span class="rwho" style="color:${NAMEC[l[2]]||'#5b5b66'}">${l[2]}</span>${lnHTML(l,i)}</div>`:`<div class="rdl0">${lnHTML(l,i)}</div>`).join(''):R.lines.map(lnHTML).join(' ');
  stage().innerHTML=`<div class="qtop"><button class="x" id="home" aria-label="離開">✕</button><span class="t">讀讀看</span></div>
  <div class="rdg torn rd-read" id="rdg">${tape(2)}<h2>${R.title}</h2>
- <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">② 找 be 動詞</button><button class="spk" data-readall aria-label="整篇播放" style="display:inline-flex">${SPK}</button><span style="font-size:14px;color:var(--mute)">整篇播放</span></div>
+ <div class="rmode"><button data-rm="read" class="on">① 讀一讀</button><button data-rm="hunt">${R.hunt?R.hunt.btn:'② 找 be 動詞'}</button><button class="spk" data-readall aria-label="整篇播放" style="display:inline-flex">${SPK}</button><span style="font-size:14px;color:var(--mute)">整篇播放</span></div>
  <div class="rtip" id="rtip">點一個句子看中文意思，按喇叭可以聽它怎麼唸。</div>
  <div class="ptext" id="ptext">${text}</div></div>
  <div class="rq torn">${tape(0)}<h3 style="margin-bottom:2px">③ 讀懂了嗎？</h3><div style="color:var(--mute);font-size:15px">選出對的英文填進空格。看不懂可以回去上面點句子看中文喔！</div>
  ${R.qs.map((x,i)=>`<div class="qrow" data-rq="${i}"><div class="q">${i+1}. ${x.q.replace('___','<span class="blank">&nbsp;</span>')}</div><div class="ops">${x.o.map((o,j)=>`<button data-ro="${j}">${o}</button>`).join('')}</div><div class="tip"></div></div>`).join('')}<div id="rend"></div></div>`;
 }
+const huntWhat=()=>{const h=LESSONS[CL].read.hunt;return h?h.what:'be 動詞'};
 function readMode(m){RS.mode=m;$('#rdg').className='rdg torn rd-'+m;document.querySelectorAll('[data-rm]').forEach(b=>b.classList.toggle('on',b.dataset.rm===m));document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));
- $('#rtip').textContent=m==='read'?'點一個句子看中文意思，按喇叭可以聽它怎麼唸。':`文章裡藏了 ${RS.total} 個 be 動詞，點點看！已找到 ${RS.found.size} 個`}
+ $('#rtip').textContent=m==='read'?'點一個句子看中文意思，按喇叭可以聽它怎麼唸。':`文章裡藏了 ${RS.total} 個${huntWhat()[0]==='b'?' ':''}${huntWhat()}，點點看！已找到 ${RS.found.size} 個`}
 /* listening-audio */
 const AUD={};
 const audBase=q=>`audio/L${q.L}-${String(q.id.split('l')[1]).padStart(2,'0')}`;
@@ -1479,7 +1553,7 @@ function drawQ(){
  let body='';
  if(q.t==='sort'){const bins=q.bins||['am','is','are'];
   body=`<p class="ask">${q.ask||'要放進哪個信封？'}</p><div style="text-align:center;margin:4px 0 24px"><span class="subjCard">${q.s}</span></div>
-  <div class="bins">${bins.map((b,j)=>`<button class="bin ${['c-am','c-is','c-are'][j]}" data-ans="${b.replace(/"/g,'&quot;')}"><span class="lb" style="font-size:${b.length>3?'24px':''}">${b}</span><span class="in">${Q.binned.filter(x=>x.a===b).map(x=>`<span>${x.s}</span>`).join('')}</span></button>`).join('')}</div>`;
+  <div class="bins"${bins.length===2?' style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin-inline:auto"':''}>${bins.map((b,j)=>`<button class="bin ${['c-am','c-is','c-are'][j]}" data-ans="${b.replace(/"/g,'&quot;')}"><span class="lb" style="font-size:${b.length>3?'24px':''}">${b}</span><span class="in">${Q.binned.filter(x=>x.a===b).map(x=>`<span>${x.s}</span>`).join('')}</span></button>`).join('')}</div>`;
  }else if(q.t==='pick'){
   body=`<p class="ask">${q.zh}</p><div class="qs">${q.q.split('___').join('<span class="blank" id="blank">&nbsp;</span>')}</div><div class="opts">${optBtns(q,'opt')}</div>`;
  }else if(q.t==='hear'){
@@ -1520,6 +1594,7 @@ function buildWhy(q,given){
  const tgt=q.a.replace(/[.?!]$/,'').split(' '),ex=(q.extra||[]).filter(w=>given.includes(w));
  if(ex.length)return `你用了 ${ex.join('、')}，這裡要用 ${tgt.filter(w=>!given.includes(w)).join('、')||'別的字'}。${q.why}`;
  if(given.length<tgt.length)return '還有單字方塊沒放進去喔！除了多出來的那一個，其他方塊都要用到。';
+ if(q.ord)return q.ord;
  const isQ=/^(Am|Is|Are)$/.test(tgt[0]),ni=tgt.indexOf('not');
  if(ni>0&&given.indexOf('not')!==ni)return 'not 要排在 be 動詞的後面：主角 → be 動詞 → not → 後面的內容。';
  if(isQ)return '單字都對，只是順序不對。問句要把 be 動詞搬到最前面：be 動詞 → 主角 → 後面的內容。';
@@ -1567,9 +1642,9 @@ stage().addEventListener('click',e=>{
  if(t.closest('#hintb')){const h=t.closest('#hintb');h.outerHTML=`<span class="zhh">${Q.list[Q.i].zh}</span>`;return}
  if(RS){
   const rm=t.closest('[data-rm]');if(rm){readMode(rm.dataset.rm);return}
-  if(RS.mode==='hunt'){const wd=t.closest('[data-wd]');if(wd){const b=wd.dataset.be;if(b){if(!RS.found.has(wd.dataset.wd)){RS.found.add(wd.dataset.wd);wd.classList.add('hit',BE[b])}
-    $('#rtip').innerHTML=RS.found.size===RS.total?`全部找到了！${RS.total} 個 be 動詞：am 配 I，is 配一個，are 配很多個。`:`文章裡藏了 ${RS.total} 個 be 動詞，點點看！已找到 ${RS.found.size} 個`}
-   else{wd.classList.remove('miss');void wd.offsetWidth;wd.classList.add('miss');setTimeout(()=>wd.classList.remove('miss'),700);$('#rtip').textContent=`「${wd.textContent.replace(/[^A-Za-z]/g,'')}」不是 be 動詞喔！已找到 ${RS.found.size} / ${RS.total} 個`}return}}
+  if(RS.mode==='hunt'){const wd=t.closest('[data-wd]');if(wd){const b=wd.dataset.be;if(b){if(!RS.found.has(wd.dataset.wd)){RS.found.add(wd.dataset.wd);wd.classList.add('hit',BE[b]||'c-am')}
+    $('#rtip').innerHTML=RS.found.size===RS.total?(LESSONS[CL].read.hunt?`全部找到了！${RS.total} 個${huntWhat()}：${LESSONS[CL].read.hunt.done}`:`全部找到了！${RS.total} 個 be 動詞：am 配 I，is 配一個，are 配很多個。`):`文章裡藏了 ${RS.total} 個${huntWhat()[0]==='b'?' ':''}${huntWhat()}，點點看！已找到 ${RS.found.size} 個`}
+   else{wd.classList.remove('miss');void wd.offsetWidth;wd.classList.add('miss');setTimeout(()=>wd.classList.remove('miss'),700);$('#rtip').textContent=`「${wd.textContent.replace(/[^A-Za-z]/g,'')}」不是${huntWhat()[0]==='b'?' ':''}${huntWhat()}喔！已找到 ${RS.found.size} / ${RS.total} 個`}return}}
   else{const ln=t.closest('[data-ln]');if(ln){document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));ln.classList.add('on');const L=LESSONS[CL].read.lines[+ln.dataset.ln];$('#rtip').innerHTML=`<span class="en" style="font-size:22px">${beWrap(L[0])}</span> <button class="spk" style="display:inline-flex" data-dk="R${CL}-${+ln.dataset.ln+1}" data-dt="${L[0].replace(/"/g,'&quot;')}" aria-label="唸出來">${SPK}</button><br>${L[1]}`;return}}
   const ro=t.closest('[data-ro]');if(ro){const row=ro.closest('[data-rq]'),i=+row.dataset.rq;if(RS.ans[i]!=null)return;const x=LESSONS[CL].read.qs[i],j=+ro.dataset.ro,ok=j===x.a;RS.ans[i]=ok;if(ok)RS.ok++;
    row.querySelectorAll('[data-ro]').forEach(b=>{b.disabled=true;if(+b.dataset.ro===x.a)b.classList.add('good')});if(!ok)ro.classList.add('bad');
