@@ -48,7 +48,7 @@
 <meta name="theme-color" content="#f3ead8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="bwb-version" content="20261226034533">
+<meta name="bwb-version" content="20261226034842">
 <title>Be with Bess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&family=Archivo+Black&display=swap">
@@ -588,7 +588,7 @@ nav a .n{display:inline-grid;place-items:center;min-width:22px;height:22px;paddi
 </div></div>
 </section>
 </main>
-<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 61</p>
+<p style="text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px">2026-12-26 版本 62</p>
 
 <script>
 {
@@ -1600,7 +1600,7 @@ function drawStep(){stopSound();
  $('#prev').disabled=LS===0;$('#next').textContent=LS===L-1?'去玩練習':'下一步';
  if(st.init)st.init();
  try{localStorage.setItem(stepKey(LN()),LS)}catch(e){}
- const rk=LESSONS[CL].split&&HF===2?'read2':'read';if(LS===L-1&&!LSt(CL)[rk]){LSt(CL)[rk]=true;save();logEvent({lesson:CL,act:'看完觀念卡'})}
+ const rk=LESSONS[CL].split&&HF===2?'read2':'read';if(LS===L-1&&!LSt(CL)[rk]){LSt(CL)[rk]=true;save();logEvent({lesson:LN(),act:'看完觀念卡'})}
 }
 function go(d){const n=LS+d;if(n>=curSteps().length){location.hash='#practice-'+LN();return}if(n<0)return;LS=n;drawStep();window.scrollTo(0,0)}
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
@@ -1802,7 +1802,7 @@ function answer(ok,info){
 function finish(){
  if(Q.peek){stage().innerHTML=`<div class="qcard torn" style="text-align:center;padding:40px"><p class="ask">檢查模式：用了左右箭頭，這次不記分數</p><button class="btn" id="home">回練習列表</button></div>`;return}
  const L=Q.list.length,sc=Q.ok/L,st=starsOf(sc);let extra='';
- logEvent({lesson:Q.mode==='review'?'錯題本':CL,act:Q.mode==='review'?'錯題複習':Q.mode==='vg'?vgN(Q.vi):LESSONS[CL].rounds[Q.ri].name,score:sc,stars:st,wrong:Q.miss||[]});
+ logEvent({lesson:Q.mode==='review'?'錯題本':LN(),act:Q.mode==='review'?'錯題複習':Q.mode==='vg'?vgN(Q.vi):LESSONS[CL].rounds[Q.ri].name,score:sc,stars:st,wrong:Q.miss||[]});
  if(Q.mode==='vg'){const i=Q.vi,st0=LSt(CL);st0.vb=st0.vb||{};if(st0.vb[i]==null||sc>st0.vb[i]){st0.vb[i]=sc;save()}
   extra=i%2===0?`<button class="btn" data-vg="${i+1}">下一關：拼拼字</button>`:LESSONS[CL].split&&LESSONS[CL].readHalf!==(i<2?1:2)?`<button class="btn" data-skit>下一關：聽聽小劇場</button>`:LESSONS[CL].read?`<button class="btn" data-read>下一關：讀讀看</button>`:`<button class="btn alt" id="home">回練習列表</button>`}
  if(Q.mode==='round'){const i=Q.ri,b=LSt(CL).best;if(b[i]==null||sc>b[i]){b[i]=sc;save()}
@@ -1836,7 +1836,7 @@ stage().addEventListener('click',e=>{
   const ro=t.closest('[data-ro]');if(ro){const row=ro.closest('[data-rq]'),i=+row.dataset.rq;if(RS.ans[i]!=null)return;const x=LESSONS[CL].read.qs[i],j=+ro.dataset.ro,ok=j===x.a;RS.ans[i]=ok;if(ok)RS.ok++;
    row.querySelectorAll('[data-ro]').forEach(b=>{b.disabled=true;if(+b.dataset.ro===x.a)b.classList.add('good')});if(!ok)ro.classList.add('bad');
    const bl=row.querySelector('.blank');if(bl)bl.textContent=x.o[x.a];const tp=row.querySelector('.tip');tp.className='tip '+(ok?'ok':'no');tp.textContent=(ok?'答對了！':'再看一次：')+x.why;
-   const n=LESSONS[CL].read.qs.length;if(Object.keys(RS.ans).length===n){const sc=RS.ok/n,st0=LSt(CL);logEvent({lesson:CL,act:'讀讀看',score:sc,stars:starsOf(sc),wrong:LESSONS[CL].read.qs.filter((x,j)=>RS.ans[j]===false).map(x=>x.q+'｜正解：'+x.o[x.a])});if(st0.rb==null||sc>st0.rb){st0.rb=sc;save()}
+   const n=LESSONS[CL].read.qs.length;if(Object.keys(RS.ans).length===n){const sc=RS.ok/n,st0=LSt(CL);logEvent({lesson:LN(),act:'讀讀看',score:sc,stars:starsOf(sc),wrong:LESSONS[CL].read.qs.filter((x,j)=>RS.ans[j]===false).map(x=>x.q+'｜正解：'+x.o[x.a])});if(st0.rb==null||sc>st0.rb){st0.rb=sc;save()}
     $('#rend').innerHTML=`<div class="wend">${sc===1?'<span class="stamp">全對！<i>PERFECT</i></span>':'<span class="stamp b">讀完了<i>GOOD</i></span>'}<div>${stk(starsOf(sc))}<div style="margin-top:6px">${RS.ok} / ${n} 題答對</div></div><button class="btn" data-read>再讀一次</button><button class="btn alt" id="home">回練習列表</button></div>`}
    return}
   return}
